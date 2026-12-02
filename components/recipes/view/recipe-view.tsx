@@ -5,6 +5,7 @@
 // syncs with useSearchParams: no server round-trip, and Back still leaves the recipe.
 import { useSearchParams } from "next/navigation";
 import { useId, useState } from "react";
+import { cn } from "cn";
 import { Fractions } from "@/components/fractions";
 import { minutesText } from "@/components/recipes/format";
 import { RecipeMenu } from "@/components/recipes/recipe-menu";
@@ -14,10 +15,10 @@ import type { PhotoUrls } from "@/lib/recipes/editor-state";
 import type { PanOption } from "@/db/pans";
 import type { RenderLine } from "@/lib/recipes/render-input";
 import {
-  activeChip, chipScale, factorText, isScaledView, moreLabel, ovenText, scaledYieldText, warningNotes,
+  activeChip, chipScale, factorText, isScaledView, moreLabel, ovenText, scaledYieldText, shortPanLabel, warningNotes,
 } from "@/lib/recipes/scale-view";
 import type { RecipeDraft } from "@/lib/recipes/schema";
-import { IngredientLine } from "./ingredient-line";
+import { IngredientLine, SPEC_COLUMNS } from "./ingredient-line";
 import { ScaleBar } from "./scale-bar";
 import { ScaleSheet } from "./scale-sheet";
 import { Segmented } from "./segmented";
@@ -85,6 +86,12 @@ export function RecipeView({
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
   }
 
+  const factor = shown.ok ? shown.factor : 1;
+  const modeLabel =
+    effective.mode === "pan" && sourcePan && targetPan
+      ? `Pan · ${shortPanLabel(sourcePan.label)} → ${shortPanLabel(targetPan.label)}`
+      : { none: "Base", factor: "Factor", yield: "Yield", pan: "Pan" }[effective.mode];
+
   const yieldText = scaledYieldText(draft.yieldQty, draft.yieldUnit, shown.ok ? shown.factor : 1, effective.mode);
   const panLabel = (targetPan ?? sourcePan)?.label;
   const times = [
@@ -96,22 +103,22 @@ export function RecipeView({
   return (
     <article className="flex flex-col">
       {cover && (
-        <div className="px-6 pb-4">
+        <div className="px-4 pt-2 pb-4">
           <Photo
             {...photos[cover.id]}
             width={cover.width}
             height={cover.height}
             alt={cover.alt ?? draft.title}
             eager
-            className="h-[210px] w-full rounded-[6px_22px_8px_18px]"
+            className="h-[220px] w-full border border-foreground"
           />
         </div>
       )}
-      <div className="flex items-start justify-between gap-2 px-6">
-        <h1 className="pt-2 text-[30px] leading-tight font-semibold">{draft.title}</h1>
+      <div className="flex items-start justify-between gap-2 px-4">
+        <h1 className="pt-2 text-[28px] leading-[1.05]">{draft.title}</h1>
         <RecipeMenu id={recipeId} title={draft.title} versionCount={versionCount} />
       </div>
-      <div className="flex flex-col gap-1 px-6 pt-2 text-sm text-muted-foreground">
+      <div className="flex flex-col gap-1 px-4 pt-2.5 text-sm text-muted-foreground">
         {(yieldText || panLabel) && (
           <p>
             {yieldText && (
@@ -136,7 +143,9 @@ export function RecipeView({
 
       <ScaleBar
         active={activeChip(effective)}
-        factor={factorText(shown.ok ? shown.factor : 1)}
+        factor={factorText(factor)}
+        factorValue={factor}
+        modeLabel={modeLabel}
         moreLabel={moreLabel(effective, pans)}
         onChip={(f) => setView(chipScale(f), units)}
         onMore={() => setSheetOpen(true)}
@@ -147,24 +156,30 @@ export function RecipeView({
             <button
               type="button"
               onClick={() => setView({ mode: "none" }, source)}
-              className="h-11 text-sm font-medium text-primary underline underline-offset-[3px]"
+              aria-label="Reset to original"
+              className="caps-label h-11 px-1 text-xs text-signal hover:text-foreground"
             >
-              Reset to original
+              Reset ↺
             </button>
           )}
         </div>
       </ScaleBar>
       <WarningList notes={notes} />
 
-      <section className="px-6 pt-7" aria-labelledby={headingId}>
-        <h2 id={headingId} className="mb-1.5 text-xl font-medium">
+      <section className="px-4 pt-7" aria-labelledby={headingId}>
+        <h2 id={headingId} className="text-lg">
           Ingredients
         </h2>
+        {lines.length > 0 && (
+          <div aria-hidden className={cn(SPEC_COLUMNS, "caps-label border-b border-foreground pt-3 pb-1.5 text-muted-foreground")}>
+            <span>Qty</span>
+            <span>Ingredient</span>
+            <span className="text-right">Base</span>
+          </div>
+        )}
         {draft.sections.map((s, si) => (
-          <div key={si} className="pt-1">
-            {s.title && (
-              <h3 className="pt-4 pb-1 font-sans text-xs tracking-[0.12em] text-muted-foreground uppercase">{s.title}</h3>
-            )}
+          <div key={si}>
+            {s.title && <h3 className="caps-label pt-3.5 pb-1 text-foreground">{s.title}</h3>}
             <ul>
               {lines.map((l, i) => (l.sectionIndex !== si ? null : <IngredientLine key={l.id} line={l} amount={amounts[i]} />))}
             </ul>

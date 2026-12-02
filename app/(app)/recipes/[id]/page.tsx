@@ -44,14 +44,16 @@ async function Recipe({ params }: { params: PageProps<"/recipes/[id]">["params"]
     >
       <div>
         {draft.steps.length > 0 && (
-          <section className="px-6 pt-8" aria-labelledby={`method-${recipe.id}`}>
-            <h2 id={`method-${recipe.id}`} className="mb-3.5 text-xl font-medium">
+          <section className="px-4 pt-8" aria-labelledby={`method-${recipe.id}`}>
+            <h2 id={`method-${recipe.id}`} className="mb-1.5 text-lg">
               Method
             </h2>
-            <ol className="flex flex-col gap-4 text-[15px] leading-relaxed">
+            <ol className="flex flex-col border-t border-foreground text-[15.5px] leading-[1.55]">
               {draft.steps.map((s, i) => (
-                <li key={i} className="grid grid-cols-[28px_minmax(0,1fr)]">
-                  <span className="font-mono text-primary">{i + 1}</span>
+                <li key={i} className="grid grid-cols-[40px_minmax(0,1fr)] gap-3 border-b border-border py-3.5">
+                  <span aria-hidden className="flex h-[26px] items-center justify-center rounded-[4px] border border-foreground font-mono text-xs font-medium">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                   <div className="flex flex-col gap-3">
                     <span className="whitespace-pre-line">{s.body}</span>
                     {s.photoId && photoOf.has(s.photoId) && (
@@ -61,7 +63,7 @@ async function Recipe({ params }: { params: PageProps<"/recipes/[id]">["params"]
                         height={photoOf.get(s.photoId)!.height}
                         alt={photoOf.get(s.photoId)!.alt ?? `Step ${i + 1}`}
                         sizes="(max-width: 640px) 90vw, 560px"
-                        className="max-h-[320px] w-full rounded-[4px_14px_6px_12px]"
+                        className="max-h-[320px] w-full border border-foreground"
                       />
                     )}
                   </div>
@@ -70,7 +72,7 @@ async function Recipe({ params }: { params: PageProps<"/recipes/[id]">["params"]
             </ol>
           </section>
         )}
-        <p className="px-6 pt-8 pb-12 text-xs text-muted-foreground">
+        <p className="px-4 pt-6 pb-12 font-mono text-[11px] text-muted-foreground">
           Version {recipe.versionNo} · updated {new Date(recipe.updatedAt).toLocaleDateString("en", { dateStyle: "medium" })}
         </p>
       </div>

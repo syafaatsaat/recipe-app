@@ -63,31 +63,32 @@ describe("chips", () => {
 });
 
 describe("warningNotes", () => {
+  const texts = (...a: Parameters<typeof warningNotes>) => warningNotes(...a).map((n) => n.text);
   const input = recipe([flour(1), bakingPowder(1), eggs(2)], { pan: PAN_9_ROUND, yieldQty: 12 });
   const ok = (r: RenderedRecipe) => r;
 
   it("is empty when nothing needs saying", () => {
-    expect(warningNotes(render(input, { mode: "factor", factor: 2 }, "us"), input)).toEqual([]);
+    expect(texts(render(input, { mode: "factor", factor: 2 }, "us"), input)).toEqual([]);
   });
 
   it("names the leavening, both directions", () => {
-    expect(warningNotes(render(input, { mode: "factor", factor: 3 }, "us"), input)).toEqual([
+    expect(texts(render(input, { mode: "factor", factor: 3 }, "us"), input)).toEqual([
       "Baking powder doesn’t always scale past 2×. Consider two batches.",
     ]);
     const two = recipe([bakingPowder(1), { ...bakingPowder(1), id: "soda", name: "baking soda" }]);
-    expect(warningNotes(render(two, { mode: "factor", factor: 0.25 }, "us"), two)).toEqual([
+    expect(texts(render(two, { mode: "factor", factor: 0.25 }, "us"), two)).toEqual([
       "Baking powder and baking soda don’t always scale below ½×. Check the rise.",
     ]);
   });
 
   it("explains a shape change, round to rectangle", () => {
     const r = render(input, { mode: "pan", targetPanId: RECT.id, useDepth: false }, "us", { pans: PANS });
-    expect(warningNotes(r, input, { source: ROUND, target: RECT })).toEqual(["Round to rectangle changes the bake time. Start checking early."]);
+    expect(texts(r, input, { source: ROUND, target: RECT })).toEqual(["Round to rectangle changes the bake time. Start checking early."]);
   });
 
   it("uses the bake hint for depth, never a percentage", () => {
     const r = render(input, { mode: "pan", targetPanId: SHEET.id, useDepth: false }, "us", { pans: PANS });
-    const notes = warningNotes(r, input, { source: ROUND, target: SHEET });
+    const notes = texts(r, input, { source: ROUND, target: SHEET });
     expect(notes).toEqual([
       "Round to rectangle changes the bake time.",
       "The batter will be shallower, so it bakes faster. Start checking early.",
@@ -95,12 +96,20 @@ describe("warningNotes", () => {
     ]);
     expect(notes.join(" ")).not.toMatch(/%/);
     const deeper = ok({ ok: true, factor: 1, units: "us", warnings: ["BAKE_TIME_CHANGES"], bakeHint: { direction: "deeper" }, ingredients: [] });
-    expect(warningNotes(deeper, input)).toEqual(["The batter will be deeper, so it needs longer and maybe a lower oven temperature."]);
+    expect(texts(deeper, input)).toEqual(["The batter will be deeper, so it needs longer and maybe a lower oven temperature."]);
+  });
+
+  it("labels each note for its status light", () => {
+    const r = render(input, { mode: "pan", targetPanId: SHEET.id, useDepth: false }, "us", { pans: PANS });
+    expect(warningNotes(r, input, { source: ROUND, target: SHEET }).map((n) => n.label)).toEqual(["Bake time", "Bake time", "Leavening"]);
+    const depth = ok({ ok: true, factor: 1, units: "us", warnings: ["DEPTH_UNKNOWN"], ingredients: [] });
+    expect(warningNotes(depth, input)[0].label).toBe("Pan depth");
+    expect(warningNotes(render(recipe([flour(1)]), { mode: "yield", targetQty: 2 }, "us"), input)[0].label).toBe("Not scaled");
   });
 
   it("covers the remaining warnings", () => {
     const r = ok({ ok: true, factor: 1, units: "us", warnings: ["BAKE_TIME_CHANGES", "DEPTH_UNKNOWN"], ingredients: [] });
-    expect(warningNotes(r, input)).toEqual([
+    expect(texts(r, input)).toEqual([
       "The bake time may change. Start checking early.",
       "One pan has no depth set, so a 5 cm depth was assumed.",
     ]);
@@ -108,8 +117,8 @@ describe("warningNotes", () => {
 
   it("turns render errors into one sentence", () => {
     const r = render(recipe([flour(1)], { yieldQty: 1 }), { mode: "yield", targetQty: 1000 }, "us");
-    expect(warningNotes(r, input)).toEqual(["That’s outside what the recipe can scale to (0.01× to 100×), so it shows as written."]);
-    expect(warningNotes(render(recipe([flour(1)]), { mode: "yield", targetQty: 2 }, "us"), input)[0]).toMatch(/no yield/);
+    expect(texts(r, input)).toEqual(["That’s outside what the recipe can scale to (0.01× to 100×), so it shows as written."]);
+    expect(texts(render(recipe([flour(1)]), { mode: "yield", targetQty: 2 }, "us"), input)[0]).toMatch(/no yield/);
   });
 });
 

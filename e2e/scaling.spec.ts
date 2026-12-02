@@ -26,7 +26,7 @@ test("chips scale amounts and write the URL; units toggle; reset returns the ori
   await expect(page).toHaveURL(/\?mode=factor&f=2$/);
   await expect(page.getByLabel("Scale factor").filter({ visible: true })).toHaveText("×2");
   await expect(amountOf(page, "granulated sugar")).toHaveText("2½ cups");
-  await expect(page.getByText("orig. 1¼ cups")).toBeVisible();
+  await expect(page.getByText("Base amount 1¼ cups")).toBeVisible();
   await expect(page.getByText("Makes 24 squares")).toBeVisible();
 
   // survives a reload
@@ -42,7 +42,7 @@ test("chips scale amounts and write the URL; units toggle; reset returns the ori
   await page.getByRole("button", { name: "Reset to original" }).click();
   await expect(page).toHaveURL(/\/recipes\/[0-9a-f-]{36}$/);
   await expect(amountOf(page, "granulated sugar")).toHaveText("1¼ cups");
-  await expect(page.getByText(/^orig\./)).toHaveCount(0);
+  await expect(page.getByText(/^Base amount/)).toHaveCount(0);
   await expect(page.getByText(/Oven 350 °F/)).toBeVisible();
 });
 

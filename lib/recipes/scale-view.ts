@@ -82,33 +82,42 @@ function hintSentence(hint: BakeHint): string {
  * The notes between the scale bar and the ingredients, in order: render error,
  * pan shape, depth, leavening. `source` and `target` are the pans when a pan is active.
  */
+/** A scaling note with its status-light label (doc §8, direction L). */
+export interface ScaleNote {
+  label: "Bake time" | "Pan depth" | "Leavening" | "Not scaled";
+  text: string;
+}
+
 export function warningNotes(
   rendered: RenderedRecipe,
   input: RenderInput,
   pans: { source: Pan | null; target: Pan | null } = { source: null, target: null },
-): string[] {
-  if (!rendered.ok) return [ERRORS[rendered.error]];
+): ScaleNote[] {
+  if (!rendered.ok) return [{ label: "Not scaled", text: ERRORS[rendered.error] }];
   const w = new Set<Warning>(rendered.warnings);
-  const notes: string[] = [];
+  const notes: ScaleNote[] = [];
+  const bake = (text: string) => notes.push({ label: "Bake time", text });
 
   if (w.has("SHAPE_CHANGE") && pans.source && pans.target) {
     const from = SHAPE_NAMES[shapeClass(pans.source)];
     const to = SHAPE_NAMES[shapeClass(pans.target)];
-    notes.push(`${cap(from)} to ${to} changes the bake time.${rendered.bakeHint ? "" : " Start checking early."}`);
+    bake(`${cap(from)} to ${to} changes the bake time.${rendered.bakeHint ? "" : " Start checking early."}`);
   }
-  if (rendered.bakeHint) notes.push(hintSentence(rendered.bakeHint));
-  else if (w.has("BAKE_TIME_CHANGES") && !w.has("SHAPE_CHANGE")) notes.push("The bake time may change. Start checking early.");
+  if (rendered.bakeHint) bake(hintSentence(rendered.bakeHint));
+  else if (w.has("BAKE_TIME_CHANGES") && !w.has("SHAPE_CHANGE")) bake("The bake time may change. Start checking early.");
 
-  if (w.has("DEPTH_UNKNOWN")) notes.push("One pan has no depth set, so a 5 cm depth was assumed.");
+  if (w.has("DEPTH_UNKNOWN")) notes.push({ label: "Pan depth", text: "One pan has no depth set, so a 5 cm depth was assumed." });
 
   if (w.has("LEAVENING_EXTREME")) {
     const names = [...new Set(input.ingredients.filter((i) => i.rule === "leavening").map((i) => i.name))];
     const verb = names.length === 1 ? "doesn’t" : "don’t";
-    notes.push(
-      rendered.factor > 1
-        ? `${cap(joinNames(names))} ${verb} always scale past 2×. Consider two batches.`
-        : `${cap(joinNames(names))} ${verb} always scale below ½×. Check the rise.`,
-    );
+    notes.push({
+      label: "Leavening",
+      text:
+        rendered.factor > 1
+          ? `${cap(joinNames(names))} ${verb} always scale past 2×. Consider two batches.`
+          : `${cap(joinNames(names))} ${verb} always scale below ½×. Check the rise.`,
+    });
   }
   return notes;
 }
