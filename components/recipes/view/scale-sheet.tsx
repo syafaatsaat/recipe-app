@@ -12,11 +12,12 @@ import { Dialog, DialogOverlay, DialogPortal } from "@/components/ui/dialog";
 import type { PanOption } from "@/db/pans";
 import { resolveFactor, type RenderInput, type ScaleState } from "@/lib/culinary";
 import {
-  depthApplies, factorText, panOptions, parseFactorInput, parseYieldInput, UI_MAX_FACTOR, UI_MIN_FACTOR,
+  depthApplies, factorText, panOptions, shortPanLabel, parseFactorInput, parseYieldInput, UI_MAX_FACTOR, UI_MIN_FACTOR,
   type PanOptionView,
 } from "@/lib/recipes/scale-view";
 import type { RecipeDraft } from "@/lib/recipes/schema";
 import { PanDiagram } from "./pan-diagram";
+import { KeyLight, ScaleDial } from "./scale-bar";
 import { Segmented } from "./segmented";
 
 type Tab = "factor" | "yield" | "pan";
@@ -38,7 +39,7 @@ export function ScaleSheet({ open, onOpenChange, ...rest }: Props) {
         <DialogOverlay className="bg-foreground/40 supports-backdrop-filter:backdrop-blur-none" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
-          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] w-full max-w-xl flex-col gap-4 overflow-y-auto rounded-t-[22px] bg-card px-6 pt-2.5 pb-7 text-card-foreground outline-none data-open:animate-in data-open:slide-in-from-bottom data-closed:animate-out data-closed:slide-out-to-bottom"
+          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] w-full max-w-xl flex-col gap-3.5 overflow-y-auto rounded-t-[18px] bg-background px-4 pt-2 pb-5 text-foreground shadow-[0_-10px_30px_rgb(0_0_0/0.25)] outline-none data-open:animate-in data-open:slide-in-from-bottom data-closed:animate-out data-closed:slide-out-to-bottom"
         >
           {/* mounted only while open, so each opening starts from the current scale */}
           <SheetBody {...rest} />
@@ -93,21 +94,47 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
   }
 
   const inputBox =
-    "h-[46px] w-full rounded-[10px] border border-input bg-background px-3 font-mono text-[17px] font-medium text-foreground outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive";
+    "h-[52px] w-full rounded-lg border border-input bg-card px-3.5 font-mono text-[18px] font-semibold tracking-normal text-foreground normal-case outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive";
+
+  // what Apply would do, on the display (doc §8, LScale)
+  const chosen = options.find((o) => o.id === panId) ?? null;
+  const preview: { factor: number | null; label: string } =
+    tab === "factor"
+      ? { factor: factorParsed.ok ? factorParsed.factor : null, label: "Factor" }
+      : tab === "yield"
+        ? {
+            factor: yieldResolved?.ok ? yieldResolved.factor : null,
+            label: yieldParsed.ok ? `Yield · ${draft.yieldQty} → ${yieldParsed.qty}` : "Yield",
+          }
+        : {
+            factor: chosen ? chosen.factor : null,
+            label: !chosen || chosen.isOriginal || !source ? "Pan · base" : `Pan · ${shortPanLabel(pans.find((p) => p.id === source.id)?.label ?? "")} → ${shortPanLabel(chosen.label)}`,
+          };
 
   return (
     <>
-      <div aria-hidden className="h-1 w-10 self-center rounded-full bg-border" />
-      <div className="flex items-center justify-between">
-        <DialogPrimitive.Title className="font-heading text-[22px] font-medium">Scale recipe</DialogPrimitive.Title>
+      <div aria-hidden className="h-1 w-10 flex-none self-center rounded-full bg-input" />
+      <div className="-mb-1 flex items-center justify-between">
+        <DialogPrimitive.Title className="text-lg">Scale recipe</DialogPrimitive.Title>
         <DialogPrimitive.Close asChild>
-          <Button variant="ghost" size="icon" aria-label="Close">
-            <XIcon className="size-5" strokeWidth={1.5} />
+          <Button variant="ghost" size="icon" aria-label="Close" className="-mr-2.5 size-11">
+            <XIcon className="size-5" strokeWidth={1.8} />
           </Button>
         </DialogPrimitive.Close>
       </div>
 
-      {tabs.length > 1 && <Segmented role="tablist" label="Scale by" options={tabs} value={tab} onChange={setTab} />}
+      <div className="display-panel flex-none rounded-[14px] px-3.5 pt-3 pb-3.5">
+        <div className="flex items-baseline justify-between gap-3">
+          <span className="caps-label text-display-muted">Preview</span>
+          <span className="caps-label truncate text-display-muted">{preview.label}</span>
+        </div>
+        <div className="mt-0.5 font-mono text-[34px] leading-none font-semibold text-display-foreground">
+          <Fractions text={preview.factor === null ? "×—" : factorText(preview.factor)} />
+        </div>
+        {preview.factor !== null && <ScaleDial factor={preview.factor} />}
+      </div>
+
+      {tabs.length > 1 && <Segmented role="tablist" label="Scale by" options={tabs} value={tab} onChange={setTab} className="flex-none" />}
 
       <form
         className="flex flex-col gap-4"
@@ -118,7 +145,7 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
       >
         {tab === "factor" && (
           <div role={tabs.length > 1 ? "tabpanel" : undefined} id={`${id}-factor`} className="flex flex-col gap-1.5 text-[13px] text-muted-foreground">
-            <label htmlFor={`${id}-f`}>Multiply by</label>
+            <label htmlFor={`${id}-f`} className="caps-label">Multiply by</label>
             <input
               id={`${id}-f`}
               inputMode="decimal"
@@ -130,7 +157,7 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
               aria-describedby={`${id}-f-hint`}
               className={inputBox}
             />
-            <span id={`${id}-f-hint`} className={cn(showErrors && !factorParsed.ok && "text-destructive")}>
+            <span id={`${id}-f-hint`} className={cn("leading-[1.45]", showErrors && !factorParsed.ok && "text-signal")}>
               {showErrors && !factorParsed.ok
                 ? factorParsed.error
                 : `Between ${UI_MIN_FACTOR} and ${UI_MAX_FACTOR}. Amounts round to kitchen measures.`}
@@ -140,7 +167,7 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
 
         {tab === "yield" && (
           <div role="tabpanel" id={`${id}-yield`} className="flex flex-col gap-1.5 text-[13px] text-muted-foreground">
-            <label htmlFor={`${id}-y`}>How many {draft.yieldUnit || "servings"}?</label>
+            <label htmlFor={`${id}-y`} className="caps-label">How many {draft.yieldUnit || "servings"}?</label>
             <div className={cn(inputBox, "flex items-center gap-2 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50", showErrors && yieldError && "border-destructive")}>
               <input
                 id={`${id}-y`}
@@ -152,14 +179,14 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
                 aria-describedby={`${id}-y-hint`}
                 className="w-16 min-w-0 bg-transparent outline-none"
               />
-              {draft.yieldUnit && <span className="font-sans text-[15px] font-normal">{draft.yieldUnit}</span>}
+              {draft.yieldUnit && <span className="font-sans text-[15px] font-normal tracking-normal">{draft.yieldUnit}</span>}
               {yieldResolved?.ok && (
-                <span className="ml-auto text-sm text-primary" aria-label={`Scale factor ${factorText(yieldResolved.factor)}`}>
+                <span className="ml-auto text-sm text-signal" aria-label={`Scale factor ${factorText(yieldResolved.factor)}`}>
                   <Fractions text={factorText(yieldResolved.factor)} />
                 </span>
               )}
             </div>
-            <span id={`${id}-y-hint`} className={cn(showErrors && yieldError && "text-destructive")}>
+            <span id={`${id}-y-hint`} className={cn("leading-[1.45]", showErrors && yieldError && "text-signal")}>
               {showErrors && yieldError ? yieldError : `The recipe makes ${draft.yieldQty}${draft.yieldUnit ? ` ${draft.yieldUnit}` : ""}.`}
             </span>
           </div>
@@ -167,16 +194,24 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
 
         {tab === "pan" && source && (
           <div role="tabpanel" id={`${id}-pan`} className="flex flex-col gap-3">
-            <div role="radiogroup" aria-label="Pan" className="grid grid-cols-2 gap-2.5">
+            <div role="radiogroup" aria-label="Pan" className="grid grid-cols-2 gap-2">
               {options.map((o) => (
                 <PanChoice key={o.id} option={o} checked={o.id === panId} onSelect={() => setPanId(o.id)} />
               ))}
             </div>
             {showDepth ? (
-              <label className="flex min-h-11 items-center gap-3 text-sm">
-                <input type="checkbox" checked={useDepth} onChange={(e) => setUseDepth(e.target.checked)} className="size-5 accent-primary" />
+              <button
+                type="button"
+                role="switch"
+                aria-checked={useDepth}
+                onClick={() => setUseDepth(!useDepth)}
+                className="flex min-h-[52px] items-center justify-between gap-3 rounded-lg text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
                 Use pan depths, not only their size
-              </label>
+                <span aria-hidden className={cn("relative h-7 w-[46px] flex-none rounded-full shadow-[inset_0_1px_3px_rgb(0_0_0/0.3)] transition-colors", useDepth ? "bg-foreground" : "bg-border")}>
+                  <span className={cn("absolute top-[3px] size-[22px] rounded-full bg-card shadow-[0_1px_2px_rgb(0_0_0/0.35)] transition-[left]", useDepth ? "left-[21px]" : "left-[3px]")} />
+                </span>
+              </button>
             ) : (
               <span className="text-[13px] text-muted-foreground">Compares pan sizes and assumes the same depth.</span>
             )}
@@ -184,10 +219,19 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
         )}
 
         {/* stays in reach when the pan grid scrolls */}
-        <div className="sticky -bottom-7 -mx-6 bg-card px-6 pt-2 pb-7">
-          <Button type="submit" size="lg" className="w-full">
-            Apply
-          </Button>
+        <div className="sticky -bottom-5 -mx-4 border-t border-foreground bg-background px-4 pt-2.5 pb-5">
+          <button
+            type="submit"
+            className="key-pressed relative flex h-[52px] w-full items-center justify-center gap-2.5 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <span aria-hidden className="size-1.5 rounded-full bg-display-foreground shadow-[0_0_6px_var(--display-foreground)]" />
+            <span className="caps-label text-[13px]">Apply</span>
+            {preview.factor !== null && (
+              <span className="font-mono text-sm font-semibold text-display-foreground">
+                <Fractions text={factorText(preview.factor)} />
+              </span>
+            )}
+          </button>
         </div>
       </form>
     </>
@@ -195,23 +239,38 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
 }
 
 function PanChoice({ option: o, checked, onSelect }: { option: PanOptionView; checked: boolean; onSelect: () => void }) {
-  const meta = o.disabledReason ?? [o.size, o.isOriginal ? "original" : o.factor !== null && factorText(o.factor)].filter(Boolean).join(" · ");
+  const disabled = o.disabledReason !== null;
+  const factor = o.isOriginal ? "×1" : o.factor !== null ? factorText(o.factor) : null;
+  const meta = o.disabledReason ?? [o.size, o.isOriginal ? "base" : factor].filter(Boolean).join(" · ");
   return (
     <button
       type="button"
       role="radio"
       aria-checked={checked}
-      disabled={o.disabledReason !== null}
+      disabled={disabled}
       aria-label={`${o.label}, ${meta}`}
       onClick={onSelect}
       className={cn(
-        "flex flex-col items-center gap-0.5 rounded-xl px-1.5 pt-2 pb-2.5 text-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-60",
-        checked ? "border-[1.5px] border-primary bg-background" : "border border-input",
+        "relative flex flex-col items-center gap-1 rounded-lg px-2.5 pt-2 pb-2.5 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        disabled
+          ? "border border-dashed border-input text-muted-foreground"
+          : checked
+            ? "border-[1.5px] border-foreground bg-card shadow-[inset_0_2px_3px_rgb(0_0_0/0.12)]"
+            : "key",
       )}
     >
-      <PanDiagram diagram={o.diagram} />
-      <span className="text-sm">{o.label}</span>
-      <span className={cn("font-mono text-xs", o.disabledReason ? "font-sans text-destructive" : "text-muted-foreground")}><Fractions text={meta} /></span>
+      <span className="caps-label self-start text-[10px] text-muted-foreground">{o.isOriginal ? "Base" : "\u00a0"}</span>
+      {!disabled && <KeyLight on={checked} />}
+      <PanDiagram diagram={o.diagram} muted={disabled} />
+      <span className="self-stretch text-center text-sm leading-tight font-semibold">{o.label}</span>
+      {disabled ? (
+        <span className="text-center text-xs leading-[1.35]">{o.disabledReason}</span>
+      ) : (
+        <span className="flex w-full justify-between font-mono text-[11px] font-medium text-muted-foreground">
+          <span>{o.size && <Fractions text={o.size} />}</span>
+          <span className={cn(checked && "text-signal")}>{factor}</span>
+        </span>
+      )}
     </button>
   );
 }

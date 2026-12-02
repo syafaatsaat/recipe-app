@@ -2,11 +2,11 @@ import type { PanDiagram as Diagram } from "@/lib/recipes/scale-view";
 
 // Pans drawn to one shared scale (lib/recipes/scale-view.ts panOptions), with a
 // width rule underneath, as on the canvas.
-export function PanDiagram({ diagram: d }: { diagram: Diagram }) {
+export function PanDiagram({ diagram: d, muted = false }: { diagram: Diagram; muted?: boolean }) {
   const cx = 55;
   const cy = 32;
   return (
-    <svg width="110" height="70" viewBox="0 0 110 70" aria-hidden className="text-foreground">
+    <svg width="110" height="70" viewBox="0 0 110 70" aria-hidden className={muted ? "text-input" : "text-foreground"}>
       {d.kind === "round" && (
         <>
           <circle cx={cx} cy={cy} r={d.r} fill="none" stroke="currentColor" strokeWidth="1" />
