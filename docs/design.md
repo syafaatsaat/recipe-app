@@ -291,7 +291,18 @@ Type: **Archivo** (variable width; titles and headings in caps at about 118% wid
 
 **Scale sheet** (`LScale`): the same Factor / Yield / Pan tabs, wording and limits as the built sheet (0.1–20, "The recipe makes 10 slices."), as a three-position switch. A preview display at the top shows the factor the current tab would apply, with the needle; outside ½–3 it reads "OFF SCALE" instead of pinning the needle. Each pan is a key with its plan drawn to one shared scale (the same `panOptions()` diagrams), its size, and its factor; the recipe's own pan is marked Base, the selected one has its light on, and a pan that can't convert (muffin tin) is dashed with the reason. "Use pan depths" is a toggle switch. Apply is the dark key and repeats the factor ("Apply ×1.84").
 
-Still to decide for L: the shadcn variable mapping, dark mode (the display is already dark), and how hard the keys' bevel and the needle's glow should be (they can tip into looking like a gadget).
+**L in the app** (`app/globals.css`, decided 2026-12-02). Primary actions are dark keys, and orange is kept for signals:
+- `--background` ground, `--card`/`--popover` surface, `--foreground` ink, `--muted-foreground` muted text.
+- `--primary` #1D1D1B with `--primary-foreground` #F7F6F2 (15.6:1).
+- `--muted`, `--secondary` and `--accent` are the recessed grey #DCD9D2. Ink on it is 12.0:1, muted text 4.9:1. Signal orange on it is only 4.05:1, so orange text never sits on recessed grey.
+- `--destructive`, `--ring` and the new `--signal` are #B3410E, and `--signal-strong` is #A33B0C (for the tint). `--warning-muted` is the flagged-row tint #F3E6DD.
+- New `--display`, `--display-foreground` and `--display-muted` are the dark panel and its orange digits and grey labels. `--led` is the decorative indicator dot.
+- `--border` is the rule colour #CFCBC2; `--input` is the control outline #7F7B74.
+- `--radius` is 0.5rem.
+
+Utilities in `globals.css`: `caps-label`, `key`, `key-pressed`, `recessed` and `display-panel`. h1–h3 are Archivo bold caps at 118% width. Fonts load in `app/layout.tsx`: Archivo with the `wdth` axis as `--font-archivo` (sans and heading), and Martian Mono as `--font-martian` (mono).
+
+Still to decide for L: dark mode (the display is already dark), and how hard the keys' bevel and the needle's glow should be (they can tip into looking like a gadget).
 
 ### Pass 1 direction: E, "Japandi with notebook numbers"
 Five directions were tried on the same brownie recipe: A Japandi + wabi-sabi, B mid-century riso, C test-kitchen notebook, D recipe-box cottage, and E. **E won.** It takes A's calm (warm off-white, one muted accent, thin rules, lots of space) and adds C's precision where it matters: monospaced amounts so fractions line up, a large ×factor readout, numbered steps, and pan diagrams with their areas in the scale sheet. Texture (paper grain) appears only on photo placeholders and empty states.
