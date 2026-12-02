@@ -13,7 +13,8 @@
 - [x] **M4: scaling + units on the recipe page** (doc §6 step 4). Chips, scale sheet (factor/yield/pan), US/Metric, Reset, warnings, copy link; state in the URL. Merged.
 - [x] **M5: import** from a link (JSON-LD, microdata) or pasted text, the ingredient-line parser, the review screen, SSRF guard (doc §6 step 5). Merged.
 - [x] **M5b: the Claude Haiku fallback** (doc §6 step 5b, §3.11). Off unless `ANTHROPIC_API_KEY` is set; tests never call the real API. Merged.
-- [ ] **M6 awaiting review** (branch `m6-photos`): photos (doc §6 step 6, §3.12): browser resize, private bucket, cover and per-step, imported photos linked.
+- [x] **M6: photos** (doc §6 step 6, §3.12): browser resize, private bucket, cover and per-step, imported photos linked. Merged.
+- [ ] **M7 in progress** (branch `m7-design-pass-2`): design pass 2 (doc §6 step 7, open items in doc §8 "Not decided yet").
 - Later milestones follow doc §6.
 
 ## Non-negotiable rules
