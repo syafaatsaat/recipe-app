@@ -302,7 +302,16 @@ Type: **Archivo** (variable width; titles and headings in caps at about 118% wid
 
 Utilities in `globals.css`: `caps-label`, `key`, `key-pressed`, `recessed` and `display-panel`. h1–h3 are Archivo bold caps at 118% width. Fonts load in `app/layout.tsx`: Archivo with the `wdth` axis as `--font-archivo` (sans and heading), and Martian Mono as `--font-martian` (mono).
 
-Still to decide for L: dark mode (the display is already dark), and how hard the keys' bevel and the needle's glow should be (they can tip into looking like a gadget).
+**Built in L** (2026-12-02): every screen.
+- **Shared parts:** buttons are keys (`Button` default = pressed dark key, outline = raised key, both `rounded-lg`). Form labels are caps labels, and accent text (links, Undo, Add) is signal orange. A missing photo shows a drafting hatch (`grain`) or a dashed frame with a pan plan.
+- **Recipe screen:** the ×factor display with its dial, and the scale keys. Warnings are status lights, and each note from `warningNotes()` carries a label: Bake time, Pan depth, Leavening or Not scaled. Ingredients are the Qty | Ingredient | Base table, and the Base cell is read as "Base amount …".
+- **List:** the count display, then framed thumbnails and a mono spec line.
+- **Editor:** a "Saves as v2 → v3" display next to Save.
+- **Import:** a confidence meter on each flagged line, and the import bar is a display.
+- **Not built:** the catalogue number ("No. 014"). A number that holds across deletes needs a stored per-user number, which is a schema change, so it waits for a decision.
+- **Font rendering:** Linux Chromium hints Archivo and spaces letters unevenly. macOS, iOS and Windows don't. Take screenshots with `--font-render-hinting=none`.
+
+Still to decide for L: dark mode (the display is already dark), how hard the keys' bevel and the needle's glow should be (they can tip into looking like a gadget), and the catalogue number above.
 
 ### Pass 1 direction: E, "Japandi with notebook numbers"
 Five directions were tried on the same brownie recipe: A Japandi + wabi-sabi, B mid-century riso, C test-kitchen notebook, D recipe-box cottage, and E. **E won.** It takes A's calm (warm off-white, one muted accent, thin rules, lots of space) and adds C's precision where it matters: monospaced amounts so fractions line up, a large ×factor readout, numbered steps, and pan diagrams with their areas in the scale sheet. Texture (paper grain) appears only on photo placeholders and empty states.

@@ -63,7 +63,7 @@ export function IngredientPicker({
           type="button"
           disabled={!name.trim()}
           className={cn(
-            "inline-flex h-9 max-w-full items-center gap-1 rounded-full border px-3 text-sm disabled:opacity-50",
+            "inline-flex h-9 max-w-full items-center gap-1 rounded-md border px-3 text-sm disabled:opacity-50",
             value
               ? "border-primary bg-accent"
               : "border-dashed border-destructive bg-card text-destructive",
@@ -93,7 +93,7 @@ export function IngredientPicker({
                       <span>{r.name}</span>
                       <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
                         {r.mine ? "mine" : "catalog"}
-                        {value?.id === r.id && <Check className="size-4 text-primary" />}
+                        {value?.id === r.id && <Check className="size-4 text-signal" />}
                       </span>
                     </CommandItem>
                   ))}
@@ -101,7 +101,7 @@ export function IngredientPicker({
               )}
               <CommandGroup>
                 {query.trim() && (
-                  <CommandItem value="__add" onSelect={() => setAdding(true)} className="py-2.5 font-medium text-primary">
+                  <CommandItem value="__add" onSelect={() => setAdding(true)} className="py-2.5 font-medium text-signal">
                     <Plus className="size-4" /> Add “{query.trim()}” to my ingredients
                   </CommandItem>
                 )}
@@ -147,13 +147,13 @@ function AddForm({
     <div className="flex flex-col gap-3.5 p-4">
       <p className="font-heading text-lg font-medium">Add to my ingredients</p>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor={`${uid}new-ing-name`} className="text-[13px] font-normal text-muted-foreground">
+        <Label htmlFor={`${uid}new-ing-name`} className="caps-label text-muted-foreground">
           Name
         </Label>
         <Input id={`${uid}new-ing-name`} value={name} onChange={(e) => setName(e.target.value)} />
       </div>
       <div className="flex flex-col gap-1.5">
-        <Label htmlFor={`${uid}new-ing-grams`} className="text-[13px] font-normal text-muted-foreground">
+        <Label htmlFor={`${uid}new-ing-grams`} className="caps-label text-muted-foreground">
           Weight of 1 cup, in grams (optional)
         </Label>
         <div className="flex items-center gap-2">

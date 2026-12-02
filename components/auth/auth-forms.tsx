@@ -20,7 +20,7 @@ function Field(props: { name: string; label: string; hint?: string } & React.Com
   const id = `${useId()}${name}`;
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id} className="text-[13px] font-normal text-muted-foreground">
+      <Label htmlFor={id} className="caps-label text-muted-foreground">
         {label}
       </Label>
       <Input id={id} name={name} aria-describedby={hint ? `${id}-hint` : undefined} {...input} />
@@ -69,7 +69,7 @@ export function SignInForm({ next, notice }: { next?: string; notice?: string })
         {pending ? "Signing in…" : "Sign in"}
       </Button>
       <div className="flex justify-between text-sm">
-        <Link href="/signup" className="text-primary underline underline-offset-3">
+        <Link href="/signup" className="text-signal underline underline-offset-3">
           Create an account
         </Link>
         <Link href="/forgot-password" className="text-muted-foreground underline underline-offset-3">
@@ -101,7 +101,7 @@ export function SignUpForm() {
       </Button>
       <p className="text-sm">
         Already have one?{" "}
-        <Link href="/login" className="text-primary underline underline-offset-3">
+        <Link href="/login" className="text-signal underline underline-offset-3">
           Sign in
         </Link>
       </p>
@@ -118,7 +118,7 @@ export function ForgotPasswordForm() {
       <Button type="submit" size="lg" disabled={pending}>
         {pending ? "Sending…" : "Send reset link"}
       </Button>
-      <Link href="/login" className="text-sm text-primary underline underline-offset-3">
+      <Link href="/login" className="text-sm text-signal underline underline-offset-3">
         Back to sign in
       </Link>
     </form>

@@ -29,7 +29,7 @@ export function LinkForm() {
   const id = useId();
   return (
     <form action={action} className="flex flex-col gap-3">
-      <Label htmlFor={`${id}url`} className="text-[13px] font-normal text-muted-foreground">
+      <Label htmlFor={`${id}url`} className="caps-label text-muted-foreground">
         Recipe link
       </Label>
       <Input
@@ -63,7 +63,7 @@ export function PasteForm({ fromJob, label = "Recipe text" }: { fromJob?: string
   const id = useId();
   return (
     <form action={action} className="flex flex-col gap-3">
-      <Label htmlFor={`${id}text`} className="text-[13px] font-normal text-muted-foreground">
+      <Label htmlFor={`${id}text`} className="caps-label text-muted-foreground">
         {label}
       </Label>
       <Textarea

@@ -52,7 +52,8 @@ test("write a recipe, see it rendered, edit it to version 2, delete it", async (
   // edit → version 2
   await page.getByRole("button", { name: "Recipe options" }).click();
   await page.getByRole("menuitem", { name: "Edit recipe" }).click();
-  await expect(page.getByText("Saving makes version 2. Version 1 stays in history.")).toBeVisible();
+  await expect(page.getByText("v1 → v2")).toBeVisible();
+  await expect(page.getByText("version 2. Version 1 stays in history.")).toBeAttached();
   await page.getByLabel("Title").filter({ visible: true }).fill("Test brownies, less sweet");
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByRole("heading", { name: "Test brownies, less sweet" })).toBeVisible();

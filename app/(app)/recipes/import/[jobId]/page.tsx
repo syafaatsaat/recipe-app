@@ -72,7 +72,7 @@ async function Review({ params }: { params: PageProps<"/recipes/import/[jobId]">
 export default function ImportReviewPage({ params }: PageProps<"/recipes/import/[jobId]">) {
   return (
     <main className="flex flex-1 flex-col">
-      <Suspense fallback={<div className="mx-6 mt-4 h-[76px] rounded-xl bg-muted" />}>
+      <Suspense fallback={<div className="mx-6 mt-4 h-[76px] rounded-[10px] bg-muted" />}>
         <Review params={params} />
       </Suspense>
     </main>

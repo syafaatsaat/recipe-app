@@ -27,7 +27,7 @@ export function SearchField() {
   }
 
   return (
-    <label className="flex h-11 items-center gap-2.5 rounded-full border border-input bg-card px-4">
+    <label className="recessed flex h-[46px] items-center gap-2.5 rounded-[10px] px-3.5 focus-within:ring-3 focus-within:ring-ring/50">
       <Search className="size-[18px] text-muted-foreground" strokeWidth={1.6} aria-hidden />
       <input
         type="search"
@@ -35,7 +35,7 @@ export function SearchField() {
         placeholder="Search recipes"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground md:text-[15px]"
+        className="flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
       />
     </label>
   );

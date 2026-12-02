@@ -8,7 +8,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="mx-auto flex w-full max-w-xl flex-1 flex-col">
       <header className="flex h-16 items-center justify-between px-4">
-        <Link href="/recipes" className="px-2 text-xs tracking-[0.12em] text-muted-foreground uppercase no-underline">
+        <Link href="/recipes" className="caps-label px-2 text-muted-foreground no-underline hover:text-foreground">
           Recipes
         </Link>
         <Suspense fallback={<div className="size-11" />}>

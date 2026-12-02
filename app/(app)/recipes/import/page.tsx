@@ -20,7 +20,7 @@ export default function ImportPage() {
           Cancel
         </Link>
       </div>
-      <Suspense fallback={<div className="h-[46px] rounded-full border border-input" />}>
+      <Suspense fallback={<div className="recessed h-[46px] rounded-[10px]" />}>
         <Start />
       </Suspense>
     </main>

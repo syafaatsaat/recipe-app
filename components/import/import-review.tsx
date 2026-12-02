@@ -20,7 +20,7 @@ import { PasteForm } from "./import-forms";
 
 type Line = RecipeDraft["sections"][number]["ingredients"][number];
 
-const CHIP = "inline-flex min-h-8 items-center rounded-2xl px-[11px] text-[13.5px]";
+const CHIP = "inline-flex min-h-8 items-center rounded-md px-[11px] text-[13.5px]";
 const CHIPS = {
   qty: cn(CHIP, "border border-input/60 bg-card font-mono font-medium"),
   unit: cn(CHIP, "border border-input/60 bg-card"),
@@ -41,9 +41,9 @@ const hostOf = (url: string | null) => {
 
 function FetchRow({ url, state }: { url: string | null; state: "Read" | "Pasted" | "Failed" }) {
   return (
-    <div className="flex h-[46px] items-center gap-2 rounded-full border border-input/60 bg-card px-4">
+    <div className="recessed flex h-[46px] items-center gap-2 rounded-[10px] px-3.5">
       <span className="min-w-0 flex-1 truncate text-[12.5px]">{hostOf(url) ?? "Pasted text"}</span>
-      <span className={cn("text-[13px] font-medium", state === "Failed" ? "text-destructive" : "text-primary")}>{state}</span>
+      <span className={cn("text-[13px] font-medium", state === "Failed" ? "text-signal" : "text-foreground")}>{state}</span>
     </div>
   );
 }
@@ -106,7 +106,7 @@ function Removed({ text, what, onUndo, className }: { text: string; what: string
     <li data-removed className={cn("flex items-center gap-2 border-b border-border py-2", className)}>
       <span className="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground line-through">{text}</span>
       <span className="sr-only">{what} removed.</span>
-      <button type="button" onClick={onUndo} className="flex min-h-11 items-center px-1 text-sm font-medium text-primary">
+      <button type="button" onClick={onUndo} className="flex min-h-11 items-center px-1 text-sm font-medium text-signal">
         Undo
       </button>
     </li>
@@ -184,18 +184,27 @@ function ReviewLine({
       data-flagged={low || undefined}
       className={cn(
         "border-b border-border py-3",
-        low && "-mx-3 border-l-2 border-l-destructive bg-warning-muted px-3",
+        low && "-mx-3 border-l-2 border-l-led bg-warning-muted px-3",
       )}
     >
       {low && (
-        <p className="mb-1.5 flex justify-between text-xs text-destructive">
-          <span>Check this one</span>
-          <span className="font-mono">{parse.confidence.toFixed(2)}</span>
+        <p className="mb-1.5 flex items-center justify-between gap-3 text-signal-strong">
+          <span className="caps-label">Check this one</span>
+          {/* L: a confidence meter (doc §8, LImport) */}
+          <span className="flex items-center gap-2">
+            <span aria-hidden className="relative h-1.5 w-10 overflow-hidden rounded-full bg-border">
+              <span className="absolute inset-y-0 left-0 bg-led" style={{ width: `${Math.round(parse.confidence * 100)}%` }} />
+            </span>
+            <span className="font-mono text-xs font-medium">
+              <span className="sr-only">confidence </span>
+              {parse.confidence.toFixed(2)}
+            </span>
+          </span>
         </p>
       )}
       <div className="mb-2 flex items-start gap-1">
         <div className="min-w-0 flex-1">
-          {moved && <p className="mb-0.5 text-xs text-primary">Moved from the method</p>}
+          {moved && <p className="caps-label mb-0.5 text-[10px] text-muted-foreground">Moved from the method</p>}
           <p className="font-mono text-xs leading-snug text-muted-foreground">{parse.raw}</p>
         </div>
         <MoveButton to="method" what={parse.raw} onClick={onMove} />
@@ -205,7 +214,7 @@ function ReviewLine({
       {using && (
         <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
           <span className="flex-1">Using the AI’s reading.</span>
-          <button type="button" onClick={onSuggestion} className="flex min-h-11 items-center px-1 text-sm font-medium text-primary">
+          <button type="button" onClick={onSuggestion} className="flex min-h-11 items-center px-1 text-sm font-medium text-signal">
             Undo
           </button>
         </p>
@@ -213,14 +222,14 @@ function ReviewLine({
       {!using && parse.info.length > 0 && <p className="mt-2 text-xs text-muted-foreground">{parse.info.join(" · ")}</p>}
       {!shown.match && <p className="mt-2 text-xs text-muted-foreground">Not in your ingredients yet, so it can’t show grams. Match it in the editor.</p>}
       {low && suggestion && (
-        <div className="mt-2.5 flex flex-col gap-2 rounded-xl border border-border bg-card p-3">
+        <div className="mt-2.5 flex flex-col gap-2 rounded-[10px] border border-border bg-card p-3">
           <p className="text-xs text-muted-foreground">AI suggests</p>
           <Chips line={suggestion.line} match={suggestion.match} label="AI suggests" />
           <Button
             type="button"
             onClick={onSuggestion}
             aria-label={`Use the AI’s reading: ${parse.raw}`}
-            className="h-10 self-start rounded-full px-4"
+            className="h-10 self-start px-4"
           >
             Use this
           </Button>
@@ -233,7 +242,7 @@ function ReviewLine({
             type="button"
             variant="outline"
             onClick={onAccept}
-            className="h-10 rounded-full border-primary px-4 whitespace-nowrap text-primary hover:bg-accent"
+            className="h-10 border-foreground px-4 whitespace-nowrap"
           >
             {parse.fix.label}
           </Button>
@@ -381,7 +390,7 @@ export function ImportReview({
       <FetchRow url={fetchedUrl ?? source.url} state={source.method === "paste" ? "Pasted" : "Read"} />
 
       <section className="flex items-center gap-3.5 border-b border-border pb-4" aria-labelledby={`${uid}title`}>
-        <div aria-hidden className="grain size-[76px] flex-none rounded-[4px_14px_6px_12px]" />
+        <div aria-hidden className="grain size-[76px] flex-none border border-dashed border-input" />
         <div className="flex min-w-0 flex-col gap-[3px]">
           <h1 id={`${uid}title`} className="text-xl leading-tight font-semibold">
             {draft.title}
@@ -396,24 +405,24 @@ export function ImportReview({
       </section>
 
       {duplicate && (
-        <p className="rounded-xl border border-border bg-card px-4 py-3 text-sm leading-snug">
+        <p className="rounded-[10px] border border-border bg-card px-4 py-3 text-sm leading-snug">
           You imported this on {new Date(duplicate.createdAt).toLocaleDateString("en", { dateStyle: "medium" })}.{" "}
           <Link href={`/recipes/${duplicate.id}`}>Open “{duplicate.title}”</Link>, or import it again as a new recipe.
         </p>
       )}
 
       {source.method === "llm" && (
-        <p role="note" className="rounded-xl border border-border bg-card px-4 py-3 text-sm leading-snug">
+        <p role="note" className="rounded-[10px] border border-border bg-card px-4 py-3 text-sm leading-snug">
           This page had no recipe data, so AI read it. Check it against the original before you import.
         </p>
       )}
 
       <section aria-labelledby={`${uid}ing`} className="flex flex-col">
         <div className="flex items-baseline justify-between">
-          <h2 id={`${uid}ing`} className="text-lg font-medium">
+          <h2 id={`${uid}ing`} className="text-lg">
             Check the ingredients
           </h2>
-          <span className={cn("text-[13px]", flagged ? "text-destructive" : "text-primary")}>
+          <span className={cn("flex-none font-mono text-xs font-semibold whitespace-nowrap uppercase", flagged ? "text-signal" : "text-muted-foreground")}>
             {lineCount === 0 ? "None found" : flagged ? `${flagged} to check` : "All checked"}
           </span>
         </div>
@@ -422,7 +431,7 @@ export function ImportReview({
           return (
             <div key={si} className="flex flex-col">
               {s.title && draft.sections.length > 1 && (
-                <h3 className="pt-4 text-xs tracking-[0.12em] text-muted-foreground uppercase">{s.title}</h3>
+                <h3 className="caps-label pt-4 text-foreground">{s.title}</h3>
               )}
               <ul className="flex flex-col">
                 {s.ingredients.map((l, li) => {
@@ -494,9 +503,9 @@ export function ImportReview({
               n += 1;
               return (
                 <li key={t.id} className="grid grid-cols-[28px_minmax(0,1fr)_auto_auto] items-start gap-x-1 border-b border-border py-2.5">
-                  <span className="font-mono text-primary">{n}</span>
+                  <span className="font-mono text-muted-foreground">{String(n).padStart(2, "0")}</span>
                   <span>
-                    {t.fromIngredients && <span className="block text-xs text-primary">Moved from the ingredients</span>}
+                    {t.fromIngredients && <span className="caps-label block text-[10px] text-muted-foreground">Moved from the ingredients</span>}
                     {t.body}
                   </span>
                   <MoveButton to="ingredients" what={t.body} onClick={t.move} />
@@ -508,17 +517,23 @@ export function ImportReview({
         )}
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-border bg-card">
-        <div className="mx-auto flex max-w-xl items-center gap-3.5 px-6 pt-3 pb-5">
-          <p className={cn("flex-1 text-[13px] leading-[1.4]", error ? "text-destructive" : "text-muted-foreground")} role={error ? "alert" : undefined}>
-            {error ??
-              (flagged
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-foreground bg-background">
+        <div className="mx-auto flex max-w-xl items-center gap-3 px-4 pt-2.5 pb-5">
+          {error ? (
+            <p className="flex-1 text-[13px] leading-[1.4] text-signal" role="alert">
+              {error}
+            </p>
+          ) : (
+            // L: what's left to check, on the dark display (doc §8, LImport)
+            <p className="display-panel flex min-h-12 flex-1 items-center rounded-lg px-3 py-1.5 text-[11.5px] leading-[1.35] text-display-muted">
+              {flagged
                 ? `${flagged} ${flagged === 1 ? "line" : "lines"} still flagged. You can import now and fix them later.`
                 : source.url
                   ? "Saved as version 1, with the source link."
-                  : "Saved as version 1.")}
-          </p>
-          <Button type="button" size="lg" onClick={doImport} disabled={pending} className="h-12 rounded-3xl px-6">
+                  : "Saved as version 1."}
+            </p>
+          )}
+          <Button type="button" size="lg" onClick={doImport} disabled={pending} className="h-12 px-6">
             {pending ? "Importing…" : "Import"}
           </Button>
         </div>
