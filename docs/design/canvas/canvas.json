@@ -328,6 +328,16 @@
    "is_interactive": true,
    "radius": 28,
    "page": "ldir"
+  },
+  "LScale.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "L · Scale sheet (Factor / Yield / Pan)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "ldir"
   }
  },
  "order": [
@@ -359,7 +369,8 @@
   "LRecipe.dc.html",
   "LList.dc.html",
   "LEditor.dc.html",
-  "LImport.dc.html"
+  "LImport.dc.html",
+  "LScale.dc.html"
  ],
  "notes": {
   "heading": {
@@ -623,11 +634,11 @@
    "y": -300,
    "text": "L · Kitchen instrument (chosen)",
    "kind": "title1",
-   "maxW": 1800,
+   "maxW": 2270,
    "page": "ldir"
   },
   "lTok": {
-   "x": 1880,
+   "x": 2350,
    "y": 0,
    "w": 360,
    "fill": "orange",

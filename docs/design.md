@@ -289,7 +289,9 @@ L treats the app as a precision kitchen tool:
 
 Type: **Archivo** (variable width; titles and headings in caps at about 118% width, labels in caps at 112% width with +0.14em tracking) and **Martian Mono** for every number (amounts, ×factor, catalogue numbers, specs). Both are on Google Fonts under the SIL Open Font License. Photos have square corners and a 1 px ink frame; keys and fields have 8 px radii; the display has 14 px.
 
-Still to decide for L: the shadcn variable mapping, dark mode (the display is already dark), how hard the keys' bevel and the needle's glow should be (they can tip into looking like a gadget), and the scale sheet (Factor / Yield / Pan), which isn't drawn in L yet.
+**Scale sheet** (`LScale`): the same Factor / Yield / Pan tabs, wording and limits as the built sheet (0.1–20, "The recipe makes 10 slices."), as a three-position switch. A preview display at the top shows the factor the current tab would apply, with the needle; outside ½–3 it reads "OFF SCALE" instead of pinning the needle. Each pan is a key with its plan drawn to one shared scale (the same `panOptions()` diagrams), its size, and its factor; the recipe's own pan is marked Base, the selected one has its light on, and a pan that can't convert (muffin tin) is dashed with the reason. "Use pan depths" is a toggle switch. Apply is the dark key and repeats the factor ("Apply ×1.84").
+
+Still to decide for L: the shadcn variable mapping, dark mode (the display is already dark), and how hard the keys' bevel and the needle's glow should be (they can tip into looking like a gadget).
 
 ### Pass 1 direction: E, "Japandi with notebook numbers"
 Five directions were tried on the same brownie recipe: A Japandi + wabi-sabi, B mid-century riso, C test-kitchen notebook, D recipe-box cottage, and E. **E won.** It takes A's calm (warm off-white, one muted accent, thin rules, lots of space) and adds C's precision where it matters: monospaced amounts so fractions line up, a large ×factor readout, numbered steps, and pan diagrams with their areas in the scale sheet. Texture (paper grain) appears only on photo placeholders and empty states.

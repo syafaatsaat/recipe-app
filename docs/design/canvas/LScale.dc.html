@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>L · Scale recipe sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=Martian+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#B3410E}a:hover{color:#1D1D1B}
+.lscroll::-webkit-scrollbar{display:none}
+.lcap{font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #EAE8E3; color: #1D1D1B; font-family: 'Archivo', system-ui, sans-serif">
+
+<div aria-hidden="true" style="padding: 54px 16px 0">
+<img src="/_blob/fa1cfe82b19c0b90605607b7a16ed416" alt="" style="display: block; width: 358px; height: 150px; object-fit: cover; border: 1px solid #1D1D1B; box-sizing: border-box">
+<div style="margin-top: 14px; font-stretch: 118%; font-weight: 700; font-size: 28px; text-transform: uppercase">Butterscotch cake</div>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(29,29,27,.55)"></div>
+
+<div role="dialog" aria-label="Scale recipe" style="position: absolute; left: 0; right: 0; bottom: 0; top: 96px; background: #EAE8E3; border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(0,0,0,.25); display: flex; flex-direction: column">
+<div class="lscroll" style="flex: 1; overflow-y: auto; scrollbar-width: none; padding: 8px 16px 0">
+<div aria-hidden="true" style="width: 40px; height: 4px; border-radius: 2px; background: #7F7B74; margin: 0 auto"></div>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px">
+<h2 style="margin: 0; font-stretch: 118%; font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: 0.02em">Scale recipe</h2>
+<button aria-label="Close" style="width: 44px; height: 44px; margin-right: -10px; border: 0; background: transparent; color: #1D1D1B; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<div style="margin-top: 4px; padding: 12px 14px 14px; border-radius: 14px; background: #1D1D1B; box-shadow: inset 0 2px 6px rgba(0,0,0,.5)">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span class="lcap" style="color: #A9A69E">Preview</span>
+<span class="lcap" style="color: #A9A69E">{{previewLabel}}</span>
+</div>
+<div style="margin-top: 2px; font: 600 34px/1 'Martian Mono', monospace; color: #FF8A3D">{{previewText}}</div>
+<div aria-hidden="true" style="position: relative; height: 40px; margin-top: 10px">
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="26">
+<div style="position: absolute; bottom: 14px; left: {{t.x}}; width: 1px; height: {{t.h}}; background: #A9A69E"></div>
+</sc-for>
+<sc-for list="{{labels}}" as="l" hint-placeholder-count="4">
+<div style="position: absolute; bottom: 0; left: {{l.x}}; transform: translateX(-50%); font: 500 10px 'Martian Mono', monospace; color: #A9A69E">{{l.t}}</div>
+</sc-for>
+<sc-if value="{{onScale}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; bottom: 12px; left: {{needle}}; width: 2px; height: 28px; margin-left: -1px; background: #FF8A3D; box-shadow: 0 0 8px rgba(255,138,61,.6)"></div>
+</sc-if>
+<sc-if value="{{offScale}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; bottom: 14px; right: 0; display: flex; align-items: center; gap: 4px; font: 600 10px 'Martian Mono', monospace; color: #FF8A3D">OFF SCALE<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l6 4-6 4z" fill="#FF8A3D"/></svg></div>
+</sc-if>
+</div>
+</div>
+
+<div role="tablist" aria-label="Scale by" style="margin-top: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 3px; border-radius: 10px; background: #DCD9D2; box-shadow: inset 0 1px 3px rgba(0,0,0,.18)">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{isFactor}}" hint-placeholder-val="{{false}}">
+<div role="tabpanel" style="margin-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<label class="lcap" style="display: flex; flex-direction: column; gap: 6px; color: #5C5A54">Multiply by
+<span style="height: 52px; box-sizing: border-box; border: 1px solid #7F7B74; border-radius: 8px; background: #F7F6F2; padding: 0 14px; display: flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0"><span style="font: 500 18px 'Martian Mono', monospace; color: #5C5A54">×</span><input inputmode="decimal" autocomplete="off" placeholder="1.5" value="{{fText}}" onChange="{{setF}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 600 18px 'Martian Mono', monospace; color: #1D1D1B"></span>
+</label>
+<span style="font-size: 13px; line-height: 1.45; color: {{fHintColor}}">{{fHint}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isYield}}" hint-placeholder-val="{{false}}">
+<div role="tabpanel" style="margin-top: 16px; display: flex; flex-direction: column; gap: 6px">
+<label class="lcap" style="display: flex; flex-direction: column; gap: 6px; color: #5C5A54">How many slices?
+<span style="height: 52px; box-sizing: border-box; border: 1px solid #7F7B74; border-radius: 8px; background: #F7F6F2; padding: 0 14px; display: flex; align-items: center; gap: 8px; text-transform: none; letter-spacing: 0"><input inputmode="decimal" autocomplete="off" value="{{yText}}" onChange="{{setY}}" style="width: 64px; min-width: 0; border: 0; outline: none; background: transparent; font: 600 18px 'Martian Mono', monospace; color: #1D1D1B"><span style="font: 400 15px 'Archivo', sans-serif; color: #1D1D1B">slices</span><span style="margin-left: auto; font: 600 14px 'Martian Mono', monospace; color: #B3410E">{{yFactor}}</span></span>
+</label>
+<span style="font-size: 13px; line-height: 1.45; color: {{yHintColor}}">{{yHint}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isPan}}" hint-placeholder-val="{{true}}">
+<div role="tabpanel" style="margin-top: 14px">
+<div role="radiogroup" aria-label="Pan" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{pans}}" as="p" hint-placeholder-count="8">
+<button role="radio" aria-checked="{{p.on}}" aria-disabled="{{p.off}}" onClick="{{p.pick}}" style="{{p.style}}">
+<span style="display: flex; justify-content: space-between; align-items: center; width: 100%">
+<sc-if value="{{p.isBase}}" hint-placeholder-val="{{false}}"><span class="lcap" style="font-size: 10px; color: #5C5A54">Base</span></sc-if>
+<sc-if value="{{p.notBase}}" hint-placeholder-val="{{true}}"><span></span></sc-if>
+<span aria-hidden="true" style="{{p.led}}"></span>
+</span>
+<svg width="110" height="70" viewBox="0 0 110 70" aria-hidden="true">
+<sc-if value="{{p.round}}" hint-placeholder-val="{{false}}"><circle cx="55" cy="30" r="{{p.r}}" fill="none" stroke="{{p.ink}}" stroke-width="1"></circle></sc-if>
+<sc-if value="{{p.rect}}" hint-placeholder-val="{{true}}"><rect x="{{p.x}}" y="{{p.y}}" width="{{p.w}}" height="{{p.h}}" fill="none" stroke="{{p.ink}}" stroke-width="1"></rect></sc-if>
+<sc-if value="{{p.ring}}" hint-placeholder-val="{{false}}"><circle cx="55" cy="30" r="22" fill="none" stroke="{{p.ink}}" stroke-width="1"></circle><circle cx="55" cy="30" r="7" fill="none" stroke="{{p.ink}}" stroke-width="1"></circle></sc-if>
+<sc-if value="{{p.muffin}}" hint-placeholder-val="{{false}}"><g fill="none" stroke="{{p.ink}}" stroke-width="1"><circle cx="31" cy="20" r="7"></circle><circle cx="47" cy="20" r="7"></circle><circle cx="63" cy="20" r="7"></circle><circle cx="79" cy="20" r="7"></circle><circle cx="31" cy="38" r="7"></circle><circle cx="47" cy="38" r="7"></circle><circle cx="63" cy="38" r="7"></circle><circle cx="79" cy="38" r="7"></circle></g></sc-if>
+<sc-if value="{{p.hasRule}}" hint-placeholder-val="{{true}}"><g stroke="#5C5A54" stroke-width="0.8"><path d="{{p.rule}}"></path></g></sc-if>
+</svg>
+<span style="font-size: 14px; font-weight: 600; line-height: 1.2">{{p.label}}</span>
+<span style="display: flex; justify-content: space-between; width: 100%; font: 500 11px 'Martian Mono', monospace; color: #5C5A54"><span>{{p.size}}</span><span style="color: {{p.fColor}}">{{p.fText}}</span></span>
+<sc-if value="{{p.off}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; line-height: 1.35; color: #5C5A54; text-align: left">{{p.why}}</span></sc-if>
+</button>
+</sc-for>
+</div>
+<sc-if value="{{depthApplies}}" hint-placeholder-val="{{true}}">
+<button role="switch" aria-checked="{{depth}}" onClick="{{toggleDepth}}" style="margin-top: 12px; width: 100%; min-height: 52px; padding: 8px 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; cursor: pointer; color: #1D1D1B">
+<span style="font-size: 14px; line-height: 1.4">Use pan depths, not only their size<span style="display: block; font: 400 11px 'Martian Mono', monospace; color: #5C5A54">{{depthNote}}</span></span>
+<span aria-hidden="true" style="{{switchTrack}}"><span style="{{switchKnob}}"></span></span>
+</button>
+</sc-if>
+<sc-if value="{{noDepth}}" hint-placeholder-val="{{false}}"><p style="margin: 12px 0 0; font-size: 13px; color: #5C5A54">Compares pan sizes and assumes the same depth.</p></sc-if>
+</div>
+</sc-if>
+<div style="height: 20px"></div>
+</div>
+
+<div style="padding: 10px 16px 20px; border-top: 1px solid #1D1D1B; background: #EAE8E3">
+<button style="width: 100%; height: 52px; border: 0; border-radius: 8px; background: #1D1D1B; color: #F7F6F2; box-shadow: inset 0 2px 3px rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #FF8A3D; box-shadow: 0 0 6px #FF8A3D"></span><span class="lcap" style="font-size: 13px; color: #F7F6F2">Apply</span><span style="font: 600 14px 'Martian Mono', monospace; color: #FF8A3D">{{applyText}}</span></button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+// Pan options and factors are real panOptions() output for a 9 in round source (lib/recipes/scale-view.ts).
+const PANS = [
+  { id: "r9", label: "9 in round", size: "63.6 in²", f: 1, fd: 1, base: true, kind: "round", r: 17.31 },
+  { id: "r8", label: "8 in round", size: "50.3 in²", f: 0.79, fd: 0.79, kind: "round", r: 15.38 },
+  { id: "s8", label: "8×8 in square", size: "64 in²", f: 1.01, fd: 1.01, kind: "rect", w: 30.77, h: 30.77 },
+  { id: "r913", label: "9×13 in rectangle", size: "117 in²", f: 1.84, fd: 1.84, kind: "rect", w: 50, h: 34.62 },
+  { id: "loaf", label: "9×5 in loaf", size: "45 in²", f: 0.71, fd: 1.06, kind: "rect", w: 34.62, h: 19.23 },
+  { id: "half", label: "Half sheet (18×13 in)", size: "234 in²", f: 3.68, fd: 1.84, kind: "rect", w: 69.23, h: 50 },
+  { id: "bundt", label: "10-cup bundt", size: "10 cups", f: 1.13, fd: 1.13, kind: "ring" },
+  { id: "muffin", label: "12-cup muffin tin", size: "12 cups", f: null, fd: null, kind: "muffin", why: "Can’t convert a cake pan to muffins" }
+];
+const X0 = 4, W = 306;
+const xAt = (f) => X0 + ((f - 0.5) / 2.5) * W;
+const fmt = (f) => "×" + (Math.round(f * 100) / 100);
+const num = (s) => { const t = String(s).trim().replace(/^[×x]\s*/i, "").replace("½", ".5"); const n = Number(t); return t !== "" && isFinite(n) ? n : null; };
+class Component extends DCLogic {
+  state = { tab: "pan", fText: "1.5", yText: "18", pan: "r913", depth: false };
+  renderVals() {
+    const s = this.state;
+    const set = (p) => () => this.setState(p);
+    const tabStyle = (on) => "height: 40px; border: 0; border-radius: 7px; cursor: pointer; font: 600 12px 'Archivo', sans-serif; font-stretch: 112%; letter-spacing: .12em; text-transform: uppercase; " + (on ? "background: #F7F6F2; color: #1D1D1B; box-shadow: 0 1px 2px rgba(0,0,0,.25)" : "background: transparent; color: #5C5A54");
+    const tabs = [["factor", "Factor"], ["yield", "Yield"], ["pan", "Pan"]].map(([k, label]) => ({ label, on: s.tab === k, style: tabStyle(s.tab === k), pick: set({ tab: k }) }));
+
+    const fv = num(s.fText);
+    const fOk = fv !== null && fv >= 0.1 && fv <= 20;
+    const yv = num(s.yText);
+    const yOk = yv !== null && yv > 0;
+    const pan = PANS.find((p) => p.id === s.pan);
+    const panF = s.depth ? pan.fd : pan.f;
+
+    let preview = null, previewLabel = "";
+    if (s.tab === "factor") { preview = fOk ? fv : null; previewLabel = "Factor"; }
+    if (s.tab === "yield") { preview = yOk ? yv / 10 : null; previewLabel = yOk ? "Yield · 10 → " + yv : "Yield"; }
+    if (s.tab === "pan") { preview = panF; previewLabel = pan.base ? "Pan · base" : "Pan · 9″ rnd → " + pan.label.replace(/ in .*| \(.*\)/, "").replace(" in", "″"); }
+
+    const ticks = [];
+    for (let i = 0; i <= 25; i++) { const f = 0.5 + i * 0.1; const major = [0.5, 1, 2, 3].some((m) => Math.abs(m - f) < 1e-6); const half = Math.abs(f * 2 - Math.round(f * 2)) < 1e-6; ticks.push({ x: xAt(f) + "px", h: major ? "20px" : half ? "12px" : "7px" }); }
+    const labels = [[0.5, "½"], [1, "1"], [2, "2"], [3, "3"]].map(([f, t]) => ({ x: xAt(f) + "px", t }));
+    const off = preview !== null && (preview > 3 || preview < 0.5);
+
+    const cardStyle = (on, disabled) => "position: relative; min-height: 158px; padding: 8px 10px 10px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: left; font-family: 'Archivo', sans-serif; color: #1D1D1B; " +
+      (disabled ? "border: 1px dashed #7F7B74; background: transparent; cursor: not-allowed" : on ? "border: 1.5px solid #1D1D1B; background: #F7F6F2; box-shadow: inset 0 2px 3px rgba(0,0,0,.12); cursor: pointer" : "border: 1px solid #7F7B74; background: #F7F6F2; box-shadow: inset 0 -3px 0 rgba(29,29,27,.08); cursor: pointer");
+    const pans = PANS.map((p) => {
+      const disabled = p.f === null, on = p.id === s.pan;
+      const f = s.depth ? p.fd : p.f;
+      const w = p.w || (p.r ? p.r * 2 : 0), h = p.h || 0;
+      return {
+        label: p.label, size: p.size, why: p.why || "", off: disabled, on, isBase: !!p.base, notBase: !p.base,
+        fText: disabled ? "—" : p.base ? "×1" : fmt(f), fColor: on ? "#B3410E" : "#5C5A54",
+        style: cardStyle(on, disabled), ink: disabled ? "#7F7B74" : "#1D1D1B",
+        led: "width: 6px; height: 6px; border-radius: 50%; " + (on ? "background: #E2561A; box-shadow: 0 0 6px #FF8A3D" : "background: #CFCBC2"),
+        pick: disabled ? () => {} : set({ pan: p.id }),
+        round: p.kind === "round", rect: p.kind === "rect", ring: p.kind === "ring", muffin: p.kind === "muffin",
+        r: p.r || 0, x: 55 - w / 2, y: 30 - h / 2, w, h,
+        hasRule: p.kind === "round" || p.kind === "rect",
+        rule: `M${55 - w / 2} 64H${55 + w / 2}M${55 - w / 2} 61V67M${55 + w / 2} 61V67`,
+      };
+    });
+    const dApplies = !pan.base && pan.kind !== "ring" && pan.kind !== "muffin";
+    return {
+      tabs, isFactor: s.tab === "factor", isYield: s.tab === "yield", isPan: s.tab === "pan",
+      previewText: preview === null ? "×—" : fmt(preview), previewLabel,
+      ticks, labels, needle: xAt(Math.min(3, Math.max(0.5, preview ?? 1))) + "px", onScale: preview !== null && !off, offScale: off,
+      fText: s.fText, setF: (e) => this.setState({ fText: e.target.value }),
+      fHint: fOk || s.fText.trim() === "" ? "Between 0.1 and 20. Amounts round to kitchen measures." : "Use a number between 0.1 and 20.",
+      fHintColor: fOk || s.fText.trim() === "" ? "#5C5A54" : "#B3410E",
+      yText: s.yText, setY: (e) => this.setState({ yText: e.target.value }),
+      yFactor: yOk ? fmt(yv / 10) : "", yHint: yOk ? "The recipe makes 10 slices." : "Enter how many you want to make.", yHintColor: yOk ? "#5C5A54" : "#B3410E",
+      pans, depth: s.depth, toggleDepth: set({ depth: !s.depth }), depthApplies: dApplies, noDepth: !dApplies,
+      depthNote: "9″ ROUND 2″ DEEP · " + (pan.kind === "rect" && pan.id === "loaf" ? "LOAF 3″ DEEP" : pan.id === "half" ? "HALF SHEET 1″ DEEP" : "SAME DEPTH"),
+      switchTrack: "flex: none; width: 46px; height: 28px; border-radius: 14px; position: relative; box-shadow: inset 0 1px 3px rgba(0,0,0,.3); background: " + (s.depth ? "#1D1D1B" : "#CFCBC2"),
+      switchKnob: "position: absolute; top: 3px; width: 22px; height: 22px; border-radius: 11px; background: #F7F6F2; box-shadow: 0 1px 2px rgba(0,0,0,.35); left: " + (s.depth ? "21px" : "3px"),
+      applyText: preview === null ? "" : fmt(preview),
+    };
+  }
+}
+</script>
+</body>
+</html>
