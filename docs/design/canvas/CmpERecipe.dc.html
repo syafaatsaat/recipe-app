@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>E · Butterscotch cake (comparison)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;family=Shippori+Mincho:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#56633F}a:hover{color:#2A2622}
+.escroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F3EFE7; color: #2A2622; font-family: 'DM Sans', system-ui, sans-serif">
+<div class="escroll" style="height: 844px; overflow-y: auto; scrollbar-width: none">
+<div style="display: flex; justify-content: space-between; padding: 12px 16px">
+<button aria-label="Back" style="width: 44px; height: 44px; border: 0; background: transparent; color: #2A2622; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button aria-label="Recipe options" style="width: 44px; height: 44px; border: 0; background: transparent; color: #2A2622; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+</div>
+<div style="padding: 0 24px">
+<img src="/_blob/fa1cfe82b19c0b90605607b7a16ed416" alt="Butterscotch cake on a pink cake board" style="display: block; width: 342px; height: 220px; object-fit: cover; border-radius: 6px 22px 8px 18px">
+<h1 style="margin: 26px 0 6px; font-family: 'Shippori Mincho', serif; font-weight: 600; font-size: 30px; line-height: 1.2">Butterscotch cake</h1>
+<p style="margin: 0; color: #6A6158; font-size: 14px; line-height: 1.5">{{meta}}</p>
+</div>
+
+<div style="margin-top: 22px; padding: 16px 24px; border-top: 1px solid #DDD5C8; border-bottom: 1px solid #DDD5C8; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #6A6158">Scale</span>
+<span style="font-family: 'DM Mono', monospace; font-weight: 500; font-size: 22px; color: #56633F">×{{factor}}</span>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+<button aria-pressed="{{c.on}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div role="group" aria-label="Units" style="display: flex; padding: 3px; border-radius: 22px; border: 1px solid #928778; background: #FBF9F4">
+<button aria-pressed="{{us}}" onClick="{{setUS}}" style="{{usStyle}}">US</button>
+<button aria-pressed="{{metric}}" onClick="{{setMetric}}" style="{{metricStyle}}">Metric</button>
+</div>
+<sc-if value="{{scaled}}" hint-placeholder-val="{{true}}"><button onClick="{{reset}}" style="height: 44px; padding: 0 4px; border: 0; background: transparent; color: #56633F; font: 500 14px 'DM Sans', sans-serif; text-decoration: underline; cursor: pointer">Reset to original</button></sc-if>
+</div>
+</div>
+
+<sc-if value="{{hasNotes}}" hint-placeholder-val="{{true}}">
+<div style="padding: 14px 24px 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="1">
+<div style="display: flex; gap: 10px; padding: 12px 14px; border-radius: 10px; background: #F6ECE6; color: #8F4329; font-size: 14px; line-height: 1.45">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg><span>{{n.text}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="padding: 24px 24px 0">
+<h2 style="margin: 0; font-family: 'Shippori Mincho', serif; font-weight: 500; font-size: 21px">Ingredients</h2>
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="2">
+<div style="margin: 16px 0 2px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #6A6158">{{s.name}}</div>
+<sc-for list="{{s.items}}" as="it" hint-placeholder-count="6">
+<div style="display: flex; gap: 14px; padding: 11px 0; border-bottom: 1px solid #E5DED2">
+<div style="width: 104px; flex-shrink: 0; font-family: 'DM Mono', monospace; font-weight: 500; font-size: 14.5px; line-height: 1.4"><sc-for list="{{it.aP}}" as="q" hint-placeholder-count="2"><sc-if value="{{q.plain}}" hint-placeholder-val="{{true}}"><span>{{q.t}}</span></sc-if><sc-if value="{{q.frac}}" hint-placeholder-val="{{false}}"><span style="white-space: nowrap; margin-left: {{q.gap}}"><span style="font-size: 0.68em; vertical-align: 0.42em">{{q.n}}</span><span style="margin: 0 0.04em">/</span><span style="font-size: 0.68em">{{q.d}}</span></span></sc-if></sc-for></div>
+<div style="flex: 1; font-size: 15px; line-height: 1.4"><span>{{it.name}}</span><sc-if value="{{it.hasPrep}}" hint-placeholder-val="{{false}}"><span style="color: #6A6158">, {{it.prep}}</span></sc-if>
+<sc-if value="{{it.hasOrig}}" hint-placeholder-val="{{true}}"><div style="font-family: 'DM Mono', monospace; font-size: 12px; color: #6A6158">orig. <sc-for list="{{it.oP}}" as="q" hint-placeholder-count="2"><sc-if value="{{q.plain}}" hint-placeholder-val="{{true}}"><span>{{q.t}}</span></sc-if><sc-if value="{{q.frac}}" hint-placeholder-val="{{false}}"><span style="white-space: nowrap; margin-left: {{q.gap}}"><span style="font-size: 0.68em; vertical-align: 0.42em">{{q.n}}</span><span style="margin: 0 0.04em">/</span><span style="font-size: 0.68em">{{q.d}}</span></span></sc-if></sc-for></div></sc-if>
+<sc-if value="{{it.leaven}}" hint-placeholder-val="{{false}}"><div style="color: #8F4329; font-size: 13px; margin-top: 2px">May not rise the same at this size</div></sc-if>
+</div>
+</div>
+</sc-for>
+</sc-for>
+</div>
+
+<div style="padding: 28px 24px 48px">
+<h2 style="margin: 0 0 8px; font-family: 'Shippori Mincho', serif; font-weight: 500; font-size: 21px">Method</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.55">
+<li style="display: flex; gap: 14px"><span style="width: 22px; flex-shrink: 0; font-family: 'DM Mono', monospace; font-weight: 500; color: #56633F">1</span><span>Heat the oven to {{oven}}. Butter and line the pan.</span></li>
+<li style="display: flex; gap: 14px"><span style="width: 22px; flex-shrink: 0; font-family: 'DM Mono', monospace; font-weight: 500; color: #56633F">2</span><span>Beat the butter and brown sugar until fluffy, then beat in the eggs one at a time and the vanilla.</span></li>
+<li style="display: flex; gap: 14px"><span style="width: 22px; flex-shrink: 0; font-family: 'DM Mono', monospace; font-weight: 500; color: #56633F">3</span><span>Fold in the flour, baking powder and salt, then the milk. Bake until a skewer comes out clean, and cool.</span></li>
+<li style="display: flex; gap: 14px"><span style="width: 22px; flex-shrink: 0; font-family: 'DM Mono', monospace; font-weight: 500; color: #56633F">4</span><span style="display: flex; flex-direction: column; gap: 12px"><span>For the butterscotch, melt the butter and sugar, stir in the cream and salt, and simmer until thick. Cool, then spread it over the cake.</span><img src="/_blob/6768737121d7c20a16717c24658d6b5d" alt="The finished butterscotch topping, glossy and swirled" style="display: block; width: 100%; height: 150px; object-fit: cover; border-radius: 6px 18px 6px 14px"></span></li>
+</ol>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const D = {"1|us": {"f": 1, "w": [], "i": [["1½ cups", "all-purpose flour", "", "", 0, "Cake"], ["1 cup", "brown sugar", "packed", "", 0, "Cake"], ["½ cup", "unsalted butter", "softened", "", 0, "Cake"], ["2", "eggs", "", "", 0, "Cake"], ["½ cup", "milk", "", "", 0, "Cake"], ["1½ tsp", "baking powder", "", "", 0, "Cake"], ["¼ tsp", "salt", "", "", 0, "Cake"], ["1 tsp", "vanilla extract", "", "", 0, "Cake"], ["½ cup", "brown sugar", "packed", "", 0, "Butterscotch"], ["4 tbsp", "unsalted butter", "", "", 0, "Butterscotch"], ["½ cup", "heavy cream", "", "", 0, "Butterscotch"], ["⅛ tsp", "salt", "", "", 0, "Butterscotch"]]}, "1|metric": {"f": 1, "w": [], "i": [["180 g", "all-purpose flour", "", "1½ cups", 0, "Cake"], ["215 g", "brown sugar", "packed", "1 cup", 0, "Cake"], ["115 g", "unsalted butter", "softened", "½ cup", 0, "Cake"], ["2", "eggs", "", "", 0, "Cake"], ["120 ml", "milk", "", "½ cup", 0, "Cake"], ["6 g", "baking powder", "", "1½ tsp", 0, "Cake"], ["1 ml", "salt", "", "¼ tsp", 0, "Cake"], ["5 ml", "vanilla extract", "", "1 tsp", 0, "Cake"], ["105 g", "brown sugar", "packed", "½ cup", 0, "Butterscotch"], ["56 g", "unsalted butter", "", "4 tbsp", 0, "Butterscotch"], ["120 ml", "heavy cream", "", "½ cup", 0, "Butterscotch"], ["0.5 ml", "salt", "", "⅛ tsp", 0, "Butterscotch"]]}, "2|us": {"f": 2, "w": [], "i": [["3 cups", "all-purpose flour", "", "1½ cups", 0, "Cake"], ["2 cups", "brown sugar", "packed", "1 cup", 0, "Cake"], ["1 cup", "unsalted butter", "softened", "½ cup", 0, "Cake"], ["4 eggs", "", "", "2", 0, "Cake"], ["1 cup", "milk", "", "½ cup", 0, "Cake"], ["1 tbsp", "baking powder", "", "1½ tsp", 0, "Cake"], ["½ tsp", "salt", "", "¼ tsp", 0, "Cake"], ["2 tsp", "vanilla extract", "", "1 tsp", 0, "Cake"], ["1 cup", "brown sugar", "packed", "½ cup", 0, "Butterscotch"], ["½ cup", "unsalted butter", "", "4 tbsp", 0, "Butterscotch"], ["1 cup", "heavy cream", "", "½ cup", 0, "Butterscotch"], ["¼ tsp", "salt", "", "⅛ tsp", 0, "Butterscotch"]]}, "2|metric": {"f": 2, "w": [], "i": [["360 g", "all-purpose flour", "", "1½ cups", 0, "Cake"], ["425 g", "brown sugar", "packed", "1 cup", 0, "Cake"], ["225 g", "unsalted butter", "softened", "½ cup", 0, "Cake"], ["4 eggs", "", "", "2", 0, "Cake"], ["235 ml", "milk", "", "½ cup", 0, "Cake"], ["12 g", "baking powder", "", "1½ tsp", 0, "Cake"], ["2.5 ml", "salt", "", "¼ tsp", 0, "Cake"], ["10 ml", "vanilla extract", "", "1 tsp", 0, "Cake"], ["215 g", "brown sugar", "packed", "½ cup", 0, "Butterscotch"], ["115 g", "unsalted butter", "", "4 tbsp", 0, "Butterscotch"], ["235 ml", "heavy cream", "", "½ cup", 0, "Butterscotch"], ["1 ml", "salt", "", "⅛ tsp", 0, "Butterscotch"]]}, "3|us": {"f": 3, "w": ["LEAVENING_EXTREME"], "i": [["4½ cups", "all-purpose flour", "", "1½ cups", 0, "Cake"], ["3 cups", "brown sugar", "packed", "1 cup", 0, "Cake"], ["1½ cups", "unsalted butter", "softened", "½ cup", 0, "Cake"], ["6 eggs", "", "", "2", 0, "Cake"], ["1½ cups", "milk", "", "½ cup", 0, "Cake"], ["1½ tbsp", "baking powder", "", "1½ tsp", 1, "Cake"], ["¾ tsp", "salt", "", "¼ tsp", 0, "Cake"], ["1 tbsp", "vanilla extract", "", "1 tsp", 0, "Cake"], ["1½ cups", "brown sugar", "packed", "½ cup", 0, "Butterscotch"], ["¾ cup", "unsalted butter", "", "4 tbsp", 0, "Butterscotch"], ["1½ cups", "heavy cream", "", "½ cup", 0, "Butterscotch"], ["⅓ tsp", "salt", "", "⅛ tsp", 0, "Butterscotch"]]}, "3|metric": {"f": 3, "w": ["LEAVENING_EXTREME"], "i": [["540 g", "all-purpose flour", "", "1½ cups", 0, "Cake"], ["640 g", "brown sugar", "packed", "1 cup", 0, "Cake"], ["340 g", "unsalted butter", "softened", "½ cup", 0, "Cake"], ["6 eggs", "", "", "2", 0, "Cake"], ["355 ml", "milk", "", "½ cup", 0, "Cake"], ["18 g", "baking powder", "", "1½ tsp", 1, "Cake"], ["3.5 ml", "salt", "", "¼ tsp", 0, "Cake"], ["15 ml", "vanilla extract", "", "1 tsp", 0, "Cake"], ["320 g", "brown sugar", "packed", "½ cup", 0, "Butterscotch"], ["170 g", "unsalted butter", "", "4 tbsp", 0, "Butterscotch"], ["355 ml", "heavy cream", "", "½ cup", 0, "Butterscotch"], ["2 ml", "salt", "", "⅛ tsp", 0, "Butterscotch"]]}, "0.5|us": {"f": 0.5, "w": [], "i": [["¾ cup", "all-purpose flour", "", "1½ cups", 0, "Cake"], ["½ cup", "brown sugar", "packed", "1 cup", 0, "Cake"], ["¼ cup", "unsalted butter", "softened", "½ cup", 0, "Cake"], ["1 egg", "", "", "2", 0, "Cake"], ["¼ cup", "milk", "", "½ cup", 0, "Cake"], ["¾ tsp", "baking powder", "", "1½ tsp", 0, "Cake"], ["⅛ tsp", "salt", "", "¼ tsp", 0, "Cake"], ["½ tsp", "vanilla extract", "", "1 tsp", 0, "Cake"], ["¼ cup", "brown sugar", "packed", "½ cup", 0, "Butterscotch"], ["2 tbsp", "unsalted butter", "", "4 tbsp", 0, "Butterscotch"], ["¼ cup", "heavy cream", "", "½ cup", 0, "Butterscotch"], ["pinch", "salt", "", "⅛ tsp", 0, "Butterscotch"]]}, "0.5|metric": {"f": 0.5, "w": [], "i": [["90 g", "all-purpose flour", "", "1½ cups", 0, "Cake"], ["105 g", "brown sugar", "packed", "1 cup", 0, "Cake"], ["56 g", "unsalted butter", "softened", "½ cup", 0, "Cake"], ["1 egg", "", "", "2", 0, "Cake"], ["59 ml", "milk", "", "½ cup", 0, "Cake"], ["3 g", "baking powder", "", "1½ tsp", 0, "Cake"], ["0.5 ml", "salt", "", "¼ tsp", 0, "Cake"], ["2.5 ml", "vanilla extract", "", "1 tsp", 0, "Cake"], ["53 g", "brown sugar", "packed", "½ cup", 0, "Butterscotch"], ["28 g", "unsalted butter", "", "4 tbsp", 0, "Butterscotch"], ["59 ml", "heavy cream", "", "½ cup", 0, "Butterscotch"], ["0.5 ml", "salt", "", "⅛ tsp", 0, "Butterscotch"]]}, "pan|us": {"f": 1.84, "w": ["SHAPE_CHANGE", "BAKE_TIME_CHANGES"], "i": [["2¾ cups", "all-purpose flour", "", "1½ cups", 0, "Cake"], ["1¾ cups", "brown sugar", "packed", "1 cup", 0, "Cake"], ["¾ cup + 2½ tbsp", "unsalted butter", "softened", "½ cup", 0, "Cake"], ["4 eggs", "", "", "2", 0, "Cake"], ["¾ cup + 2½ tbsp", "milk", "", "½ cup", 0, "Cake"], ["2¾ tsp", "baking powder", "", "1½ tsp", 0, "Cake"], ["½ tsp", "salt", "", "¼ tsp", 0, "Cake"], ["1¾ tsp", "vanilla extract", "", "1 tsp", 0, "Cake"], ["¾ cup + 2½ tbsp", "brown sugar", "packed", "½ cup", 0, "Butterscotch"], ["⅓ cup + 2 tbsp", "unsalted butter", "", "4 tbsp", 0, "Butterscotch"], ["¾ cup + 2½ tbsp", "heavy cream", "", "½ cup", 0, "Butterscotch"], ["¼ tsp", "salt", "", "⅛ tsp", 0, "Butterscotch"]]}, "pan|metric": {"f": 1.84, "w": ["SHAPE_CHANGE", "BAKE_TIME_CHANGES"], "i": [["330 g", "all-purpose flour", "", "1½ cups", 0, "Cake"], ["390 g", "brown sugar", "packed", "1 cup", 0, "Cake"], ["210 g", "unsalted butter", "softened", "½ cup", 0, "Cake"], ["4 eggs", "", "", "2", 0, "Cake"], ["220 ml", "milk", "", "½ cup", 0, "Cake"], ["11 g", "baking powder", "", "1½ tsp", 0, "Cake"], ["2.5 ml", "salt", "", "¼ tsp", 0, "Cake"], ["9 ml", "vanilla extract", "", "1 tsp", 0, "Cake"], ["195 g", "brown sugar", "packed", "½ cup", 0, "Butterscotch"], ["105 g", "unsalted butter", "", "4 tbsp", 0, "Butterscotch"], ["220 ml", "heavy cream", "", "½ cup", 0, "Butterscotch"], ["1 ml", "salt", "", "⅛ tsp", 0, "Butterscotch"]]}};
+const CHIPS = [["0.5", "½×"], ["1", "1×"], ["2", "2×"], ["3", "3×"], ["pan", "9×13"]];
+const FR = { "¼": ["1", "4"], "½": ["1", "2"], "¾": ["3", "4"], "⅓": ["1", "3"], "⅔": ["2", "3"], "⅛": ["1", "8"] };
+const parts = (t) => (t || "").split(/([¼½¾⅓⅔⅛])/).filter((x) => x !== "").map((x, i, a) => {
+  const m = FR[x]; if (!m) return { plain: true, frac: false, t: x };
+  return { plain: false, frac: true, n: m[0], d: m[1], gap: /\d$/.test(a[i - 1] || "") ? "0.08em" : "0" };
+});
+class Component extends DCLogic {
+  state = { k: "pan", units: "us" };
+  renderVals() {
+    const s = this.state;
+    const r = D[s.k + "|" + s.units];
+    const set = (p) => () => this.setState(p);
+    const chip = (on, k) => "height: 44px; padding: 0 16px; border-radius: 22px; cursor: pointer; font: 500 14px " + (k === "pan" ? "'DM Sans', sans-serif" : "'DM Mono', monospace") + "; " + (on ? "border: 1px solid #56633F; background: #56633F; color: #FBF9F4" : "border: 1px solid #928778; background: #FBF9F4; color: #2A2622");
+    const chips = CHIPS.map(([k, label]) => ({ label, on: s.k === k, style: chip(s.k === k, k), pick: set({ k }) }));
+    const sections = [];
+    for (const [amount, name, prep, orig, leaven, sec] of r.i) {
+      let cur = sections[sections.length - 1];
+      if (!cur || cur.name !== sec) { cur = { name: sec, items: [] }; sections.push(cur); }
+      cur.items.push({ aP: parts(amount), oP: parts(orig), name, prep, hasPrep: !!prep, hasOrig: !!orig, leaven: !!leaven });
+    }
+    const notes = [];
+    if (r.w.includes("SHAPE_CHANGE")) notes.push({ text: "Round to rectangle changes the bake time. Start checking early." });
+    if (r.w.includes("LEAVENING_EXTREME")) notes.push({ text: "Baking powder doesn’t always scale past 2×. Consider two batches." });
+    const pan = s.k === "pan";
+    const seg = (on) => "height: 38px; padding: 0 16px; border-radius: 19px; border: 0; cursor: pointer; font: 500 13px 'DM Sans', sans-serif; " + (on ? "background: #E8EBE0; color: #2A2622" : "background: transparent; color: #6A6158");
+    return {
+      chips, sections, notes, hasNotes: notes.length > 0, factor: r.f,
+      meta: s.k === "1" ? "Makes 10 slices · 9 in round pan" : `Makes about ${Math.round(10 * r.f)} slices · ${pan ? "9×13 in pan" : "9 in round pan"}`,
+      us: s.units === "us", metric: s.units === "metric",
+      usStyle: seg(s.units === "us"), metricStyle: seg(s.units === "metric"),
+      setUS: set({ units: "us" }), setMetric: set({ units: "metric" }),
+      scaled: !(s.k === "1" && s.units === "us"), reset: set({ k: "1", units: "us" }),
+      oven: s.units === "us" ? "350 °F" : "175 °C",
+    };
+  }
+}
+</script>
+</body>
+</html>

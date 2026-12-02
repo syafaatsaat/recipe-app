@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>L · Import red velvet cake</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=Martian+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#B3410E}a:hover{color:#1D1D1B}
+.lscroll::-webkit-scrollbar{display:none}
+.lcap{font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.lchip{min-height:32px;padding:0 10px;border-radius:6px;font-size:14px;display:inline-flex;align-items:center;gap:6px;font-family:'Archivo',sans-serif;color:#1D1D1B;box-sizing:border-box}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #EAE8E3; color: #1D1D1B; font-family: 'Archivo', system-ui, sans-serif">
+<div class="lscroll" style="height: 844px; overflow-y: auto; scrollbar-width: none">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 0 8px">
+<a href="LList.dc.html" style="height: 44px; display: flex; align-items: center; gap: 4px; color: #1D1D1B; text-decoration: none; font: 500 15px 'Archivo', sans-serif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Cancel</a>
+<span class="lcap" style="color: #5C5A54">Import</span>
+</div>
+
+<div style="margin: 6px 16px 0; padding: 10px 12px; border-radius: 10px; background: #1D1D1B; box-shadow: inset 0 2px 4px rgba(0,0,0,.5); display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<span style="font: 400 12px 'Martian Mono', monospace; color: #A9A69E; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">example.com/red-velvet-cake</span>
+<span style="flex: none; display: flex; align-items: center; gap: 6px; font: 600 11px 'Martian Mono', monospace; color: #FF8A3D"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #FF8A3D; box-shadow: 0 0 6px #FF8A3D"></span>{{fetchState}}</span>
+</div>
+
+<sc-if value="{{failed}}" hint-placeholder-val="{{false}}">
+<div style="margin: 16px 16px 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; padding: 12px; border-radius: 10px; background: #F7F6F2; border: 1px solid #CFCBC2">
+<span aria-hidden="true" style="width: 9px; height: 9px; margin-top: 4px; border-radius: 50%; background: #E2561A; box-shadow: 0 0 0 3px rgba(226,86,26,.18)"></span>
+<span><span class="lcap" style="display: block; color: #B3410E">Couldn’t read it</span><span style="font-size: 14px; line-height: 1.45">No recipe data on that page, or the site blocks apps.</span></span>
+</div>
+<label class="lcap" style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px">Paste the text instead<textarea rows="9" placeholder="Copy the ingredients and method from the page, then paste them here." style="border: 1px solid #7F7B74; border-radius: 8px; background: #F7F6F2; padding: 12px; font: 400 15px/1.5 'Archivo', sans-serif; letter-spacing: 0; text-transform: none; color: #1D1D1B; resize: none"></textarea></label>
+<button onClick="{{fromPaste}}" class="lcap" style="height: 48px; border: 0; border-radius: 8px; background: #1D1D1B; color: #F7F6F2; font-size: 13px; cursor: pointer">Read pasted text</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ok}}" hint-placeholder-val="{{true}}">
+<div style="margin: 16px 16px 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center">
+<img src="/_blob/10adb54131d683666c7e0354348dd9b1" alt="Red velvet cake slice, from the source page" style="display: block; width: 112px; height: 112px; object-fit: cover; border: 1px solid #1D1D1B; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-stretch: 118%; font-weight: 700; font-size: 20px; line-height: 1.1; text-transform: uppercase">Red velvet cake</span>
+<span style="font: 400 11.5px/1.5 'Martian Mono', monospace; color: #5C5A54">12 SLICES · EXAMPLE.COM</span>
+<span style="font-size: 13px; line-height: 1.4; color: #5C5A54">The photo stays on their site, and the credit stays with the recipe.</span>
+</div>
+</div>
+
+<div style="margin: 24px 16px 0; display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 6px; border-bottom: 1px solid #1D1D1B">
+<h2 style="margin: 0; font-stretch: 118%; font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: 0.02em">Check ingredients</h2>
+<span class="lcap" style="color: #5C5A54">Read · conf.</span>
+</div>
+<div style="margin: 0 16px">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="7">
+<div style="padding: 12px 10px; margin: 0 -10px; border-bottom: 1px solid #CFCBC2; {{l.rowBg}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<span style="font: 400 12.5px 'Martian Mono', monospace; color: #5C5A54">{{l.raw}}</span>
+<span style="flex: none; display: flex; align-items: center; gap: 6px" aria-label="Confidence {{l.conf}}">
+<span aria-hidden="true" style="position: relative; width: 40px; height: 6px; border-radius: 3px; background: #CFCBC2; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{l.meter}}; background: {{l.meterColor}}"></span></span>
+<span style="font: 500 11px 'Martian Mono', monospace; color: {{l.confColor}}">{{l.conf}}</span>
+</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
+<sc-for list="{{l.chips}}" as="c" hint-placeholder-count="3"><span class="lchip" style="{{c.s}}"><sc-if value="{{c.flag}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #E2561A"></span></sc-if><sc-if value="{{c.check}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1D1D1B" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></sc-if>{{c.t}}</span></sc-for>
+</div>
+<sc-if value="{{l.hasFix}}" hint-placeholder-val="{{false}}">
+<div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<span style="font-size: 13px; line-height: 1.45; color: #1D1D1B">{{l.fixText}}</span>
+<button onClick="{{l.onFix}}" class="lcap" style="flex: none; height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #1D1D1B; background: #F7F6F2; color: #1D1D1B; font-size: 12px; box-shadow: inset 0 -3px 0 rgba(29,29,27,.10); cursor: pointer">{{l.fixLabel}}</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="margin: 14px 16px 130px; display: flex; justify-content: space-between; align-items: center">
+<span class="lcap">Method <span style="font: 500 11px 'Martian Mono', monospace; color: #5C5A54; letter-spacing: 0">· 04 STEPS</span></span>
+<span style="display: flex; align-items: center; gap: 6px; font: 500 11px 'Martian Mono', monospace; color: #5C5A54"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #5C5A54"></span>OK</span>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{ok}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 20px; background: #EAE8E3; border-top: 1px solid #1D1D1B; display: flex; align-items: center; gap: 10px">
+<div style="flex: 1; min-height: 46px; padding: 6px 12px; box-sizing: border-box; border-radius: 8px; background: #1D1D1B; box-shadow: inset 0 2px 4px rgba(0,0,0,.5); display: flex; flex-direction: column; justify-content: center">
+<span style="font: 600 13px 'Martian Mono', monospace; color: #FF8A3D">{{left}} TO CHECK</span>
+<span style="font-size: 11.5px; color: #A9A69E">{{barText}}</span>
+</div>
+<a href="LRecipe.dc.html" class="lcap" style="flex: none; height: 46px; padding: 0 20px; border-radius: 8px; background: #1D1D1B; color: #F7F6F2; text-decoration: none; font-size: 13px; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #FF8A3D; box-shadow: 0 0 6px #FF8A3D"></span>Import</a>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"failed":{"editor":"boolean","default":false},"$preview":{"width":390,"height":844}}'>
+const Q = (t) => ({ t, k: "q" }), U = (t) => ({ t, k: "u" }), I = (t) => ({ t, k: "i" }), P = (t) => ({ t, k: "p" }), X = (t) => ({ t, k: "x" });
+const LINES = [
+  { raw: "2½ cups all-purpose flour", conf: 0.96, chips: [Q("2½"), U("cups"), I("all-purpose flour")] },
+  { raw: "1½ cups granulated sugar", conf: 0.97, chips: [Q("1½"), U("cups"), I("granulated sugar")] },
+  { raw: "1 tbsp cocoa powder", conf: 0.95, chips: [Q("1"), U("tbsp"), I("cocoa powder")] },
+  { raw: "1 tsp baking soda", conf: 0.96, chips: [Q("1"), U("tsp"), I("baking soda")] },
+  { raw: "1 stick butter, melted", conf: 0.52, chips: [Q("1"), X("stick"), I("unsalted butter"), P("melted")],
+    fix: { text: "“Stick” isn’t a unit here. 1 US stick of butter = 4 oz.", label: "Use 4 oz", chips: [Q("4"), U("oz"), I("unsalted butter"), P("melted")] } },
+  { raw: "2 large eggs", conf: 0.94, chips: [Q("2"), I("egg")] },
+  { raw: "Pinch of salt", conf: 0.74, chips: [Q("1"), U("pinch"), I("salt")],
+    fix: { text: "A pinch stays a pinch when you scale or convert.", label: "Keep", chips: [Q("1"), U("pinch"), I("salt")] } }
+];
+const STYLE = {
+  q: "border: 1px solid #7F7B74; background: #F7F6F2; font-family: 'Martian Mono', monospace; font-weight: 600; font-size: 13px",
+  u: "border: 1px solid #7F7B74; background: #F7F6F2",
+  i: "border: 1px solid #1D1D1B; background: #F7F6F2",
+  p: "border: 1px solid transparent; color: #5C5A54",
+  x: "border: 1.5px dashed #B3410E; background: transparent; color: #A33B0C",
+};
+class Component extends DCLogic {
+  state = { fixed: {}, pasted: false };
+  renderVals() {
+    const failed = (this.props.failed ?? false) && !this.state.pasted;
+    const fixed = this.state.fixed;
+    const lines = LINES.map((l, i) => {
+      const low = l.conf < 0.8 && !fixed[i];
+      const chips = (fixed[i] ? l.fix.chips : l.chips).map((c) => ({ t: c.t, s: STYLE[c.k], flag: c.k === "x", check: c.k === "i" }));
+      return {
+        raw: l.raw, conf: l.conf.toFixed(2), meter: Math.round(l.conf * 100) + "%",
+        meterColor: low ? "#E2561A" : "#1D1D1B", confColor: low ? "#A33B0C" : "#5C5A54",
+        chips, hasFix: low && !!l.fix, fixText: l.fix ? l.fix.text : "", fixLabel: l.fix ? l.fix.label : "",
+        onFix: () => this.setState({ fixed: { ...fixed, [i]: true } }),
+        rowBg: low ? "background: #F3E6DD;" : "",
+      };
+    });
+    const left = lines.filter((l) => l.hasFix).length;
+    return {
+      failed, ok: !failed, lines, left: String(left).padStart(2, "0"),
+      fetchState: failed ? "NO DATA" : this.state.pasted ? "PASTED" : "READ",
+      barText: left ? "You can import now and fix them later." : "Ready to import.",
+      fromPaste: () => this.setState({ pasted: true }),
+    };
+  }
+}
+</script>
+</body>
+</html>

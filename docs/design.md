@@ -253,11 +253,45 @@ Recheck these before relying on them. Limits change.
 
 | @anthropic-ai/sdk | 1.14.0 | Added in M5b (published 2026-11-24, outside pnpm's release-age quarantine). Structured output via `messages.parse` + `zodOutputFormat`. |
 
-## 8. Design (pass 1, decided 2026-11-25)
+## 8. Design (pass 1 decided 2026-11-25; pass 2 direction decided 2026-12-02)
 
-The source is the Design canvas in `docs/design/canvas/`, with a live private copy at https://claude.ai/artifact/GR9Agyh1n1Wb99F4EZ3NEz. Page "Style directions" has the five looks that were compared; page "Screens (style E)" has the four approved screens. Every recipe amount on the canvas is real `render()` output.
+The source is the Design canvas at https://claude.ai/artifact/GR9Agyh1n1Wb99F4EZ3NEz. `docs/design/canvas/` is a copy taken 2026-12-02 (`docs/design/README.md` lists its boards by page). Page "Style directions" has the five pass 1 looks; page "Screens (style E)" has the four pass 1 screens; pages "Pass 2 directions", "Screens (notebook J)", "J vs E", "K · Editorial + corrections" and "L · Kitchen instrument" are pass 2. Every recipe amount on the canvas is real `render()` output. Real photos for the boards are in `docs/design/photos-src/`.
 
-### Direction: E, "Japandi with notebook numbers"
+### Pass 2 direction: L, "Kitchen instrument" (decided 2026-12-02)
+**L replaces E's look.** E's colour, type and shape sections below stay until the app is restyled, and then they're rewritten for L. E's screen structure, components and the "decisions shown in the screens" still hold.
+
+How we got here: E looked faint next to real photos. Pass 2 tried F market poster, G cookbook editorial, H playful kitchen, I "E turned up" and J kitchen notebook. J (handwriting, taped photos, sticky notes) was picked on 2026-11-27 and drawn on all four screens, then dropped: it was unique but looked cheap. G looked premium, and K (G plus J's "corrections" idea) looked like food sites that already exist. Lesson: the look has to come from what only this app does (scaling, pan maths, units), not from decoration or borrowed polish.
+
+L treats the app as a precision kitchen tool:
+- **×factor is a dark display**: orange digits above a ½–3 ruler with tick marks and a needle at the current factor.
+- **Scale buttons are keys** (½× 1× 2× 3× Pan), with an indicator light on the active one. US/Metric is a recessed two-position switch.
+- **A pan change is a dimensioned plan drawing**: 9″ round, 63.6 in² → ×1.84 → 9×13, 117 in².
+- **Warnings are status lights**: an orange dot, a caps label ("Bake time"), then the sentence.
+- **Ingredients are a spec table** (Qty, Ingredient, Base). The Base column is where the "orig." value from §5 rule 5 now sits, in place of the label under the amount. The rule itself is unchanged: it shows `render()`'s `original`, so it's blank when the amount is as entered.
+- **Every recipe has a catalogue number** ("No. 014"); the list is an index with a count display. A recipe without a photo shows its pan drawing.
+- **Import review** shows each line's parse confidence as a small meter (orange below 0.8). **The editor's save bar** is a display ("v2 → v3") next to a Save key.
+
+| Role | Value | Contrast |
+|---|---|---|
+| Ground | #EAE8E3 | |
+| Surface: fields, keys, cards | #F7F6F2 | |
+| Recessed (switch track, search) | #DCD9D2 | |
+| Ink | #1D1D1B | 13.8:1 on ground |
+| Muted text | #5C5A54 | 5.6:1 on ground, 6.4 on surface |
+| Signal orange, text and links | #B3410E | 4.7:1 on ground, 5.3 on surface |
+| Signal orange on a flagged-row tint #F3E6DD | #A33B0C | 5.4:1 |
+| Display background | #1D1D1B | |
+| Display digits and needle | #FF8A3D | 7.2:1 on display |
+| Display labels | #A9A69E | 6.9:1 on display |
+| Status light (decorative dot) | #E2561A | |
+| Control outlines | #7F7B74 | 3.4:1 on ground, 3.9 on surface |
+| Rules | #CFCBC2 (rows), #1D1D1B (section heads) | decorative |
+
+Type: **Archivo** (variable width; titles and headings in caps at about 118% width, labels in caps at 112% width with +0.14em tracking) and **Martian Mono** for every number (amounts, ×factor, catalogue numbers, specs). Both are on Google Fonts under the SIL Open Font License. Photos have square corners and a 1 px ink frame; keys and fields have 8 px radii; the display has 14 px.
+
+Still to decide for L: the shadcn variable mapping, dark mode (the display is already dark), how hard the keys' bevel and the needle's glow should be (they can tip into looking like a gadget), and the scale sheet (Factor / Yield / Pan), which isn't drawn in L yet.
+
+### Pass 1 direction: E, "Japandi with notebook numbers"
 Five directions were tried on the same brownie recipe: A Japandi + wabi-sabi, B mid-century riso, C test-kitchen notebook, D recipe-box cottage, and E. **E won.** It takes A's calm (warm off-white, one muted accent, thin rules, lots of space) and adds C's precision where it matters: monospaced amounts so fractions line up, a large ×factor readout, numbered steps, and pan diagrams with their areas in the scale sheet. Texture (paper grain) appears only on photo placeholders and empty states.
 
 ### Colour tokens → shadcn variables
