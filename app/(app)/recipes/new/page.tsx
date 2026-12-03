@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { EditorSkeleton } from "@/components/skeletons";
 import { RecipeEditor } from "@/components/recipes/editor/recipe-editor";
 import { listPans } from "@/db/pans";
 import { requireUserId } from "@/lib/auth";
@@ -21,7 +22,7 @@ async function Editor() {
 export default function NewRecipePage() {
   return (
     <main className="flex flex-1 flex-col">
-      <Suspense>
+      <Suspense fallback={<EditorSkeleton />}>
         <Editor />
       </Suspense>
     </main>

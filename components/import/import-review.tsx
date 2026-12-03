@@ -61,7 +61,7 @@ function TopBar() {
 /** A link import that found no recipe: the canvas's paste fallback. */
 export function FailedImport({ jobId, url, error }: { jobId: string; url: string | null; error: string | null }) {
   return (
-    <div className="flex flex-col gap-4 px-6 pt-3 pb-12">
+    <div className="flex flex-col gap-4 px-4 pt-3 pb-12">
       <TopBar />
       <FetchRow url={url} state="Failed" />
       <div className="flex flex-col gap-1 border-b border-border pt-1 pb-2 text-sm leading-[1.45] text-destructive" role="alert">
@@ -385,7 +385,7 @@ export function ImportReview({
   let n = 0; // step numbers skip removed steps
 
   return (
-    <div className="flex flex-col gap-4 px-6 pt-3 pb-36">
+    <div className="flex flex-col gap-4 px-4 pt-3 pb-36">
       <TopBar />
       <FetchRow url={fetchedUrl ?? source.url} state={source.method === "paste" ? "Pasted" : "Read"} />
 

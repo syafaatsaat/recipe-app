@@ -10,9 +10,10 @@ const at = (f: number) => `${((f - DIAL_MIN) / (DIAL_MAX - DIAL_MIN)) * 100}%`;
 const TICKS = Array.from({ length: 26 }, (_, i) => Math.round((DIAL_MIN + i * 0.1) * 10) / 10);
 const MAJOR: Record<number, string> = { 0.5: "½", 1: "1", 2: "2", 3: "3" };
 
-/** The ½–3 dial under a display readout. Outside the range it says so instead of pinning the needle. */
-export function ScaleDial({ factor }: { factor: number }) {
-  const off = factor < DIAL_MIN || factor > DIAL_MAX;
+/** The ½–3 dial under a display readout. Outside the range it says so instead of pinning the
+ *  needle; with no factor (while loading) it shows the ticks only. */
+export function ScaleDial({ factor }: { factor: number | null }) {
+  const off = factor !== null && (factor < DIAL_MIN || factor > DIAL_MAX);
   return (
     <div aria-hidden className="relative mx-1 mt-3 h-[46px]">
       {TICKS.map((t) => (
@@ -27,7 +28,7 @@ export function ScaleDial({ factor }: { factor: number }) {
           {label}
         </span>
       ))}
-      {off ? (
+      {factor === null ? null : off ? (
         <span className={cn("absolute bottom-4 flex items-center gap-1 font-mono text-[10px] font-semibold text-display-foreground", factor > DIAL_MAX ? "right-0" : "left-0")}>
           {factor < DIAL_MIN && "◂ "}OFF SCALE{factor > DIAL_MAX && " ▸"}
         </span>

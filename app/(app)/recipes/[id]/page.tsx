@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { RecipeSkeleton } from "@/components/skeletons";
 import { z } from "zod";
 import { RecipeView } from "@/components/recipes/view/recipe-view";
 import { listPans } from "@/db/pans";
@@ -83,7 +84,7 @@ async function Recipe({ params }: { params: PageProps<"/recipes/[id]">["params"]
 export default function RecipePage({ params }: PageProps<"/recipes/[id]">) {
   return (
     <main>
-      <Suspense fallback={<div className="mx-6 mt-4 h-9 w-2/3 rounded bg-muted" />}>
+      <Suspense fallback={<RecipeSkeleton />}>
         <Recipe params={params} />
       </Suspense>
     </main>

@@ -171,7 +171,7 @@ export function RecipeEditor({
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="flex flex-col gap-5 px-6 pb-32">
+      <div className="flex flex-col gap-5 px-4 pb-32">
         <div className="flex items-center justify-between">
           <Link
             href={recipeId ? `/recipes/${recipeId}` : "/recipes"}

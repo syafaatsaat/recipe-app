@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { EditorSkeleton } from "@/components/skeletons";
 import { z } from "zod";
 import { RecipeEditor } from "@/components/recipes/editor/recipe-editor";
 import { listPans } from "@/db/pans";
@@ -27,7 +28,7 @@ async function Editor({ params }: { params: PageProps<"/recipes/[id]/edit">["par
 export default function EditRecipePage({ params }: PageProps<"/recipes/[id]/edit">) {
   return (
     <main className="flex flex-1 flex-col">
-      <Suspense>
+      <Suspense fallback={<EditorSkeleton />}>
         <Editor params={params} />
       </Suspense>
     </main>

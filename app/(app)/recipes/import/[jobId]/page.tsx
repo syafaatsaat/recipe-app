@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ReviewSkeleton } from "@/components/skeletons";
 import { z } from "zod";
 import { FailedImport, ImportReview } from "@/components/import/import-review";
 import { findBySourceUrl, getImportJob } from "@/db/imports";
@@ -72,7 +73,7 @@ async function Review({ params }: { params: PageProps<"/recipes/import/[jobId]">
 export default function ImportReviewPage({ params }: PageProps<"/recipes/import/[jobId]">) {
   return (
     <main className="flex flex-1 flex-col">
-      <Suspense fallback={<div className="mx-6 mt-4 h-[76px] rounded-[10px] bg-muted" />}>
+      <Suspense fallback={<ReviewSkeleton />}>
         <Review params={params} />
       </Suspense>
     </main>

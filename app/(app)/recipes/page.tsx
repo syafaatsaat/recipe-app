@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Fractions } from "@/components/fractions";
 import { Suspense } from "react";
+import { ListSkeleton } from "@/components/skeletons";
 import { NewRecipeMenu } from "@/components/recipes/new-recipe-menu";
 import { yieldText } from "@/components/recipes/format";
 import { SearchField } from "@/components/recipes/search-field";
@@ -89,19 +90,6 @@ function EmptyState() {
       <Button asChild size="lg" variant="outline" className="w-full">
         <Link href="/recipes/new">Write a recipe</Link>
       </Button>
-    </div>
-  );
-}
-
-function ListSkeleton() {
-  return (
-    <div aria-hidden className="flex flex-col">
-      {[0, 1, 2].map((i) => (
-        <div key={i} className="flex items-center gap-3.5 border-b border-border py-3.5">
-          <div className="size-[76px] bg-muted" />
-          <div className="h-4 w-40 rounded bg-muted" />
-        </div>
-      ))}
     </div>
   );
 }
