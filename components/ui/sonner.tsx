@@ -6,7 +6,7 @@ import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon
 const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
-      theme="light" /* no dark mode until design pass 2 */
+      theme="system" /* follows the system setting, like the app (doc §8) */
       className="toaster group"
       icons={{
         success: (

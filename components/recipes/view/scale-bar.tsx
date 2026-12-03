@@ -33,7 +33,7 @@ export function ScaleDial({ factor }: { factor: number }) {
         </span>
       ) : (
         <span
-          className="absolute bottom-3.5 -ml-px h-8 w-0.5 bg-display-foreground shadow-[0_0_8px_rgb(255_138_61/0.6)] motion-safe:transition-[left] motion-safe:duration-300"
+          className="absolute bottom-3.5 -ml-px h-8 w-0.5 bg-display-foreground shadow-(--glow) motion-safe:transition-[left] motion-safe:duration-300"
           style={{ left: at(factor) }}
         />
       )}
@@ -53,7 +53,7 @@ export function KeyLight({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden
-      className={cn("absolute top-1.5 right-1.5 size-[5px] rounded-full", on ? "bg-display-foreground shadow-[0_0_6px_var(--display-foreground)]" : "bg-border")}
+      className={cn("absolute top-1.5 right-1.5 size-[5px] rounded-full", on ? "bg-display-foreground shadow-(--glow)" : "bg-border")}
     />
   );
 }
@@ -83,7 +83,7 @@ export function ScaleBar({
 }) {
   return (
     <div className="mx-4 mt-5 flex flex-col gap-3">
-      <div className="display-panel rounded-[14px] px-4 pt-3.5 pb-4 text-card">
+      <div className="display-panel rounded-[14px] px-4 pt-3.5 pb-4">
         <div className="flex items-baseline justify-between gap-3">
           <span className="caps-label text-display-muted">Scale</span>
           <span className="caps-label truncate text-display-muted">{modeLabel}</span>

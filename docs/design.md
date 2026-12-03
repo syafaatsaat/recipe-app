@@ -253,7 +253,7 @@ Recheck these before relying on them. Limits change.
 
 | @anthropic-ai/sdk | 1.14.0 | Added in M5b (published 2026-11-24, outside pnpm's release-age quarantine). Structured output via `messages.parse` + `zodOutputFormat`. |
 
-## 8. Design (pass 1 decided 2026-11-25; pass 2 direction decided 2026-12-02)
+## 8. Design (pass 1 decided 2026-11-25; pass 2 decided 2026-12-02/03)
 
 The source is the Design canvas at https://claude.ai/artifact/GR9Agyh1n1Wb99F4EZ3NEz. `docs/design/canvas/` is a copy taken 2026-12-02 (`docs/design/README.md` lists its boards by page). Page "Style directions" has the five pass 1 looks; page "Screens (style E)" has the four pass 1 screens; pages "Pass 2 directions", "Screens (notebook J)", "J vs E", "K · Editorial + corrections" and "L · Kitchen instrument" are pass 2. Every recipe amount on the canvas is real `render()` output. Real photos for the boards are in `docs/design/photos-src/`.
 
@@ -308,10 +308,38 @@ Utilities in `globals.css`: `caps-label`, `key`, `key-pressed`, `recessed` and `
 - **List:** the count display, then framed thumbnails and a mono spec line.
 - **Editor:** a "Saves as v2 → v3" display next to Save.
 - **Import:** a confidence meter on each flagged line, and the import bar is a display.
-- **Not built:** the catalogue number ("No. 014"). A number that holds across deletes needs a stored per-user number, which is a schema change, so it waits for a decision.
+- **Dropped (2026-12-03):** the catalogue number ("No. 014") from the boards. It is decoration that doesn't come from the app's maths, and it would need a schema change.
 - **Font rendering:** Linux Chromium hints Archivo and spaces letters unevenly. macOS, iOS and Windows don't. Take screenshots with `--font-render-hinting=none`.
 
-Still to decide for L: dark mode (the display is already dark), how hard the keys' bevel and the needle's glow should be (they can tip into looking like a gadget), and the catalogue number above.
+**Bevel and glow** (decided 2026-12-03): slightly stronger than the boards. They live in variables in `globals.css`, so each mode sets its own:
+- `--key-bevel` is `inset 0 -4px 0` at 15% ink (the boards used 3px at 10%).
+- `--key-press` is `inset 0 2px 4px` at 55%.
+- `--glow` is `0 0 9px` at 80%, on the needle and the lights.
+- `--recess`, `--display-inset` and `--key-lift` complete the set.
+
+**Dark mode** (decided 2026-12-03): it follows the system setting (`prefers-color-scheme`) and there is no in-app switch. The same instrument, in a dark room:
+- The display sinks below the ground and gets a 1px edge.
+- A pressed key sinks too, to near-black with a light edge (`--key-on`, `--key-on-foreground`, `--key-on-edge`). It doesn't invert to light, because orange on a light key would be about 2:1.
+- Primary buttons (Save, Import) are light keys with dark text.
+- Toasts follow the system setting, and the browser bar colour follows the ground (`viewport.themeColor`).
+- shadcn's `dark:` utility classes were removed from `components/ui`, so the tokens alone decide.
+
+| Role | Dark value | Contrast |
+|---|---|---|
+| Ground (`--background`) | #171716 | ink 14.9:1, muted 7.4:1, signal 7.7:1 |
+| Surface (`--card`) | #22211F | ink 13.4:1, muted 6.6:1, signal 6.9:1 |
+| Recessed / muted | #0E0E0D | ink 16.1:1, muted 7.9:1, signal 8.2:1 |
+| Ink | #ECEAE4 | |
+| Muted text | #A9A69E | |
+| Signal orange (text, ring, destructive) | #FF8A3D | |
+| Flagged tint / text on it | #3B2619 / #FFA066 | 7.1:1 |
+| Display / digits / labels | #0A0A09 / #FF8A3D / #A9A69E | 8.5:1, 8.1:1 |
+| Pressed key | #0A0A09, edge #ECEAE4 | orange 8.5:1, text 16.5:1 |
+| LED (decorative) | #FF6A2A | |
+| Rules (`--border`) | #34332F | decorative |
+| Control outline (`--input`) | #858179 | 4.6:1 on ground, 4.2:1 on surface |
+
+L has no open design questions left.
 
 ### Pass 1 direction: E, "Japandi with notebook numbers"
 Five directions were tried on the same brownie recipe: A Japandi + wabi-sabi, B mid-century riso, C test-kitchen notebook, D recipe-box cottage, and E. **E won.** It takes A's calm (warm off-white, one muted accent, thin rules, lots of space) and adds C's precision where it matters: monospaced amounts so fractions line up, a large ×factor readout, numbered steps, and pan diagrams with their areas in the scale sheet. Texture (paper grain) appears only on photo placeholders and empty states.

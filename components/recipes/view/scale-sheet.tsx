@@ -36,10 +36,10 @@ export function ScaleSheet({ open, onOpenChange, ...rest }: Props) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogPortal>
-        <DialogOverlay className="bg-foreground/40 supports-backdrop-filter:backdrop-blur-none" />
+        <DialogOverlay className="bg-(--scrim) supports-backdrop-filter:backdrop-blur-none" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
-          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] w-full max-w-xl flex-col gap-3.5 overflow-y-auto rounded-t-[18px] bg-background px-4 pt-2 pb-5 text-foreground shadow-[0_-10px_30px_rgb(0_0_0/0.25)] outline-none data-open:animate-in data-open:slide-in-from-bottom data-closed:animate-out data-closed:slide-out-to-bottom"
+          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] w-full max-w-xl flex-col gap-3.5 overflow-y-auto rounded-t-[18px] bg-background px-4 pt-2 pb-5 text-foreground shadow-[0_-10px_30px_rgb(0_0_0/0.3)] outline-none data-open:animate-in data-open:slide-in-from-bottom data-closed:animate-out data-closed:slide-out-to-bottom"
         >
           {/* mounted only while open, so each opening starts from the current scale */}
           <SheetBody {...rest} />
@@ -208,8 +208,8 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
                 className="flex min-h-[52px] items-center justify-between gap-3 rounded-lg text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
               >
                 Use pan depths, not only their size
-                <span aria-hidden className={cn("relative h-7 w-[46px] flex-none rounded-full shadow-[inset_0_1px_3px_rgb(0_0_0/0.3)] transition-colors", useDepth ? "bg-foreground" : "bg-border")}>
-                  <span className={cn("absolute top-[3px] size-[22px] rounded-full bg-card shadow-[0_1px_2px_rgb(0_0_0/0.35)] transition-[left]", useDepth ? "left-[21px]" : "left-[3px]")} />
+                <span aria-hidden className={cn("relative h-7 w-[46px] flex-none rounded-full shadow-(--recess) transition-colors", useDepth ? "bg-foreground" : "bg-border")}>
+                  <span className={cn("absolute top-[3px] size-[22px] rounded-full bg-card shadow-(--key-lift) transition-[left]", useDepth ? "left-[21px]" : "left-[3px]")} />
                 </span>
               </button>
             ) : (
@@ -224,7 +224,7 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
             type="submit"
             className="key-pressed relative flex h-[52px] w-full items-center justify-center gap-2.5 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            <span aria-hidden className="size-1.5 rounded-full bg-display-foreground shadow-[0_0_6px_var(--display-foreground)]" />
+            <span aria-hidden className="size-1.5 rounded-full bg-display-foreground shadow-(--glow)" />
             <span className="caps-label text-[13px]">Apply</span>
             {preview.factor !== null && (
               <span className="font-mono text-sm font-semibold text-display-foreground">
@@ -255,7 +255,7 @@ function PanChoice({ option: o, checked, onSelect }: { option: PanOptionView; ch
         disabled
           ? "border border-dashed border-input text-muted-foreground"
           : checked
-            ? "border-[1.5px] border-foreground bg-card shadow-[inset_0_2px_3px_rgb(0_0_0/0.12)]"
+            ? "border-[1.5px] border-foreground bg-card shadow-[inset_0_2px_4px_rgb(0_0_0/0.18)]"
             : "key",
       )}
     >

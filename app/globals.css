@@ -2,8 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* class-based, and no .dark class is ever set: keeps shadcn's dark: styles off until pass 2 */
-@custom-variant dark (&:is(.dark *));
+/* Dark mode follows the system setting (doc §8). The tokens below do the work; dark: utilities are rarely needed. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 @theme inline {
   --color-background: var(--background);
@@ -104,9 +104,77 @@
   --sidebar-accent-foreground: #1D1D1B;
   --sidebar-border: #CFCBC2;
   --sidebar-ring: #B3410E;
+  /* L's physical feel, slightly stronger than the boards (doc §8, 2026-12-03) */
+  --key-bevel: inset 0 -4px 0 rgb(29 29 27 / 0.15);
+  --key-press: inset 0 2px 4px rgb(0 0 0 / 0.55);
+  --key-lift: 0 1px 3px rgb(0 0 0 / 0.28);
+  --recess: inset 0 1px 4px rgb(0 0 0 / 0.22);
+  --display-inset: inset 0 2px 8px rgb(0 0 0 / 0.6);
+  --display-edge: transparent;
+  --glow: 0 0 9px rgb(255 138 61 / 0.8);
+  --scrim: rgb(29 29 27 / 0.45);
+  /* a pressed key: ink here; in dark it sinks below the surface instead of inverting */
+  --key-on: #1D1D1B;
+  --key-on-foreground: #F7F6F2;
+  --key-on-edge: #1D1D1B;
 }
 
-/* No dark theme yet (design pass 2, doc §6 step 7). */
+/* Dark: the same instrument in a dark room. The display sinks below the ground; the
+   pressed key inverts to light. Contrast figures are in doc §8. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171716;
+    --foreground: #ECEAE4;
+    --card: #22211F;
+    --card-foreground: #ECEAE4;
+    --popover: #22211F;
+    --popover-foreground: #ECEAE4;
+    --primary: #ECEAE4;
+    --primary-foreground: #171716;
+    --secondary: #0E0E0D;
+    --secondary-foreground: #ECEAE4;
+    --muted: #0E0E0D;
+    --muted-foreground: #A9A69E;
+    --accent: #2C2B28;
+    --accent-foreground: #ECEAE4;
+    --destructive: #FF8A3D;
+    --signal: #FF8A3D;
+    --signal-strong: #FFA066;
+    --warning-muted: #3B2619;
+    --recessed: #0E0E0D;
+    --display: #0A0A09;
+    --display-foreground: #FF8A3D;
+    --display-muted: #A9A69E;
+    --led: #FF6A2A;
+    --border: #34332F;
+    --input: #858179;
+    --ring: #FF8A3D;
+    --chart-1: #ECEAE4;
+    --chart-2: #FF8A3D;
+    --chart-3: #A9A69E;
+    --chart-4: #858179;
+    --chart-5: #FFA066;
+    --sidebar: #22211F;
+    --sidebar-foreground: #ECEAE4;
+    --sidebar-primary: #ECEAE4;
+    --sidebar-primary-foreground: #171716;
+    --sidebar-accent: #2C2B28;
+    --sidebar-accent-foreground: #ECEAE4;
+    --sidebar-border: #34332F;
+    --sidebar-ring: #FF8A3D;
+    --key-bevel: inset 0 -4px 0 rgb(0 0 0 / 0.5);
+    --key-press: inset 0 2px 4px rgb(0 0 0 / 0.35);
+    --key-lift: 0 1px 3px rgb(0 0 0 / 0.7);
+    --recess: inset 0 1px 4px rgb(0 0 0 / 0.7);
+    --display-inset: inset 0 2px 8px rgb(0 0 0 / 0.9);
+    --display-edge: #34332F;
+    --scrim: rgb(0 0 0 / 0.6);
+    --key-on: #0A0A09;
+    --key-on-foreground: #ECEAE4;
+    --key-on-edge: #ECEAE4;
+  }
+}
+
 
 @layer base {
   * {
@@ -120,6 +188,7 @@
   }
   html {
     @apply font-sans;
+    color-scheme: light dark;
   }
 }
 @layer base {
@@ -146,29 +215,29 @@
   border: 1px solid var(--input);
   background-color: var(--card);
   color: var(--foreground);
-  box-shadow: inset 0 -3px 0 rgb(29 29 27 / 0.1);
+  box-shadow: var(--key-bevel);
 }
 @utility key-pressed {
-  border: 1px solid var(--foreground);
-  background-color: var(--foreground);
-  color: var(--card);
-  box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.45);
+  border: 1px solid var(--key-on-edge);
+  background-color: var(--key-on);
+  color: var(--key-on-foreground);
+  box-shadow: var(--key-press);
 }
 /* L: a recessed track (unit switch, search field) */
 @utility recessed {
   background-color: var(--recessed);
-  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.18);
+  box-shadow: var(--recess);
 }
 /* L: the dark display panel */
 @utility display-panel {
   background-color: var(--display);
-  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.5);
+  box-shadow: var(--display-inset), 0 0 0 1px var(--display-edge);
 }
 
 /* Photo placeholder (a missing or failed photo): a drafting hatch, as on L's boards (doc §8). */
 @utility grain {
   background-color: var(--muted);
-  background-image: repeating-linear-gradient(135deg, rgb(29 29 27 / 0.07) 0 1px, transparent 1px 7px);
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--foreground) 8%, transparent) 0 1px, transparent 1px 7px);
 }
 
 /* components/fractions.tsx: numerator raised, "/", denominator, in the surrounding

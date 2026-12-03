@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Archivo, Martian_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
@@ -12,6 +12,14 @@ const mono = Martian_Mono({ variable: "--font-martian", subsets: ["latin"] });
 export const metadata: Metadata = {
   title: { default: "Recipes", template: "%s · Recipes" },
   description: "Save, scale and convert your recipes.",
+};
+
+// the browser bar matches the ground in both modes (globals.css)
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#EAE8E3" },
+    { media: "(prefers-color-scheme: dark)", color: "#171716" },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

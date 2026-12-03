@@ -33,7 +33,7 @@ export function Segmented<T extends string>({
             onClick={() => onChange(o.value)}
             className={cn(
               "caps-label h-[38px] min-w-16 flex-1 rounded-[7px] px-3.5 text-xs transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-              on ? "bg-card text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.25)]" : "text-muted-foreground hover:text-foreground",
+              on ? "bg-card text-foreground shadow-(--key-lift)" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {o.label}
