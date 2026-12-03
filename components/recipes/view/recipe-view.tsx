@@ -128,7 +128,7 @@ export function RecipeView({
           <p>
             {yieldText && (
               <>
-                Makes <span className="font-mono text-foreground"><Fractions text={yieldText} /></span>
+                Makes <span className="font-mono text-foreground pl-2"><Fractions text={yieldText} /></span>
               </>
             )}
             {yieldText && panLabel && " · "}
