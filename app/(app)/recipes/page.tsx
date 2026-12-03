@@ -109,7 +109,7 @@ export default function RecipesPage({ searchParams }: PageProps<"/recipes">) {
           <NewSlot />
         </Suspense>
       </div>
-      <Suspense fallback={<div className="recessed h-[46px] rounded-[10px] lg:max-w-md" />}>
+      <Suspense fallback={<div className="recessed h-[46px] rounded-[10px]" />}>
         <SearchField />
       </Suspense>
       <Suspense fallback={<ListSkeleton />}>
