@@ -225,7 +225,7 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
             className="key-pressed relative flex h-[52px] w-full items-center justify-center gap-2.5 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <span aria-hidden className="size-1.5 rounded-full bg-display-foreground shadow-(--glow)" />
-            <span className="caps-label text-[13px]">Apply</span>
+            <span className="caps-label indent-[0.14em] text-[13px]">Apply</span>
             {preview.factor !== null && (
               <span className="font-mono text-sm font-semibold text-display-foreground">
                 <Fractions text={factorText(preview.factor)} />

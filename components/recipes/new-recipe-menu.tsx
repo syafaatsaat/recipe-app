@@ -35,7 +35,7 @@ export function NewRecipeMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" className="caps-label text-xs">
+        <Button variant="outline" className="caps-label indent-[0.14em] text-xs">
           <Plus data-icon="inline-start" strokeWidth={2} />
           New
         </Button>
