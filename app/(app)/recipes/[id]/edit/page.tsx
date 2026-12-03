@@ -27,7 +27,7 @@ async function Editor({ params }: { params: PageProps<"/recipes/[id]/edit">["par
 
 export default function EditRecipePage({ params }: PageProps<"/recipes/[id]/edit">) {
   return (
-    <main className="flex flex-1 flex-col">
+    <main className="flex flex-1 flex-col lg:mx-auto lg:w-full lg:max-w-2xl">
       <Suspense fallback={<EditorSkeleton />}>
         <Editor params={params} />
       </Suspense>

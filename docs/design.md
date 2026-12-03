@@ -421,5 +421,15 @@ Decisions shown in the screens:
 - Bake-time and leavening warnings sit between the scale bar and the ingredients, in clay with an icon, never as a modal.
 - Import never blocks on flagged lines: "You can import now and fix them later."
 
+### Tablet and desktop (decided 2026-12-03)
+Phone first; two breakpoints, Tailwind's own:
+- **Tablet (`md`, ≥768px):** every screen is one centred column, 672px (`max-w-2xl`) instead of the phone's 576px. Nothing moves.
+- **Desktop (`lg`, ≥1024px):** the shell widens to 1152px (`max-w-6xl`).
+  - **Recipe page:** the instrument sits on the left (photo, title, meta, display, keys, unit switch, warnings), in a 416px column that stays in view (`sticky`). Ingredients and method scroll on the right. You can change the scale while reading the amounts without scrolling back up.
+  - **List:** the index rows run in two columns.
+  - **Landing:** the same pattern as the recipe page: the pitch, buttons and feature list on the left, the working sample on the right.
+  - **Editor, import and import review** stay one 672px column, because a form gets harder to scan when it's wider.
+- **The scale sheet** is a bottom sheet on phones and a centred dialog (512px) from tablet up.
+
 ### Not decided yet (design pass 2, §6 step 7)
-Dark mode, tablet and desktop layouts, the landing/demo page, loading skeletons, cook mode, and photo treatment once real photos exist. Also: adding your own pans (M4 offers the presets plus any user pans already in the table, but no form to add one), and whether numbers inside step text ("bake 25 min", "a 9-inch pan") should follow the scale.
+Cook mode, and photo treatment once real photos exist. Also: adding your own pans (M4 offers the presets plus any user pans already in the table, but no form to add one), and whether numbers inside step text ("bake 25 min", "a 9-inch pan") should follow the scale.

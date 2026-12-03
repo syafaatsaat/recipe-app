@@ -66,3 +66,19 @@ test("the demo banner's Sign up leaves the demo for the sign-up form", async ({ 
   await page.getByRole("button", { name: "Sign up" }).click();
   await expect(page).toHaveURL(/\/signup$/);
 });
+
+test.describe("desktop", () => {
+  test.use({ viewport: { width: 1280, height: 860 } });
+
+  test("the recipe's instrument stays in view beside the method (doc §8)", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open the demo" }).first().click();
+    await expect(page).toHaveURL(/\/recipes$/);
+    await page.getByRole("link", { name: /Butterscotch cake/ }).click();
+    await page.getByRole("heading", { name: "Method" }).scrollIntoViewIfNeeded();
+    await page.mouse.wheel(0, 2000);
+    await expect(page.getByRole("button", { name: "2×" })).toBeInViewport();
+    await page.getByRole("button", { name: "2×" }).click();
+    await expect(page.getByRole("listitem").filter({ hasText: "all-purpose flour" }).locator("span").first()).toHaveText("3 cups");
+  });
+});

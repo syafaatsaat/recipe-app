@@ -39,7 +39,8 @@ export function ScaleSheet({ open, onOpenChange, ...rest }: Props) {
         <DialogOverlay className="bg-(--scrim) supports-backdrop-filter:backdrop-blur-none" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
-          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] w-full max-w-xl flex-col gap-3.5 overflow-y-auto rounded-t-[18px] bg-background px-4 pt-2 pb-5 text-foreground shadow-[0_-10px_30px_rgb(0_0_0/0.3)] outline-none data-open:animate-in data-open:slide-in-from-bottom data-closed:animate-out data-closed:slide-out-to-bottom"
+          // a bottom sheet on phones, a centred dialog from tablet up (doc §8)
+          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] w-full max-w-xl flex-col gap-3.5 overflow-y-auto rounded-t-[18px] bg-background px-4 pt-2 pb-5 text-foreground shadow-[0_-10px_30px_rgb(0_0_0/0.3)] outline-none data-open:animate-in data-open:slide-in-from-bottom data-closed:animate-out data-closed:slide-out-to-bottom md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:max-h-[85dvh] md:max-w-lg md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[18px] md:px-5 md:pt-4 md:shadow-[0_20px_60px_rgb(0_0_0/0.35)] md:data-open:fade-in md:data-open:zoom-in-95 md:data-open:slide-in-from-bottom-4 md:data-closed:fade-out md:data-closed:zoom-out-95 md:data-closed:slide-out-to-bottom-4"
         >
           {/* mounted only while open, so each opening starts from the current scale */}
           <SheetBody {...rest} />
@@ -113,7 +114,7 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
 
   return (
     <>
-      <div aria-hidden className="h-1 w-10 flex-none self-center rounded-full bg-input" />
+      <div aria-hidden className="h-1 w-10 flex-none self-center rounded-full bg-input md:hidden" />
       <div className="-mb-1 flex items-center justify-between">
         <DialogPrimitive.Title className="text-lg">Scale recipe</DialogPrimitive.Title>
         <DialogPrimitive.Close asChild>
@@ -219,7 +220,7 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
         )}
 
         {/* stays in reach when the pan grid scrolls */}
-        <div className="sticky -bottom-5 -mx-4 border-t border-foreground bg-background px-4 pt-2.5 pb-5">
+        <div className="sticky -bottom-5 -mx-4 border-t border-foreground bg-background px-4 pt-2.5 pb-5 md:-mx-5 md:px-5">
           <button
             type="submit"
             className="key-pressed relative flex h-[52px] w-full items-center justify-center gap-2.5 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"

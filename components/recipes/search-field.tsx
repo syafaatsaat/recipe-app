@@ -27,7 +27,7 @@ export function SearchField() {
   }
 
   return (
-    <label className="recessed flex h-[46px] items-center gap-2.5 rounded-[10px] px-3.5 focus-within:ring-3 focus-within:ring-ring/50">
+    <label className="recessed flex h-[46px] lg:max-w-md items-center gap-2.5 rounded-[10px] px-3.5 focus-within:ring-3 focus-within:ring-ring/50">
       <Search className="size-[18px] text-muted-foreground" strokeWidth={1.6} aria-hidden />
       <input
         type="search"

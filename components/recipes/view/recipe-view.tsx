@@ -104,7 +104,9 @@ export function RecipeView({
   ].filter(Boolean);
 
   return (
-    <article className="flex flex-col">
+    // phones and tablets: one column. Desktop: the instrument stays in view on the left (doc §8)
+    <article className="flex flex-col lg:grid lg:grid-cols-[416px_minmax(0,1fr)] lg:items-start lg:gap-x-8 lg:px-2">
+      <div className="flex flex-col lg:sticky lg:top-2 lg:max-h-[calc(100dvh-1rem)] lg:overflow-y-auto lg:pb-6">
       {cover && (
         <div className="px-4 pt-2 pb-4">
           <Photo
@@ -113,7 +115,7 @@ export function RecipeView({
             height={cover.height}
             alt={cover.alt ?? draft.title}
             eager
-            className="h-[220px] w-full border border-foreground"
+            className="h-[220px] w-full border border-foreground md:h-[300px] lg:h-[220px]"
           />
         </div>
       )}
@@ -168,8 +170,10 @@ export function RecipeView({
         </div>
       </ScaleBar>
       <WarningList notes={notes} />
+      </div>
 
-      <section className="px-4 pt-7" aria-labelledby={headingId}>
+      <div className="flex flex-col">
+      <section className="px-4 pt-7 lg:pt-2" aria-labelledby={headingId}>
         <h2 id={headingId} className="text-lg">
           Ingredients
         </h2>
@@ -192,6 +196,7 @@ export function RecipeView({
       </section>
 
       {children}
+      </div>
 
       <ScaleSheet
         open={sheetOpen}

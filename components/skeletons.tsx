@@ -27,9 +27,10 @@ const ROW_WIDTHS = ["w-40", "w-32", "w-24", "w-36", "w-28", "w-44"];
 /** The recipe page: photo, title, the display reading ×— with an idle dial, keys, the table. */
 export function RecipeSkeleton() {
   return (
-    <Status label="Loading recipe…" className="flex flex-col">
+    <Status label="Loading recipe…" className="flex flex-col lg:grid lg:grid-cols-[416px_minmax(0,1fr)] lg:items-start lg:gap-x-8 lg:px-2">
+      <div className="flex flex-col">
       <div className="px-4 pt-2 pb-4">
-        <Bar className="h-[220px] w-full rounded-none" />
+        <Bar className="h-[220px] w-full rounded-none md:h-[300px] lg:h-[220px]" />
       </div>
       <div className="flex flex-col gap-2.5 px-4 pt-2">
         <Bar className="h-7 w-4/5" />
@@ -50,7 +51,8 @@ export function RecipeSkeleton() {
         </div>
         <div className="recessed h-11 w-[200px] rounded-[10px]" />
       </div>
-      <div className="px-4 pt-7">
+      </div>
+      <div className="px-4 pt-7 lg:pt-2">
         <h2 className="text-lg text-muted-foreground">Ingredients</h2>
         <div className={cn(SPEC_COLUMNS, "caps-label border-b border-foreground pt-3 pb-1.5 text-muted-foreground")}>
           <span>Qty</span>
@@ -77,7 +79,7 @@ export function ListSkeleton() {
         <span className="display-panel flex h-8 items-center rounded-md px-2.5 font-mono text-sm font-semibold text-display-muted">———</span>
         <Bar className="h-3 w-20" />
       </div>
-      <div className="flex flex-col border-t border-foreground">
+      <div className="flex flex-col border-t border-foreground lg:grid lg:grid-cols-2 lg:gap-x-10">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="grid grid-cols-[76px_minmax(0,1fr)] items-center gap-3 border-b border-border py-3">
             <Bar className="size-[76px] rounded-none" />

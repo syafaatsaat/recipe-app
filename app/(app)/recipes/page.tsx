@@ -37,7 +37,7 @@ async function RecipeList({ searchParams }: { searchParams: PageProps<"/recipes"
           {q ? (recipes.length === 1 ? "1 match" : `${recipes.length} matches`) : recipes.length === 1 ? "1 recipe" : `${recipes.length} recipes`}
         </span>
       </div>
-      <ul className="flex flex-col border-t border-foreground">
+      <ul className="flex flex-col border-t border-foreground lg:grid lg:grid-cols-2 lg:gap-x-10">
       {recipes.map((r) => (
         <li key={r.id}>
           <Link href={`/recipes/${r.id}`} className="group grid grid-cols-[76px_minmax(0,1fr)] items-center gap-3 border-b border-border py-3 no-underline">
@@ -102,14 +102,14 @@ function EmptyState() {
 
 export default function RecipesPage({ searchParams }: PageProps<"/recipes">) {
   return (
-    <main className="flex flex-col gap-4 px-4 pt-2 pb-12">
+    <main className="flex flex-col gap-4 px-4 pt-2 pb-12 lg:px-6">
       <div className="flex h-11 items-center justify-between">
         <h1 className="text-[30px] leading-none tracking-[-0.01em]">Recipes</h1>
         <Suspense fallback={<div className="h-11 w-[84px]" />}>
           <NewSlot />
         </Suspense>
       </div>
-      <Suspense fallback={<div className="recessed h-[46px] rounded-[10px]" />}>
+      <Suspense fallback={<div className="recessed h-[46px] rounded-[10px] lg:max-w-md" />}>
         <SearchField />
       </Suspense>
       <Suspense fallback={<ListSkeleton />}>

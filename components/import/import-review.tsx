@@ -518,7 +518,7 @@ export function ImportReview({
       </section>
 
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-foreground bg-background">
-        <div className="mx-auto flex max-w-xl items-center gap-3 px-4 pt-2.5 pb-5">
+        <div className="mx-auto flex max-w-xl items-center gap-3 px-4 pt-2.5 pb-5 md:max-w-2xl">
           {error ? (
             <p className="flex-1 text-[13px] leading-[1.4] text-signal" role="alert">
               {error}
