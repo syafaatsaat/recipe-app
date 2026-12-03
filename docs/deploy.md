@@ -59,6 +59,18 @@ On the deployment's URL:
 2. Create a recipe with a cover photo and a step photo, then save. Check the recipe page and the list thumbnail.
 3. Import a recipe link. Its photo shows as the cover.
 
+## The public demo (doc §3.13)
+
+1. Pick the demo's login and add `DEMO_EMAIL` and `DEMO_PASSWORD` to the Vercel project's environment (Production), then redeploy. Without them, "Open the demo" says the demo isn't available.
+2. Seed it from your machine, against the hosted project. The secret key is in the dashboard under Project Settings → API Keys. It goes in this shell only: never in Vercel or `.env.local`.
+   ```sh
+   NEXT_PUBLIC_SUPABASE_URL=https://<ref>.supabase.co \
+   DATABASE_URL='<session pooler URL, port 5432>' \
+   SUPABASE_SECRET_KEY=sb_secret_… \
+   DEMO_EMAIL=… DEMO_PASSWORD=… pnpm demo:seed
+   ```
+3. Run it again whenever `lib/demo/recipes.ts` or the photos change. It replaces the demo's recipes and photos, and it keeps the account read-only.
+
 ## Shipping a schema change
 
 Migrations aren't applied by Vercel. For a branch that adds one:

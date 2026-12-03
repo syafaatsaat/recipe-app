@@ -6,7 +6,7 @@ import { z } from "zod";
 import { RecipeView } from "@/components/recipes/view/recipe-view";
 import { listPans } from "@/db/pans";
 import { getRecipe } from "@/db/recipes";
-import { requireUserId } from "@/lib/auth";
+import { isDemoUser, requireUserId } from "@/lib/auth";
 import { Photo } from "@/components/photos/photo";
 import { getDb } from "@/lib/db";
 import { photoUrls } from "@/lib/photos/storage";
@@ -19,13 +19,13 @@ async function load(params: PageProps<"/recipes/[id]">["params"]) {
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
   const db = getDb();
-  const [recipe, pans] = await Promise.all([getRecipe(db, userId, id), listPans(db, userId)]);
+  const [recipe, pans, demo] = await Promise.all([getRecipe(db, userId, id), listPans(db, userId), isDemoUser(userId)]);
   if (!recipe) notFound(); // also for other people's recipes: RLS hides them
-  return { recipe, pans, pan: pans.find((p) => p.id === recipe.draft.panId) ?? null };
+  return { recipe, pans, demo, pan: pans.find((p) => p.id === recipe.draft.panId) ?? null };
 }
 
 async function Recipe({ params }: { params: PageProps<"/recipes/[id]">["params"] }) {
-  const { recipe, pan, pans } = await load(params);
+  const { recipe, pan, pans, demo } = await load(params);
   const { draft } = recipe;
   const lines = toRenderLines(draft, recipe.catalog);
   const urls = await photoUrls(recipe.photos);
@@ -40,6 +40,7 @@ async function Recipe({ params }: { params: PageProps<"/recipes/[id]">["params"]
       pans={pans}
       recipeId={recipe.id}
       versionCount={recipe.versionCount}
+      readOnly={demo}
       credit={recipe.sourceType === "manual" ? null : { url: recipe.sourceUrl, name: recipe.sourceName }}
       photos={urls}
     >

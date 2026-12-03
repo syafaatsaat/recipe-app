@@ -6,7 +6,7 @@ import { z } from "zod";
 import { FailedImport, ImportReview } from "@/components/import/import-review";
 import { findBySourceUrl, getImportJob } from "@/db/imports";
 import { matchMany } from "@/db/ingredients";
-import { requireUserId } from "@/lib/auth";
+import { requireWritableUserId } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { importedLine, toImportDraft } from "@/lib/import/draft";
 import { extractedRecipeSchema } from "@/lib/import/extract";
@@ -15,7 +15,7 @@ import { ingredientCandidates } from "@/lib/import/parse-line";
 export const metadata: Metadata = { title: "Check the import" };
 
 async function Review({ params }: { params: PageProps<"/recipes/import/[jobId]">["params"] }) {
-  const userId = await requireUserId();
+  const userId = await requireWritableUserId();
   const { jobId } = await params;
   if (!z.uuid().safeParse(jobId).success) notFound();
   const db = getDb();

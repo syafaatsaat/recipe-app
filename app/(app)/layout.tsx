@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { AccountMenu } from "@/components/account-menu";
+import { DemoBanner } from "@/components/demo-banner";
 
 // Signed-in area. proxy.ts redirects signed-out visitors; each page still checks
 // the user itself (lib/auth.ts) because the proxy is not a security boundary.
@@ -15,6 +16,9 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
           <AccountMenu />
         </Suspense>
       </header>
+      <Suspense>
+        <DemoBanner />
+      </Suspense>
       {children}
     </div>
   );

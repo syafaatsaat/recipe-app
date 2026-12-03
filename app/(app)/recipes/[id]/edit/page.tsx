@@ -6,7 +6,7 @@ import { z } from "zod";
 import { RecipeEditor } from "@/components/recipes/editor/recipe-editor";
 import { listPans } from "@/db/pans";
 import { getRecipe } from "@/db/recipes";
-import { requireUserId } from "@/lib/auth";
+import { requireWritableUserId } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { photoUrls } from "@/lib/photos/storage";
 import { newLine, toEditorState } from "@/lib/recipes/editor-state";
@@ -14,7 +14,7 @@ import { newLine, toEditorState } from "@/lib/recipes/editor-state";
 export const metadata: Metadata = { title: "Edit recipe" };
 
 async function Editor({ params }: { params: PageProps<"/recipes/[id]/edit">["params"] }) {
-  const userId = await requireUserId();
+  const userId = await requireWritableUserId();
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
   const db = getDb();

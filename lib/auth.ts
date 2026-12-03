@@ -1,6 +1,8 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { isDemo } from "@/db/demo";
+import { getDb } from "@/lib/db";
 import { createClient } from "@/lib/supabase/server";
 
 export { isMissingAccount } from "./missing-account";
@@ -26,6 +28,22 @@ export async function requireUserId(): Promise<string> {
   const user = await getUser();
   if (!user) redirect("/login");
   return user.id;
+}
+
+/** What a write action answers for the read-only demo (doc §3.13). The database refuses
+ *  the write anyway; checking first gives a clear message and skips fetches and AI calls. */
+export const DEMO_READ_ONLY = "This is the demo, so changes aren’t saved. Sign up to save your own recipes.";
+
+/** Whether this signed-in user is the read-only demo account. */
+export async function isDemoUser(userId: string): Promise<boolean> {
+  return isDemo(getDb(), userId);
+}
+
+/** For pages that only make sense if you can save (editor, import): the demo goes back to the list. */
+export async function requireWritableUserId(): Promise<string> {
+  const userId = await requireUserId();
+  if (await isDemoUser(userId)) redirect("/recipes");
+  return userId;
 }
 
 /** Ends the session of an account that no longer exists, and sends the visitor to sign in. */

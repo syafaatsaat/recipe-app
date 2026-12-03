@@ -42,7 +42,8 @@ export async function updateSession(request: NextRequest) {
   if (request.method !== "GET" && request.method !== "HEAD") return response;
 
   let target: string | null = null;
-  if (path === "/") target = signedIn ? "/recipes" : "/login";
+  // signed-out visitors see the landing page (doc §3.13)
+  if (path === "/") target = signedIn ? "/recipes" : null;
   else if (!signedIn && PROTECTED_PREFIXES.some((p) => path === p || path.startsWith(p + "/"))) {
     target = `/login?next=${encodeURIComponent(path + request.nextUrl.search)}`;
   } else if (signedIn && AUTH_PAGES.includes(path)) target = "/recipes";

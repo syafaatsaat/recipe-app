@@ -44,6 +44,7 @@ export function RecipeView({
   pans,
   recipeId,
   versionCount,
+  readOnly = false,
   credit = null,
   photos = {},
   children,
@@ -54,6 +55,8 @@ export function RecipeView({
   pans: PanOption[];
   recipeId: string;
   versionCount: number;
+  /** the read-only demo (doc §3.13): no Edit or Delete */
+  readOnly?: boolean;
   /** where an imported recipe came from, for the credit line */
   credit?: { url: string | null; name: string | null } | null;
   /** signed or linked URLs of the draft's photos, by id (doc §3.12) */
@@ -116,7 +119,7 @@ export function RecipeView({
       )}
       <div className="flex items-start justify-between gap-2 px-4">
         <h1 className="pt-2 text-[28px] leading-[1.05]">{draft.title}</h1>
-        <RecipeMenu id={recipeId} title={draft.title} versionCount={versionCount} />
+        <RecipeMenu id={recipeId} title={draft.title} versionCount={versionCount} readOnly={readOnly} />
       </div>
       <div className="flex flex-col gap-1 px-4 pt-2.5 text-sm text-muted-foreground">
         {(yieldText || panLabel) && (

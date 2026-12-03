@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { safeNext } from "@/lib/auth";
+import { DEMO_READ_ONLY, getUser, isDemoUser, safeNext } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
 export type AuthState = { error?: string; message?: string; fields?: { email?: string } };
@@ -63,14 +63,42 @@ export async function requestPasswordReset(_: AuthState, form: FormData): Promis
 export async function resetPassword(_: AuthState, form: FormData): Promise<AuthState> {
   const parsed = newPassword.safeParse(form.get("password"));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
+  // the database refuses it anyway (migration 008); say why instead of "link expired"
+  const user = await getUser();
+  if (user && (await isDemoUser(user.id))) return { error: DEMO_READ_ONLY };
   const supabase = await createClient();
   const { error } = await supabase.auth.updateUser({ password: parsed.data });
   if (error) return { error: "That reset link has expired. Ask for a new one." };
   redirect("/recipes");
 }
 
-export async function signOut() {
+/** "Open the demo" on the landing page (doc §3.13): signs in to the read-only demo account
+ *  with credentials from server env, so the password is never sent to the browser. */
+export async function openDemo() {
+  const email = process.env.DEMO_EMAIL;
+  const password = process.env.DEMO_PASSWORD;
+  if (!email || !password) redirect("/?demo=off");
   const supabase = await createClient();
-  await supabase.auth.signOut();
-  redirect("/login");
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    console.error("openDemo failed", error.message);
+    redirect("/?demo=off");
+  }
+  redirect("/recipes");
+}
+
+/** The demo banner's "Sign up": leaves the demo first, since signed-in visitors can't open /signup. */
+export async function leaveDemo() {
+  const supabase = await createClient();
+  await supabase.auth.signOut({ scope: "local" });
+  redirect("/signup");
+}
+
+export async function signOut() {
+  // the demo login is shared: a global sign-out would end every visitor's session
+  const user = await getUser();
+  const demo = user ? await isDemoUser(user.id) : false;
+  const supabase = await createClient();
+  await supabase.auth.signOut(demo ? { scope: "local" } : undefined);
+  redirect(demo ? "/" : "/login");
 }

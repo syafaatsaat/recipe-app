@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ImportStart } from "@/components/import/import-forms";
-import { requireUserId } from "@/lib/auth";
+import { requireWritableUserId } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Import a recipe" };
 
 async function Start() {
-  await requireUserId();
+  await requireWritableUserId();
   return <ImportStart />;
 }
 

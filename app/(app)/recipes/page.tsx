@@ -11,7 +11,7 @@ import { Photo } from "@/components/photos/photo";
 import { listRecipes } from "@/db/recipes";
 import { safeImageUrl } from "@/lib/photos/photos";
 import { signPaths } from "@/lib/photos/storage";
-import { requireUserId } from "@/lib/auth";
+import { isDemoUser, requireUserId } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 
 export const metadata: Metadata = { title: "Your recipes" };
@@ -76,6 +76,12 @@ function NoPhoto({ className }: { className?: string }) {
   );
 }
 
+/** The demo can't add recipes (doc §3.13), so it gets no New button. */
+async function NewSlot() {
+  const userId = await requireUserId();
+  return (await isDemoUser(userId)) ? null : <NewRecipeMenu />;
+}
+
 function EmptyState() {
   return (
     <div className="flex flex-col items-center gap-3 pt-10 text-center">
@@ -99,7 +105,9 @@ export default function RecipesPage({ searchParams }: PageProps<"/recipes">) {
     <main className="flex flex-col gap-4 px-4 pt-2 pb-12">
       <div className="flex h-11 items-center justify-between">
         <h1 className="text-[30px] leading-none tracking-[-0.01em]">Recipes</h1>
-        <NewRecipeMenu />
+        <Suspense fallback={<div className="h-11 w-[84px]" />}>
+          <NewSlot />
+        </Suspense>
       </div>
       <Suspense fallback={<div className="recessed h-[46px] rounded-[10px]" />}>
         <SearchField />

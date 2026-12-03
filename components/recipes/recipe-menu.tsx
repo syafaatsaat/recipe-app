@@ -24,7 +24,18 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-export function RecipeMenu({ id, title, versionCount }: { id: string; title: string; versionCount: number }) {
+export function RecipeMenu({
+  id,
+  title,
+  versionCount,
+  readOnly = false,
+}: {
+  id: string;
+  title: string;
+  versionCount: number;
+  /** the read-only demo (doc §3.13): only the link and the history */
+  readOnly?: boolean;
+}) {
   const [confirming, setConfirming] = useState(false);
   const [pending, startTransition] = useTransition();
 
@@ -54,9 +65,11 @@ export function RecipeMenu({ id, title, versionCount }: { id: string; title: str
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-60 p-1.5">
-          <DropdownMenuItem asChild className="py-2 text-[15px]">
-            <Link href={`/recipes/${id}/edit`}>Edit recipe</Link>
-          </DropdownMenuItem>
+          {!readOnly && (
+            <DropdownMenuItem asChild className="py-2 text-[15px]">
+              <Link href={`/recipes/${id}/edit`}>Edit recipe</Link>
+            </DropdownMenuItem>
+          )}
           <DropdownMenuItem className="py-2 text-[15px]" onSelect={copyLink}>
             Copy link to this view
           </DropdownMenuItem>
@@ -67,17 +80,21 @@ export function RecipeMenu({ id, title, versionCount }: { id: string; title: str
               {versionCount} {versionCount === 1 ? "version" : "versions"} · restoring comes later
             </span>
           </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem
-            variant="destructive"
-            className="py-2 text-[15px]"
-            onSelect={(e) => {
-              e.preventDefault();
-              setConfirming(true);
-            }}
-          >
-            Delete…
-          </DropdownMenuItem>
+          {!readOnly && (
+            <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem
+              variant="destructive"
+              className="py-2 text-[15px]"
+              onSelect={(e) => {
+                e.preventDefault();
+                setConfirming(true);
+              }}
+            >
+              Delete…
+            </DropdownMenuItem>
+            </>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
 
