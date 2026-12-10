@@ -464,5 +464,11 @@ Drawn on the canvas as `LPanAdd`. No schema change: own pans are `pans` rows wit
 - **The name** fills itself from the sizes ("10 in round", "9×13 in rectangle", "12-cup bundt", "24-cup muffin tin") until you type your own.
 - **Deleting** a pan that recipes use asks first and names how many: those recipes lose their pan (`on delete set null`), so pan scaling stops for them until another pan is picked.
 
+### Photo treatment (decided 2026-12-10, M7)
+Checked against the five real photos in the demo (upright 3:4 phone shots).
+- **The crop stays:** a centre crop (`object-cover`), 220px tall on the recipe page (300px on tablet), a 76px square in the list, in a 1px ink frame. On all five it kept the food and dropped the clutter around it. No focal-point setting, so no schema change.
+- **Tap to see it whole:** cover and step photos open uncropped on the dark display colour (`ViewablePhoto`), with the alt text as a caption. ✕, Escape or a tap closes it. Imported photos open the same way, still loaded without a referrer. A photo that failed to load stays a plain placeholder and doesn't open.
+- **No filters or tints**, in either colour scheme.
+
 ### Not decided yet (design pass 2, §6 step 7)
-Photo treatment once real photos exist. Also: whether numbers inside step text ("bake 25 min", "a 9-inch pan") should follow the scale.
+Whether numbers inside step text ("bake 25 min", "a 9-inch pan") should follow the scale.

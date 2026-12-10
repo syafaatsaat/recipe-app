@@ -7,7 +7,7 @@ import { RecipeView } from "@/components/recipes/view/recipe-view";
 import { listPans } from "@/db/pans";
 import { getRecipe } from "@/db/recipes";
 import { isDemoUser, requireUserId } from "@/lib/auth";
-import { Photo } from "@/components/photos/photo";
+import { ViewablePhoto } from "@/components/photos/photo-viewer";
 import { getDb } from "@/lib/db";
 import { photoUrls } from "@/lib/photos/storage";
 import { toRenderInput, toRenderLines } from "@/lib/recipes/render-input";
@@ -59,7 +59,7 @@ async function Recipe({ params }: { params: PageProps<"/recipes/[id]">["params"]
                   <div className="flex flex-col gap-3">
                     <span className="whitespace-pre-line">{s.body}</span>
                     {s.photoId && photoOf.has(s.photoId) && (
-                      <Photo
+                      <ViewablePhoto
                         {...urls[s.photoId]}
                         width={photoOf.get(s.photoId)!.width}
                         height={photoOf.get(s.photoId)!.height}

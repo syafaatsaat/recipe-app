@@ -82,3 +82,16 @@ test.describe("desktop", () => {
     await expect(page.getByRole("listitem").filter({ hasText: "all-purpose flour" }).locator("span").first()).toHaveText("3 cups");
   });
 });
+
+test("tapping the cover photo shows it whole (doc §8)", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open the demo" }).first().click();
+  await expect(page).toHaveURL(/\/recipes$/);
+  await page.getByRole("link", { name: /Red velvet cake/ }).click();
+  await page.getByRole("button", { name: "Open photo: A slice of red velvet cake with white frosting" }).click();
+  const viewer = page.getByRole("dialog", { name: "A slice of red velvet cake with white frosting" });
+  await expect(viewer.getByRole("img")).toBeVisible();
+  await expect(viewer.getByRole("img")).toHaveCSS("object-fit", "contain");
+  await page.keyboard.press("Escape");
+  await expect(viewer).toHaveCount(0);
+});

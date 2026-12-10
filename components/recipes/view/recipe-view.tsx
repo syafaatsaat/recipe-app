@@ -10,7 +10,7 @@ import { Fractions } from "@/components/fractions";
 import { minutesText } from "@/components/recipes/format";
 import { RecipeMenu } from "@/components/recipes/recipe-menu";
 import { parseScaleParams, render, sourceSystem, toScaleParams, type RenderInput, type ScaleState, type UnitSystem } from "@/lib/culinary";
-import { Photo } from "@/components/photos/photo";
+import { ViewablePhoto } from "@/components/photos/photo-viewer";
 import type { PhotoUrls } from "@/lib/recipes/editor-state";
 import type { PanOption } from "@/db/pans";
 import type { RenderLine } from "@/lib/recipes/render-input";
@@ -112,7 +112,7 @@ export function RecipeView({
       <div className="flex flex-col lg:sticky lg:top-2 lg:max-h-[calc(100dvh-1rem)] lg:overflow-y-auto lg:pb-6">
       {cover && (
         <div className="px-4 pt-2 pb-4">
-          <Photo
+          <ViewablePhoto
             {...photos[cover.id]}
             width={cover.width}
             height={cover.height}

@@ -16,9 +16,11 @@ export interface PhotoProps {
   sizes?: string;
   eager?: boolean;
   className?: string;
+  /** told when the image fails, so a wrapper can stop offering it (the viewer) */
+  onFailed?: () => void;
 }
 
-export function Photo({ src, thumbSrc = null, width = null, height = null, alt, imported = false, sizes = "100vw", eager = false, className }: PhotoProps) {
+export function Photo({ src, thumbSrc = null, width = null, height = null, alt, imported = false, sizes = "100vw", eager = false, className, onFailed }: PhotoProps) {
   const [failed, setFailed] = useState<string | null>(null);
   if (!src || failed === src) return <div aria-hidden className={cn("grain", className)} data-photo="placeholder" />;
   const thumbW = width && height ? fitWithin(width, height, THUMB_EDGE).width : null;
@@ -35,7 +37,10 @@ export function Photo({ src, thumbSrc = null, width = null, height = null, alt, 
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       referrerPolicy={imported ? "no-referrer" : undefined}
-      onError={() => setFailed(src)}
+      onError={() => {
+        setFailed(src);
+        onFailed?.();
+      }}
       className={cn("bg-muted object-cover", className)}
     />
   );
