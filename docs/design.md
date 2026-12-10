@@ -431,5 +431,21 @@ Phone first; two breakpoints, Tailwind's own:
   - **Editor, import and import review** stay one 672px column, because a form gets harder to scan when it's wider.
 - **The scale sheet** is a bottom sheet on phones and a centred dialog (512px) from tablet up.
 
+### Cook mode (designed 2026-12-10; built in §6 step 8)
+Drawn on the canvas as `LCook` (page "L · Kitchen instrument").
+- **Entry:** a Cook key on the recipe page opens `/recipes/[id]/cook` with the same scale and units in the URL, which the header shows as a small display ("×2 US"). The current step is in the URL too (`replaceState`, as on the recipe page). Check-offs stay in `localStorage` (§4). The screen stays awake while it's open (Wake Lock API, where the browser has it).
+- **One step per screen:**
+  - The step display ("02/04") with a progress light per step, and a light showing the screen stays on.
+  - "Use in this step": the scaled lines this step uses, as checkboxes. Checked lines are struck through.
+  - The step text at 23px.
+  - Readouts when the step mentions the oven or baking: oven temperature, and the recipe's cook time.
+  - Back and Next keys (drawn arrows) at the bottom; Next becomes Done on the last step. "All ingredients N/M ready" above them opens the full checklist by section.
+- **Which lines a step uses** (no schema change):
+  - A line belongs to a step when its name, its catalog name, an alias, or its name's last word ("sugar" finds brown sugar) appears in the step text, as a whole word.
+  - A match that is the step's first word doesn't count ("Butter the pan" is a verb).
+  - A step that names a section ("For the butterscotch") uses that section's lines; otherwise the first section's.
+  - It will sometimes miss or mismatch a line; the full checklist is one tap away.
+- **Tablet landscape and desktop:** the checklist on the left, the step on the right.
+
 ### Not decided yet (design pass 2, §6 step 7)
-Cook mode, and photo treatment once real photos exist. Also: adding your own pans (M4 offers the presets plus any user pans already in the table, but no form to add one), and whether numbers inside step text ("bake 25 min", "a 9-inch pan") should follow the scale.
+Photo treatment once real photos exist. Also: adding your own pans (M4 offers the presets plus any user pans already in the table, but no form to add one), and whether numbers inside step text ("bake 25 min", "a 9-inch pan") should follow the scale.
