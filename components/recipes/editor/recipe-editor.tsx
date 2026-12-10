@@ -16,7 +16,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { addPan } from "@/app/(app)/pans/actions";
+import { PanFormDialog } from "@/components/pans/pan-form-dialog";
 import type { PanOption } from "@/db/pans";
+import { emptyPanForm } from "@/lib/pans/pan-form";
+
+const ADD_PAN = "add-pan";
 import { UNIT_CODES, UNITS, type UnitCode } from "@/lib/culinary/units";
 import { FLAG_BELOW } from "@/lib/import/parse-line";
 import {
@@ -99,7 +104,7 @@ export function RecipeEditor({
   recipeId,
   versionNo,
   initial,
-  pans,
+  pans: serverPans,
   userId,
 }: {
   recipeId: string | null;
@@ -110,6 +115,9 @@ export function RecipeEditor({
   userId: string;
 }) {
   const [s, setS] = useState(initial);
+  // a pan added here joins the list and is picked (doc §8, Your own pans)
+  const [pans, setPans] = useState(serverPans);
+  const [addingPan, setAddingPan] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [pending, startSave] = useTransition();
@@ -263,7 +271,7 @@ export function RecipeEditor({
               id={fid("pan")}
               className={selectClass}
               value={s.panId ?? ""}
-              onChange={(e) => set({ panId: e.target.value || null })}
+              onChange={(e) => (e.target.value === ADD_PAN ? setAddingPan(true) : set({ panId: e.target.value || null }))}
             >
               <option value="">No pan</option>
               {pans.map((p) => (
@@ -271,6 +279,7 @@ export function RecipeEditor({
                   {p.label}
                 </option>
               ))}
+              <option value={ADD_PAN}>Add a pan…</option>
             </select>
           </Labeled>
           <Labeled id={fid("prepMin")} label="Prep (min)" error={errors.prepMin}>
@@ -525,6 +534,19 @@ export function RecipeEditor({
           {pending ? "Saving…" : "Save"}
         </Button>
       </div>
+      <PanFormDialog
+        open={addingPan}
+        onOpenChange={setAddingPan}
+        title="Add a pan"
+        initial={emptyPanForm(s.ovenUnit === "C" ? "cm" : "in")}
+        submit={addPan}
+        submitLabel="Save and use it"
+        onSaved={(pan) => {
+          setPans((old) => [...old, pan]);
+          set({ panId: pan.id });
+          setAddingPan(false);
+        }}
+      />
     </div>
   );
 }

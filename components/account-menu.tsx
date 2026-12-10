@@ -9,11 +9,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { getUser } from "@/lib/auth";
+import Link from "next/link";
+import { getUser, isDemoUser } from "@/lib/auth";
 
 export async function AccountMenu() {
   const user = await getUser();
   if (!user) return null;
+  const demo = await isDemoUser(user.id);
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -24,6 +26,14 @@ export async function AccountMenu() {
       <DropdownMenuContent align="end" className="w-56">
         <DropdownMenuLabel className="truncate font-normal text-muted-foreground">{user.email}</DropdownMenuLabel>
         <DropdownMenuSeparator />
+        {!demo && (
+          <>
+            <DropdownMenuItem asChild>
+              <Link href="/pans">Your pans</Link>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+          </>
+        )}
         <form action={signOut}>
           <DropdownMenuItem asChild>
             <button type="submit" className="w-full">

@@ -147,7 +147,7 @@ const CM2_PER_IN2 = 6.4516;
 const BOX_W = 94;
 const BOX_H = 50;
 
-function sizeText(p: Pan): string | null {
+export function sizeText(p: Pan): string | null {
   const area = panArea(p);
   if (area !== null) return `${Math.round((area / CM2_PER_IN2) * 10) / 10} in²`;
   if (p.cupCount !== null) return `${p.cupCount} cups`;

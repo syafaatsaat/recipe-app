@@ -41,7 +41,7 @@ export function RecipeView({
   draft,
   lines,
   input,
-  pans,
+  pans: serverPans,
   recipeId,
   versionCount,
   readOnly = false,
@@ -65,6 +65,9 @@ export function RecipeView({
   children: React.ReactNode;
 }) {
   const params = useSearchParams();
+  // pans added from the scale sheet join the list straight away (doc §8, Your own pans)
+  const [addedPans, setAddedPans] = useState<PanOption[]>([]);
+  const pans = [...serverPans, ...addedPans.filter((a) => !serverPans.some((p) => p.id === a.id))];
   const cover = draft.coverPhotoId ? (draft.photos.find((p) => p.id === draft.coverPhotoId) ?? null) : null;
   const source = sourceSystem(input);
   const parsed = parseScaleParams(params);
@@ -209,6 +212,8 @@ export function RecipeView({
           setView(next, units);
           setSheetOpen(false);
         }}
+        onPanAdded={readOnly ? undefined : (pan) => setAddedPans((old) => [...old, pan])}
+        sizeUnit={units === "metric" ? "cm" : "in"}
       />
     </article>
   );

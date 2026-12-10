@@ -4,7 +4,7 @@
 // are mutually exclusive; whichever is applied last wins (doc §5).
 import { cn } from "cn";
 import { Fractions } from "@/components/fractions";
-import { XIcon } from "lucide-react";
+import { Plus, XIcon } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -16,9 +16,17 @@ import {
   type PanOptionView,
 } from "@/lib/recipes/scale-view";
 import type { RecipeDraft } from "@/lib/recipes/schema";
+import { addPan } from "@/app/(app)/pans/actions";
+import { PanForm } from "@/components/pans/pan-form";
+import { emptyPanForm, type SizeUnit } from "@/lib/pans/pan-form";
+import { ArrowLeft } from "lucide-react";
 import { PanDiagram } from "./pan-diagram";
 import { KeyLight, ScaleDial } from "./scale-bar";
 import { Segmented } from "./segmented";
+
+/** A bottom sheet on phones, a centred dialog from tablet up (doc §8). Shared with PanFormDialog. */
+export const SHEET_CLASS =
+  "fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] w-full max-w-xl flex-col gap-3.5 overflow-y-auto rounded-t-[18px] bg-background px-4 pt-2 pb-5 text-foreground shadow-[0_-10px_30px_rgb(0_0_0/0.3)] outline-none data-open:animate-in data-open:slide-in-from-bottom data-closed:animate-out data-closed:slide-out-to-bottom md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:max-h-[85dvh] md:max-w-lg md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[18px] md:px-5 md:pt-4 md:shadow-[0_20px_60px_rgb(0_0_0/0.35)] md:data-open:fade-in md:data-open:zoom-in-95 md:data-open:slide-in-from-bottom-4 md:data-closed:fade-out md:data-closed:zoom-out-95 md:data-closed:slide-out-to-bottom-4";
 
 type Tab = "factor" | "yield" | "pan";
 
@@ -30,6 +38,10 @@ interface Props {
   pans: PanOption[];
   scale: ScaleState;
   onApply: (next: ScaleState) => void;
+  /** adds the dashed "Add a pan" card (doc §8); left out for the demo and the landing sample */
+  onPanAdded?: (pan: PanOption) => void;
+  /** where the add-a-pan form's size switch starts */
+  sizeUnit?: SizeUnit;
 }
 
 export function ScaleSheet({ open, onOpenChange, ...rest }: Props) {
@@ -39,8 +51,7 @@ export function ScaleSheet({ open, onOpenChange, ...rest }: Props) {
         <DialogOverlay className="bg-(--scrim) supports-backdrop-filter:backdrop-blur-none" />
         <DialogPrimitive.Content
           aria-describedby={undefined}
-          // a bottom sheet on phones, a centred dialog from tablet up (doc §8)
-          className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-h-[90dvh] w-full max-w-xl flex-col gap-3.5 overflow-y-auto rounded-t-[18px] bg-background px-4 pt-2 pb-5 text-foreground shadow-[0_-10px_30px_rgb(0_0_0/0.3)] outline-none data-open:animate-in data-open:slide-in-from-bottom data-closed:animate-out data-closed:slide-out-to-bottom md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:max-h-[85dvh] md:max-w-lg md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-[18px] md:px-5 md:pt-4 md:shadow-[0_20px_60px_rgb(0_0_0/0.35)] md:data-open:fade-in md:data-open:zoom-in-95 md:data-open:slide-in-from-bottom-4 md:data-closed:fade-out md:data-closed:zoom-out-95 md:data-closed:slide-out-to-bottom-4"
+          className={SHEET_CLASS}
         >
           {/* mounted only while open, so each opening starts from the current scale */}
           <SheetBody {...rest} />
@@ -50,8 +61,9 @@ export function ScaleSheet({ open, onOpenChange, ...rest }: Props) {
   );
 }
 
-function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | "onOpenChange">) {
+function SheetBody({ input, draft, pans, scale, onApply, onPanAdded, sizeUnit = "in" }: Omit<Props, "open" | "onOpenChange">) {
   const id = useId();
+  const [adding, setAdding] = useState(false);
   const tabs: { value: Tab; label: string; controls: string }[] = [
     { value: "factor", label: "Factor", controls: `${id}-factor` },
     ...(draft.yieldQty !== null ? [{ value: "yield" as const, label: "Yield", controls: `${id}-yield` }] : []),
@@ -111,6 +123,35 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
             factor: chosen ? chosen.factor : null,
             label: !chosen || chosen.isOriginal || !source ? "Pan · base" : `Pan · ${shortPanLabel(pans.find((p) => p.id === source.id)?.label ?? "")} → ${shortPanLabel(chosen.label)}`,
           };
+
+  if (adding && onPanAdded) {
+    return (
+      <>
+        <div aria-hidden className="h-1 w-10 flex-none self-center rounded-full bg-input md:hidden" />
+        <div className="-mb-1 grid grid-cols-[1fr_auto_1fr] items-center">
+          <button
+            type="button"
+            onClick={() => setAdding(false)}
+            className="-ml-2 flex h-11 items-center gap-1.5 justify-self-start px-2 text-[15px] outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            <ArrowLeft className="size-[18px]" strokeWidth={1.8} aria-hidden /> Pans
+          </button>
+          <DialogPrimitive.Title className="text-lg">Add a pan</DialogPrimitive.Title>
+        </div>
+        <PanForm
+          initial={emptyPanForm(sizeUnit)}
+          base={source ? (pans.find((p) => p.id === source.id) ?? null) : null}
+          submit={addPan}
+          submitLabel="Save and use it"
+          onSaved={(pan) => {
+            onPanAdded(pan);
+            setPanId(pan.id);
+            setAdding(false);
+          }}
+        />
+      </>
+    );
+  }
 
   return (
     <>
@@ -195,10 +236,24 @@ function SheetBody({ input, draft, pans, scale, onApply }: Omit<Props, "open" | 
 
         {tab === "pan" && source && (
           <div role="tabpanel" id={`${id}-pan`} className="flex flex-col gap-3">
-            <div role="radiogroup" aria-label="Pan" className="grid grid-cols-2 gap-2">
+            {/* the Add card shares the grid but isn't one of the radios */}
+            <div className="grid grid-cols-2 gap-2">
+              <div role="radiogroup" aria-label="Pan" className="contents">
               {options.map((o) => (
                 <PanChoice key={o.id} option={o} checked={o.id === panId} onSelect={() => setPanId(o.id)} />
               ))}
+              </div>
+              {onPanAdded && (
+                <button
+                  type="button"
+                  onClick={() => setAdding(true)}
+                  className="flex min-h-[150px] flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-input text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+                >
+                  <Plus className="size-6" strokeWidth={1.4} aria-hidden />
+                  <span className="text-sm font-semibold">Add a pan</span>
+                  <span className="px-3 text-center text-xs leading-[1.35]">The one you’re holding</span>
+                </button>
+              )}
             </div>
             {showDepth ? (
               <button

@@ -447,5 +447,22 @@ Drawn on the canvas as `LCook` (page "L · Kitchen instrument").
   - It will sometimes miss or mismatch a line; the full checklist is one tap away.
 - **Tablet landscape and desktop:** the checklist on the left, the step on the right.
 
+### Your own pans (decided 2026-12-10, M7)
+Drawn on the canvas as `LPanAdd`. No schema change: own pans are `pans` rows with `owner_id` (RLS from migration 001; the demo can't add any, migration 008).
+- **Where:** a dashed "Add a pan" card at the end of the scale sheet's Pan grid, and "Add a pan…" at the end of the editor's Pan list. Both open the same form; saving picks the new pan straight away. Editing and deleting are on a "Your pans" page (`/pans`, in the account menu).
+- **Four kinds:**
+
+  | Kind | Asks for | Stored as |
+  |---|---|---|
+  | Round | across | `round`, `diameter_cm` |
+  | Square or rectangle (loaf and sheet pans too) | width × length | `square` when the sides match, else `rectangle`; `width_cm`, `length_cm` |
+  | Bundt or tube | cups (US) or litres it holds | `bundt`, `volume_ml` |
+  | Muffin tin | number of cups | `muffin`, `cup_count` |
+
+  Depth is optional for round and rectangular pans. Sizes are typed in inches or cm (a switch on the form, starting from the recipe's US/Metric view) and stored in cm, rounded to 0.01. Limits: sides up to 100 cm, depth up to 30 cm, up to 10 L, 1–48 cups.
+- **The plan display** draws the pan and, from the scale sheet, shows its factor against the recipe's pan.
+- **The name** fills itself from the sizes ("10 in round", "9×13 in rectangle", "12-cup bundt", "24-cup muffin tin") until you type your own.
+- **Deleting** a pan that recipes use asks first and names how many: those recipes lose their pan (`on delete set null`), so pan scaling stops for them until another pan is picked.
+
 ### Not decided yet (design pass 2, §6 step 7)
-Photo treatment once real photos exist. Also: adding your own pans (M4 offers the presets plus any user pans already in the table, but no form to add one), and whether numbers inside step text ("bake 25 min", "a 9-inch pan") should follow the scale.
+Photo treatment once real photos exist. Also: whether numbers inside step text ("bake 25 min", "a 9-inch pan") should follow the scale.

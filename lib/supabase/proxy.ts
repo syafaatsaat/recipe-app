@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { supabaseEnv } from "./env";
 
 const AUTH_PAGES = ["/login", "/signup"];
-const PROTECTED_PREFIXES = ["/recipes"];
+const PROTECTED_PREFIXES = ["/recipes", "/pans"];
 
 /**
  * Refreshes the Supabase session cookie on every request, then does optimistic
