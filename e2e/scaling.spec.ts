@@ -4,6 +4,7 @@ import { seedBrownies } from "./seed";
 
 // The recipe view's scale and unit controls (doc §6 step 4), on the canvas brownies:
 // 10 tbsp butter, 1¼ cups sugar, 2 eggs, ½ tsp baking powder; 12 squares, 9 in round.
+// Its steps mention 350°F, a 9-inch round pan, 1/2 cup flour and 25 minutes.
 
 const amountOf = (page: Page, name: string) =>
   page.getByRole("listitem").filter({ hasText: name }).locator("span").first();
@@ -44,6 +45,27 @@ test("chips scale amounts and write the URL; units toggle; reset returns the ori
   await expect(amountOf(page, "granulated sugar")).toHaveText("1¼ cups");
   await expect(page.getByText(/^Base amount/)).toHaveCount(0);
   await expect(page.getByText(/Oven 350 °F/)).toBeVisible();
+});
+
+const step = (page: Page, n: number) => page.locator("ol").filter({ visible: true }).locator("li p").nth(n - 1);
+
+test("numbers in the steps follow the scale and units", async ({ page }) => {
+  await openBrownies(page, "steps");
+  await expect(step(page, 2)).toHaveText("Mix, fold in 1/2 cup flour, spread in the pan and bake 25 minutes, until just set.");
+  await expect(page.getByText("Times are for the original recipe")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "2×" }).click();
+  await expect(step(page, 2)).toHaveText("Mix, fold in 1 cup flour, spread in the pan and bake 25 minutes, until just set.");
+  await expect(page.getByText("Times are for the original recipe: check early.")).toBeVisible();
+  await step(page, 2).getByRole("button", { name: "1 cup" }).click();
+  await expect(step(page, 2)).toContainText("1 cup (orig. 1/2 cup) flour");
+
+  await page.getByRole("button", { name: "Metric" }).click();
+  await expect(step(page, 1)).toHaveText("Heat the oven to 350°F (175 °C). Line a 9-inch round pan with baking paper.");
+  await expect(step(page, 2)).toContainText("fold in 120 g");
+
+  await page.getByRole("button", { name: "Reset to original" }).click();
+  await expect(step(page, 1)).toHaveText("Heat the oven to 350°F. Line a 9-inch round pan with baking paper.");
 });
 
 test("3× warns about baking powder", async ({ page }) => {
@@ -88,13 +110,14 @@ test("the sheet scales by factor, yield and pan", async ({ page }) => {
   await page.getByRole("button", { name: "Apply" }).click();
   await expect(page).toHaveURL(/\?mode=pan&pan=[0-9a-f-]{36}$/);
   await expect(page.getByLabel("Scale factor").filter({ visible: true })).toHaveText("×1.84");
-  await expect(page.getByRole("button", { name: "9×13" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "9×13", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("Makes about 22 squares")).toBeVisible();
   await expect(page.getByRole("note").filter({ hasText: "Round to rectangle changes the bake time." })).toBeVisible();
   await expect(amountOf(page, "unsalted butter")).toHaveText("1⅛ cups");
+  await expect(step(page, 1)).toHaveText("Heat the oven to 350°F. Line a 9×13 pan with baking paper.");
 
   // back to the original pan clears the scale
-  await page.getByRole("button", { name: "9×13" }).click();
+  await page.getByRole("button", { name: "9×13", exact: true }).click();
   await page.getByRole("radio", { name: /9 in round/ }).click();
   await page.getByRole("button", { name: "Apply" }).click();
   await expect(page).toHaveURL(/\/recipes\/[0-9a-f-]{36}$/);

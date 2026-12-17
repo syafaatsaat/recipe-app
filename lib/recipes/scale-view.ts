@@ -2,8 +2,8 @@
 // warning sentences, pan options for the scale sheet, the scaled yield and oven
 // text. Pure: no I/O, no React. Wording lives here, not in lib/culinary (rule 14).
 import {
-  panArea, panFactor, parseQuantity, shapeClass, UNITS,
-  type BakeHint, type Pan, type RenderedRecipe, type RenderInput, type ScaleState, type UnitSystem, type Warning,
+  mentionsTime, panArea, panFactor, parseQuantity, shapeClass, UNITS,
+  type BakeHint, type StepSegment, type Pan, type RenderedRecipe, type RenderInput, type ScaleState, type UnitSystem, type Warning,
 } from "@/lib/culinary";
 import { formatUSNumber } from "@/lib/culinary/format";
 import { cToFahrenheit, enteredOven } from "./schema";
@@ -238,6 +238,31 @@ export function ovenText(c: number, units: UnitSystem, entered: "F" | "C" | null
   if (!entered) return converted;
   const asEntered = `${enteredOven(c, entered)} °${entered}`;
   return (entered === "F") === (units === "us") ? asEntered : `${asEntered} (${converted})`;
+}
+
+// ── Method (doc §5 rule 15, §8 "Numbers in step text") ───────────────────────
+
+const OWN_NOUN = /\b(?:pan|tin|dish|skillet|bundt|springform|ring|mou?ld)s?$/i;
+/** Said with "an": eight, eighty, eleven, eighteen, and vowels. */
+const AN = /^(?:8|1[18](?!\d)|[aeiou])/i;
+
+/**
+ * The chosen pan in place of the step's size: "an 8 in round pan", "a 9×13 dish".
+ * `preset` labels are ordinary words, so their capital goes ("a half sheet pan").
+ */
+export function panPhrase(seg: Extract<StepSegment, { kind: "pan" }>, label: string, preset: boolean): string {
+  let name = shortPanLabel(label);
+  if (preset) name = name.charAt(0).toLowerCase() + name.slice(1);
+  if (!OWN_NOUN.test(name)) name = `${name} ${seg.noun}`;
+  if (!seg.article) return name;
+  const an = AN.test(name);
+  const capital = seg.article[0] !== seg.article[0].toLowerCase();
+  return `${capital ? (an ? "An" : "A") : an ? "an" : "a"} ${name}`;
+}
+
+/** The line above the method when scaling may change a time the steps give. */
+export function timesNote(factor: number, steps: readonly string[]): string | null {
+  return factor !== 1 && steps.some(mentionsTime) ? "Times are for the original recipe: check early." : null;
 }
 
 // ── Scale sheet: factor input ────────────────────────────────────────────────

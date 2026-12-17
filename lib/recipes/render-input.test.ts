@@ -24,6 +24,7 @@ const draft: RecipeDraft = {
       { ...emptyLine(), name: "espresso powder", quantity: 1, quantityMax: 2, unitCode: "tsp", isOptional: true, note: "or coffee" },
     ] },
   ],
+  steps: [{ body: "Whisk in 1 cup flour.", photoId: null }],
 };
 
 describe("toRenderLines", () => {
@@ -41,5 +42,10 @@ describe("toRenderLines", () => {
   it("feeds render() at 1× as entered", () => {
     const r = render(toRenderInput(draft, lines, null), { mode: "none" }, "us");
     expect(r.ok && r.ingredients.map((i) => i.amount)).toEqual(["2", "½ cup", null, "1–2 tsp"]);
+  });
+
+  it("passes the step texts for rule 15", () => {
+    const r = render(toRenderInput(draft, lines, null), { mode: "factor", factor: 2 }, "us");
+    expect(r.ok && r.steps).toEqual([[{ kind: "text", text: "Whisk in 1 cup flour." }]]); // flour is fixed here
   });
 });

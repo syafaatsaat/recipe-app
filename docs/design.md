@@ -82,6 +82,7 @@
      - Five of them carry the owner's photos, pre-sized in `supabase/demo/photos/`.
      - It lifts the read-only flag while it writes, then sets it again.
    - **Landing page** (`/` for signed-out visitors; signed-in visitors still go to `/recipes`): a real sample recipe (the butterscotch cake) with the working display, dial, keys and unit switch, then "Open the demo" and "Sign up". The sample renders on the client from `lib/demo/sample.ts`, which is static data: its catalog values must match `supabase/seed.sql`, and a unit test checks that. It keeps its state in the component, not the URL.
+14. **A count times a size is one amount** (decided 2026-12-17, M7, after "2 x 397 g cans of condensed milk" imported as 2 of "x 397 g cans of condensed milk"). The parser reads `<count> x|× <amount> <unit>` as one quantity: "2 x 397 g cans of condensed milk" → **794 g** condensed milk. The package word and "of" leave the name; the note keeps "2 × 397 g cans" for shopping, and the review shows "2 × 397 g = 794 g" as information, like a stick of butter (§3.6). It needs a single count and a size with a known unit: "2 x 3 inch pieces" and "2–3 x 400 g cans" stay as before, flagged. "2 (14 oz) cans", with the size in brackets, is unchanged: it still counts cans, with the size in the note.
 
 ## 4. Schema (Postgres)
 
@@ -179,6 +180,7 @@ interface ScaleResult {
 }
 
 render(recipe, scale: ScaleState, units: UnitSystem): RenderedRecipe  // pure; never mutates
+// RenderedRecipe.steps: StepSegment[][] (rule 15): text | amount | temperature | pan
 ```
 
 ### Pan factor
@@ -190,7 +192,7 @@ render(recipe, scale: ScaleState, units: UnitSystem): RenderedRecipe  // pure; n
 ### Render pipeline per ingredient
 1. `q × factor` (ranges scale both ends). `to_taste`/`fixed` skip this.
 2. **Unit system conversion**:
-   - US→metric: volume plus known density plus `prefer_mass_in_metric` gives **g**. Liquids give ml.
+   - US→metric: volume plus known density plus `prefer_mass_in_metric` gives **g**. Liquids give ml. Spoon-sized volumes stay spoons (rule 16).
    - Metric→US: mass gives cups/tbsp when density is known, otherwise oz/lb.
    - Unknown density: convert within the same dimension only, never across.
 3. **Pick the best unit**: walk the ladder (tsp→tbsp→¼ cup→cup) so 0.0625 cup shows as "1 tbsp", and 18 tsp shows as "⅓ cup + 2 tsp" (allow at most 2 parts).
@@ -218,6 +220,13 @@ These settle what the pipeline above left open. `lib/culinary/` tests encode eve
 12. **Leavening warning** fires only when the factor is > 2 or < 0.5 (exactly 2× and 0.5× don't warn).
 13. **Factor** must be finite and within 0.01–100. This is `lib/culinary`'s hard limit, so any URL in that range renders. The scale sheet's "Multiply by" input accepts only **0.1–20** (decided 2026-11-26, matching the canvas), the realistic range for home cooking.
 14. **Pans:** muffin ↔ non-muffin is unsupported (no reliable cup volume), and so is `other` without `volume_ml`. The UI disables those options. The bake hint is structured (`{ direction: 'shallower' | 'deeper' }`), and the UI writes the wording, with no invented percentages.
+15. **Numbers in step text** (decided 2026-12-17, M7). `render()` also returns each step as segments (plain text, amount, temperature, pan), from `RenderInput.steps`. The stored text never changes. At factor 1 in the source system (rule 9) every step is plain text, exactly as written. Otherwise:
+    - **Amounts with a unit** ("2 cups flour", "1½–2 tbsp", "100g") scale and convert like an ingredient line: rules 1–11, through the same pipeline. The words after the unit pick the ingredient line, up to the next punctuation, number or joining word (and, or, with, then, into, until, over, while, plus): the line whose whole name or name's last word ("sugar" finds brown sugar) comes first there, as a whole word; at the same place, the longer. With a match, the amount uses that line's rule and density (so "2 cups flour" reads 240 g in Metric, as the list does, and a `fixed` line's amount stays put); without one it scales linearly in its own dimension. An amount that comes out as written stays plain text. Not amounts: a number joined to its unit by a hyphen ("a 2-quart saucepan", "an 8-ounce package" are sizes), and the one-letter units `t`, `T` and `c` (too easy to misread, and "180 C" is Celsius).
+    - **Temperatures** ("350°F", "350 °F", "350 degrees F", "180C", "180c"; without a degree sign only 3-digit numbers) are never scaled. When the page shows the other unit system they keep the written value and add the conversion, rounded to 5° as in §3.10: "350°F (175 °C)".
+    - **Pans:** in pan mode, a pan size whose dimensions match the recipe's pan within 0.6 cm ("a 9-inch round pan", "9x13-inch baking dish", "23 cm springform tin", "two 8-inch pans") becomes a pan segment, carrying its "a"/"an" so the page can name the chosen pan with the right article. Other sizes ("a 12-inch skillet") and pans without dimensions stay text.
+    - **Counts that name a line** (added 2026-12-17, after testing on imported recipes, whose steps rarely give amounts with units): a whole number followed, within two words, by the name of a line without a unit ("Add 3 of the eggs", "2 large eggs") scales like that line and rounds like it: eggs to whole eggs (no beaten remainder in a step), other `count_round` lines to ½, the rest to US fractions. Names match in either number ("1 egg" finds "large eggs"). When the name follows the number directly, it is part of the segment and its plural follows the count ("2 eggs" → "1 egg" at ½×). Fractions ("2/3 of the brigadeiro") are proportions and stay; so do `fixed` and `to_taste` lines.
+    - **Everything else stays as written:** times ("bake 45 minutes"), counts that name no line ("divide into 12 balls", "2 cake layers"), vague amounts ("a cup of the water", "half the purée"). `mentionsTime(text)` lets the page say that times are for the original.
+16. **Spoons stay spoons in Metric** (decided 2026-12-17, M7; most recipe sites with a metric switch do the same). A US volume that comes out under ¼ cup after scaling shows in tsp/tbsp in the Metric view too, on the US ladder and fractions (rules 1–2, 5, 8): "½ tsp baking powder", not "2 g". Metric spoons (5 ml, 15 ml) are the US sizes within a few per cent, and nobody weighs 2 g on a kitchen scale. From ¼ cup up it converts as before (g with a density, else ml): 3 tbsp stays 3 tbsp, 3 tbsp at 2× becomes grams. A range follows its larger end (rule 11). Amounts entered in g or ml are unchanged, and Metric→US is unchanged (small amounts already land on tsp/tbsp). `fixed` and `to_taste` lines follow it too (rule 10), and so do amounts in steps (rule 15).
 
 ## 6. Build order
 1. Domain module plus tests (units, density seed, pan math, rounding). This has no UI dependency, so it can start before any design work.
@@ -470,5 +479,12 @@ Checked against the five real photos in the demo (upright 3:4 phone shots).
 - **Tap to see it whole:** cover and step photos open uncropped on the dark display colour (`ViewablePhoto`), with the alt text as a caption. ✕, Escape or a tap closes it. Imported photos open the same way, still loaded without a referrer. A photo that failed to load stays a plain placeholder and doesn't open.
 - **No filters or tints**, in either colour scheme.
 
-### Not decided yet (design pass 2, §6 step 7)
-Whether numbers inside step text ("bake 25 min", "a 9-inch pan") should follow the scale.
+### Numbers in step text (decided 2026-12-17, M7)
+Options weighed: leave the text alone (A), rewrite what can be computed (B), or flag each number with its scaled value beside it (C). A leaves "whisk in 2 cups flour" next to a list line reading 4 cups; C doubles the numbers to read, worst at cook mode's 23px. **B was chosen, plus a note about times.** The rule is §5 rule 15; on the page:
+- **Rewritten amounts** are set in DM Mono at the step's size, like the list's amounts. A tap toggles "(orig. 2 cups)" after it, the step's version of the Base column. Temperatures show the conversion in brackets, as the oven line does.
+- **The chosen pan** replaces a matching pan size as its short label ("an 8 in round pan", "a 9×13 dish"), in DM Mono, with the original under the same tap.
+- **Times aren't touched.** When the factor isn't 1 and a step mentions a time, one muted line above the steps says "Times are for the original recipe: check early."
+- Cook mode (§6 step 8) shows the same segments.
+
+### Not decided yet
+- **Import sets the recipe's pan from the method** (raised 2026-12-17). Imported recipes have no pan, so pan scaling and the pan rewrite in steps (§5 rule 15) never apply to them, though their steps often name one ("grease and line a 9 inch square cake tin"). Proposal: the review screen suggests the first pan size the steps name as the recipe's pan, matched against the presets and the user's pans with rule 15's pan reader. When none matches (no preset is a 9 in square), it offers to add that pan (§8 "Your own pans"). Open: whether to suggest only or set it by default, and where on the review screen. Not built in M7.

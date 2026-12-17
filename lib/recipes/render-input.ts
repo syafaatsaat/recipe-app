@@ -53,5 +53,5 @@ export function toRenderLines(draft: RecipeDraft, catalog: Record<string, Catalo
 }
 
 export function toRenderInput(draft: RecipeDraft, lines: RenderLine[], pan: Pan | null): RenderInput {
-  return { yieldQty: draft.yieldQty, pan, ingredients: lines.map((l) => l.input) };
+  return { yieldQty: draft.yieldQty, pan, ingredients: lines.map((l) => l.input), steps: draft.steps.map((s) => s.body) };
 }

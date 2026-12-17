@@ -14,7 +14,7 @@
 - [x] **M5: import** from a link (JSON-LD, microdata) or pasted text, the ingredient-line parser, the review screen, SSRF guard (doc §6 step 5). Merged.
 - [x] **M5b: the Claude Haiku fallback** (doc §6 step 5b, §3.11). Off unless `ANTHROPIC_API_KEY` is set; tests never call the real API. Merged.
 - [x] **M6: photos** (doc §6 step 6, §3.12): browser resize, private bucket, cover and per-step, imported photos linked. Merged.
-- [ ] **M7 in progress** (branch `m7-design-pass-2`): design pass 2 (doc §6 step 7, open items in doc §8 "Not decided yet").
+- [ ] **M7 in progress** (branch `m7-design-pass-2`): design pass 2 (doc §6 step 7). All design decisions are made (doc §8, the last was numbers in step text, §5 rule 15); what remains is the launch: seed the public demo account and deploy (`docs/deploy.md`).
 - Later milestones follow doc §6.
 
 ## Non-negotiable rules

@@ -15,10 +15,11 @@ import type { PhotoUrls } from "@/lib/recipes/editor-state";
 import type { PanOption } from "@/db/pans";
 import type { RenderLine } from "@/lib/recipes/render-input";
 import {
-  activeChip, chipScale, factorText, isScaledView, moreLabel, ovenText, scaledYieldText, shortPanLabel, warningNotes,
+  activeChip, chipScale, factorText, isScaledView, moreLabel, ovenText, scaledYieldText, shortPanLabel, timesNote, warningNotes,
 } from "@/lib/recipes/scale-view";
 import type { RecipeDraft } from "@/lib/recipes/schema";
 import { IngredientLine, SPEC_COLUMNS } from "./ingredient-line";
+import { Method } from "./method";
 import { ScaleBar } from "./scale-bar";
 import { ScaleSheet } from "./scale-sheet";
 import { Segmented } from "./segmented";
@@ -61,7 +62,7 @@ export function RecipeView({
   credit?: { url: string | null; name: string | null } | null;
   /** signed or linked URLs of the draft's photos, by id (doc §3.12) */
   photos?: PhotoUrls;
-  /** method and footer (server-rendered) */
+  /** the footer (server-rendered) */
   children: React.ReactNode;
 }) {
   const params = useSearchParams();
@@ -198,6 +199,14 @@ export function RecipeView({
         {lines.length === 0 && <p className="py-3 text-[15px] text-muted-foreground">No ingredients yet.</p>}
       </section>
 
+      <Method
+        steps={draft.steps}
+        segments={shown.ok ? shown.steps : []}
+        photos={draft.photos}
+        urls={photos}
+        pan={targetPan ? { label: targetPan.label, preset: !targetPan.mine } : null}
+        note={timesNote(factor, draft.steps.map((s) => s.body))}
+      />
       {children}
       </div>
 
