@@ -67,6 +67,23 @@
    - **Imported photos** are shown linked from the source (an `origin='import'` row with an http(s) `external_url`; `referrerPolicy="no-referrer"`, placeholder if the site blocks it), never copied (§1).
    - **Known gaps:** abandoned uploads stay in the user's folder until a cleanup job exists; a page left open over an hour shows broken photos until reloaded; older versions may reference photos since deleted. 1 GB free storage ≈ 3,000 photos at ~300 KB a pair.
 
+13. **Public demo and landing page** (decided 2026-12-03, M7).
+   - **The demo account is read-only, enforced in the database** (migration 008), because the shared login could otherwise be used to deface it, fill the bucket or spend the AI quota.
+     - `demo_accounts(user_id)` lists demo users. `public.is_demo_user()` (security definer) checks the caller.
+     - Restrictive RLS policies (`as restrictive`, ANDed with the owner policies) refuse every insert, update and delete for a demo user, on every user-writable table and on the `photos` bucket.
+     - A trigger on `auth.users` refuses password, email and phone changes for a demo user, so a visitor can't lock others out through the Auth API.
+     - Server actions check first (`isDemoUser()` in `lib/auth.ts`) and answer "This is the demo. Sign up to save your own." That way a blocked import never reaches the fetch or the AI call.
+     - The UI hides New, Edit and Delete for the demo and shows a banner. The editor and import pages send the demo back to the list.
+     - Signing out of the demo is local (this browser only), because the login is shared. Someone calling the Auth API directly could still sign every visitor out. That is only an annoyance: the next "Open the demo" works.
+   - **Opening the demo** is a server action that signs in with `DEMO_EMAIL` and `DEMO_PASSWORD` from server env. The password isn't shown, but it isn't a secret either: the account can't change anything.
+   - **Seeding:** `pnpm demo:seed` (`scripts/seed-demo.ts`, run by the owner, locally or with the hosted keys).
+     - It creates or updates the demo user with the admin API, which needs `SUPABASE_SECRET_KEY` in the script's environment only, never in the app.
+     - It replaces the demo's recipes with the six in `lib/demo/recipes.ts`: butterscotch cake, red velvet cake, mango mousse cake, chicken alfredo pasta, alfredo pizza and brownies.
+     - Five of them carry the owner's photos, pre-sized in `supabase/demo/photos/`.
+     - It lifts the read-only flag while it writes, then sets it again.
+   - **Landing page** (`/` for signed-out visitors; signed-in visitors still go to `/recipes`): a real sample recipe (the butterscotch cake) with the working display, dial, keys and unit switch, then "Open the demo" and "Sign up". The sample renders on the client from `lib/demo/sample.ts`, which is static data: its catalog values must match `supabase/seed.sql`, and a unit test checks that. It keeps its state in the component, not the URL.
+14. **A count times a size is one amount** (decided 2026-12-17, M7, after "2 x 397 g cans of condensed milk" imported as 2 of "x 397 g cans of condensed milk"). The parser reads `<count> x|× <amount> <unit>` as one quantity: "2 x 397 g cans of condensed milk" → **794 g** condensed milk. The package word and "of" leave the name; the note keeps "2 × 397 g cans" for shopping, and the review shows "2 × 397 g = 794 g" as information, like a stick of butter (§3.6). It needs a single count and a size with a known unit: "2 x 3 inch pieces" and "2–3 x 400 g cans" stay as before, flagged. "2 (14 oz) cans", with the size in brackets, is unchanged: it still counts cans, with the size in the note.
+
 ## 4. Schema (Postgres)
 
 **The schema lives in [`supabase/migrations/`](../supabase/migrations/). Don't copy SQL back into this doc, because it will drift.**
@@ -163,6 +180,7 @@ interface ScaleResult {
 }
 
 render(recipe, scale: ScaleState, units: UnitSystem): RenderedRecipe  // pure; never mutates
+// RenderedRecipe.steps: StepSegment[][] (rule 15): text | amount | temperature | pan
 ```
 
 ### Pan factor
@@ -174,7 +192,7 @@ render(recipe, scale: ScaleState, units: UnitSystem): RenderedRecipe  // pure; n
 ### Render pipeline per ingredient
 1. `q × factor` (ranges scale both ends). `to_taste`/`fixed` skip this.
 2. **Unit system conversion**:
-   - US→metric: volume plus known density plus `prefer_mass_in_metric` gives **g**. Liquids give ml.
+   - US→metric: volume plus known density plus `prefer_mass_in_metric` gives **g**. Liquids give ml. Spoon-sized volumes stay spoons (rule 16).
    - Metric→US: mass gives cups/tbsp when density is known, otherwise oz/lb.
    - Unknown density: convert within the same dimension only, never across.
 3. **Pick the best unit**: walk the ladder (tsp→tbsp→¼ cup→cup) so 0.0625 cup shows as "1 tbsp", and 18 tsp shows as "⅓ cup + 2 tsp" (allow at most 2 parts).
@@ -202,6 +220,13 @@ These settle what the pipeline above left open. `lib/culinary/` tests encode eve
 12. **Leavening warning** fires only when the factor is > 2 or < 0.5 (exactly 2× and 0.5× don't warn).
 13. **Factor** must be finite and within 0.01–100. This is `lib/culinary`'s hard limit, so any URL in that range renders. The scale sheet's "Multiply by" input accepts only **0.1–20** (decided 2026-11-26, matching the canvas), the realistic range for home cooking.
 14. **Pans:** muffin ↔ non-muffin is unsupported (no reliable cup volume), and so is `other` without `volume_ml`. The UI disables those options. The bake hint is structured (`{ direction: 'shallower' | 'deeper' }`), and the UI writes the wording, with no invented percentages.
+15. **Numbers in step text** (decided 2026-12-17, M7). `render()` also returns each step as segments (plain text, amount, temperature, pan), from `RenderInput.steps`. The stored text never changes. At factor 1 in the source system (rule 9) every step is plain text, exactly as written. Otherwise:
+    - **Amounts with a unit** ("2 cups flour", "1½–2 tbsp", "100g") scale and convert like an ingredient line: rules 1–11, through the same pipeline. The words after the unit pick the ingredient line, up to the next punctuation, number or joining word (and, or, with, then, into, until, over, while, plus): the line whose whole name or name's last word ("sugar" finds brown sugar) comes first there, as a whole word; at the same place, the longer. With a match, the amount uses that line's rule and density (so "2 cups flour" reads 240 g in Metric, as the list does, and a `fixed` line's amount stays put); without one it scales linearly in its own dimension. An amount that comes out as written stays plain text. Not amounts: a number joined to its unit by a hyphen ("a 2-quart saucepan", "an 8-ounce package" are sizes), and the one-letter units `t`, `T` and `c` (too easy to misread, and "180 C" is Celsius).
+    - **Temperatures** ("350°F", "350 °F", "350 degrees F", "180C", "180c"; without a degree sign only 3-digit numbers) are never scaled. When the page shows the other unit system they keep the written value and add the conversion, rounded to 5° as in §3.10: "350°F (175 °C)".
+    - **Pans:** in pan mode, a pan size whose dimensions match the recipe's pan within 0.6 cm ("a 9-inch round pan", "9x13-inch baking dish", "23 cm springform tin", "two 8-inch pans") becomes a pan segment, carrying its "a"/"an" so the page can name the chosen pan with the right article. Other sizes ("a 12-inch skillet") and pans without dimensions stay text.
+    - **Counts that name a line** (added 2026-12-17, after testing on imported recipes, whose steps rarely give amounts with units): a whole number followed, within two words, by the name of a line without a unit ("Add 3 of the eggs", "2 large eggs") scales like that line and rounds like it: eggs to whole eggs (no beaten remainder in a step), other `count_round` lines to ½, the rest to US fractions. Names match in either number ("1 egg" finds "large eggs"). When the name follows the number directly, it is part of the segment and its plural follows the count ("2 eggs" → "1 egg" at ½×). Fractions ("2/3 of the brigadeiro") are proportions and stay; so do `fixed` and `to_taste` lines.
+    - **Everything else stays as written:** times ("bake 45 minutes"), counts that name no line ("divide into 12 balls", "2 cake layers"), vague amounts ("a cup of the water", "half the purée"). `mentionsTime(text)` lets the page say that times are for the original.
+16. **Spoons stay spoons in Metric** (decided 2026-12-17, M7; most recipe sites with a metric switch do the same). A US volume that comes out under ¼ cup after scaling shows in tsp/tbsp in the Metric view too, on the US ladder and fractions (rules 1–2, 5, 8): "½ tsp baking powder", not "2 g". Metric spoons (5 ml, 15 ml) are the US sizes within a few per cent, and nobody weighs 2 g on a kitchen scale. From ¼ cup up it converts as before (g with a density, else ml): 3 tbsp stays 3 tbsp, 3 tbsp at 2× becomes grams. A range follows its larger end (rule 11). Amounts entered in g or ml are unchanged, and Metric→US is unchanged (small amounts already land on tsp/tbsp). `fixed` and `to_taste` lines follow it too (rule 10), and so do amounts in steps (rule 15).
 
 ## 6. Build order
 1. Domain module plus tests (units, density seed, pan math, rounding). This has no UI dependency, so it can start before any design work.
@@ -211,8 +236,13 @@ These settle what the pipeline above left open. `lib/culinary/` tests encode eve
 5. ✅ **Done 2026-11-26 (M5).** Importer: JSON-LD and microdata, then the ingredient-line parser, then the review/fix screen (low-confidence lines highlighted), with pasted text as the fallback when a page has no recipe data or blocks the fetch. Built: `lib/import/` (pure: `parse-line`, `extract`, `paste`, `draft`, `url-guard`), `lib/fetch-page.ts`, `db/imports.ts`, `/recipes/import` (link or paste) and `/recipes/import/[jobId]` (review, or the paste fallback for a failed link). `import_jobs.raw_payload` keeps the extracted recipe and the review re-parses it, so parser fixes reach pending reviews. On the review, any ingredient or step can be removed (struck through, with Undo) or moved to the other list; a step moved to the ingredients is parsed and matched like any line (`reviewedDraft` in `lib/import/draft.ts` builds what's saved). Imported lines keep `raw_text` and `parse_confidence`; the editor shows the original under a line that's still flagged, until it's edited. Recipes credit their source ("From Test Kitchen ↗"). E2E runs against hand-written pages from `e2e/fixture-server.mjs`.
    5b. ✅ **Done 2026-11-26 (M5b).** LLM fallback: Claude Haiku for pages without structured data and for low-confidence lines (decisions in §3.11). Built: `lib/import/llm.ts` (pure: page text, output schemas, prompts, the page-text and line-word checks), `lib/import/llm-call.ts` (one bounded structured-output call; every failure is null), `lib/llm.ts` (client only when `ANTHROPIC_API_KEY` is set), `llm_calls` (migration 005) for the daily cap and token counts. The review offers an AI reading under a flagged line ("AI suggests" · Use this · Undo) and notes when a whole page was read by AI. E2E runs against a mock `/v1/messages` in `e2e/fixture-server.mjs` (`ANTHROPIC_BASE_URL`).
 6. ✅ **Done 2026-11-26 (M6).** Photo upload (decisions in §3.12). Built: `lib/photos/` (pure `photos.ts`: sizes, paths, link vetting, the save's sync plan; browser `resize.ts`; server `storage.ts`: existence check, batched signing, removal, all with the user's session), `db/photos.ts` (sync inside the save's transaction, read back into the draft), `components/photos/` (`PhotoPicker` uploads straight to the private bucket; `Photo` shows a signed upload or an imported link, falling back to the grain placeholder). Editor: cover block and a photo per step. Recipe page: cover and step photos. List: cover thumbnails. E2E draws its test photo in the page, so no binary fixture is committed.
-7. **Design pass 2: visual polish (2–3 days).** Do this once real recipes and photos exist, because you can't judge a design against lorem ipsum. Covers the landing/demo page, empty states, mobile layout (people cook from phones), loading skeletons, dark mode. Then seed a public demo account and launch the portfolio here, since this is the first shippable version.
-8. Version history, then cook mode, then search/tags, then shopping list, then cook log. Each feature gets a quick wireframe before you build it, not a separate design phase.
+7. **Design pass 2: visual polish (2–3 days).** Do this once real recipes and photos exist, because you can't judge a design against lorem ipsum. Covers the landing/demo page, empty states, mobile layout (people cook from phones), loading skeletons, dark mode. Then seed a public demo account and launch the portfolio here, since this is the first shippable version. (Demo and landing: §3.13.)
+8. Tags first (moved ahead, decided 2026-12-03), then version history, then cook mode, then search, then shopping list, then cook log. Each feature gets a quick wireframe before you build it, not a separate design phase.
+   - **Tags** (decided 2026-12-03):
+     - **Per-user tags** (the §4 `tags` and `recipe_tags` sketch). Any tag can be typed, and the field suggests tags you've already used plus a short starter list (cakes, bread, pasta, dinner…).
+     - **The list filters by tag.**
+     - **Import:** the review suggests tags from the page's `recipeCategory` and `recipeCuisine`, and you keep or drop each before importing. Nothing is tagged without asking.
+     - **Still to wireframe:** the editor field and the list filter, in L. Name rules (case, length, a cap per recipe) are decided with the migration.
 
 ## 7. Verified facts (checked 2026-11-25)
 
@@ -253,11 +283,95 @@ Recheck these before relying on them. Limits change.
 
 | @anthropic-ai/sdk | 1.14.0 | Added in M5b (published 2026-11-24, outside pnpm's release-age quarantine). Structured output via `messages.parse` + `zodOutputFormat`. |
 
-## 8. Design (pass 1, decided 2026-11-25)
+## 8. Design (pass 1 decided 2026-11-25; pass 2 decided 2026-12-02/03)
 
-The source is the Design canvas in `docs/design/canvas/`, with a live private copy at https://claude.ai/artifact/GR9Agyh1n1Wb99F4EZ3NEz. Page "Style directions" has the five looks that were compared; page "Screens (style E)" has the four approved screens. Every recipe amount on the canvas is real `render()` output.
+The source is the Design canvas at https://claude.ai/artifact/GR9Agyh1n1Wb99F4EZ3NEz. `docs/design/canvas/` is a copy taken 2026-12-02 (`docs/design/README.md` lists its boards by page). Page "Style directions" has the five pass 1 looks; page "Screens (style E)" has the four pass 1 screens; pages "Pass 2 directions", "Screens (notebook J)", "J vs E", "K · Editorial + corrections" and "L · Kitchen instrument" are pass 2. Every recipe amount on the canvas is real `render()` output. Real photos for the boards are in `docs/design/photos-src/`.
 
-### Direction: E, "Japandi with notebook numbers"
+### Pass 2 direction: L, "Kitchen instrument" (decided 2026-12-02)
+**L replaces E's look.** E's colour, type and shape sections below stay until the app is restyled, and then they're rewritten for L. E's screen structure, components and the "decisions shown in the screens" still hold.
+
+How we got here: E looked faint next to real photos. Pass 2 tried F market poster, G cookbook editorial, H playful kitchen, I "E turned up" and J kitchen notebook. J (handwriting, taped photos, sticky notes) was picked on 2026-11-27 and drawn on all four screens, then dropped: it was unique but looked cheap. G looked premium, and K (G plus J's "corrections" idea) looked like food sites that already exist. Lesson: the look has to come from what only this app does (scaling, pan maths, units), not from decoration or borrowed polish.
+
+L treats the app as a precision kitchen tool:
+- **×factor is a dark display**: orange digits above a ½–3 ruler with tick marks and a needle at the current factor.
+- **Scale buttons are keys** (½× 1× 2× 3× Pan), with an indicator light on the active one. US/Metric is a recessed two-position switch.
+- **A pan change is a dimensioned plan drawing**: 9″ round, 63.6 in² → ×1.84 → 9×13, 117 in².
+- **Warnings are status lights**: an orange dot, a caps label ("Bake time"), then the sentence.
+- **Ingredients are a spec table** (Qty, Ingredient, Base). The Base column is where the "orig." value from §5 rule 5 now sits, in place of the label under the amount. The rule itself is unchanged: it shows `render()`'s `original`, so it's blank when the amount is as entered.
+- **Every recipe has a catalogue number** ("No. 014"); the list is an index with a count display. A recipe without a photo shows its pan drawing.
+- **Import review** shows each line's parse confidence as a small meter (orange below 0.8). **The editor's save bar** is a display ("v2 → v3") next to a Save key.
+
+| Role | Value | Contrast |
+|---|---|---|
+| Ground | #EAE8E3 | |
+| Surface: fields, keys, cards | #F7F6F2 | |
+| Recessed (switch track, search) | #DCD9D2 | |
+| Ink | #1D1D1B | 13.8:1 on ground |
+| Muted text | #5C5A54 | 5.6:1 on ground, 6.4 on surface |
+| Signal orange, text and links | #B3410E | 4.7:1 on ground, 5.3 on surface |
+| Signal orange on a flagged-row tint #F3E6DD | #A33B0C | 5.4:1 |
+| Display background | #1D1D1B | |
+| Display digits and needle | #FF8A3D | 7.2:1 on display |
+| Display labels | #A9A69E | 6.9:1 on display |
+| Status light (decorative dot) | #E2561A | |
+| Control outlines | #7F7B74 | 3.4:1 on ground, 3.9 on surface |
+| Rules | #CFCBC2 (rows), #1D1D1B (section heads) | decorative |
+
+Type: **Archivo** (variable width; titles and headings in caps at about 118% width, labels in caps at 112% width with +0.14em tracking) and **Martian Mono** for every number (amounts, ×factor, catalogue numbers, specs). Both are on Google Fonts under the SIL Open Font License. Photos have square corners and a 1 px ink frame; keys and fields have 8 px radii; the display has 14 px.
+
+**Scale sheet** (`LScale`): the same Factor / Yield / Pan tabs, wording and limits as the built sheet (0.1–20, "The recipe makes 10 slices."), as a three-position switch. A preview display at the top shows the factor the current tab would apply, with the needle; outside ½–3 it reads "OFF SCALE" instead of pinning the needle. Each pan is a key with its plan drawn to one shared scale (the same `panOptions()` diagrams), its size, and its factor; the recipe's own pan is marked Base, the selected one has its light on, and a pan that can't convert (muffin tin) is dashed with the reason. "Use pan depths" is a toggle switch. Apply is the dark key and repeats the factor ("Apply ×1.84").
+
+**L in the app** (`app/globals.css`, decided 2026-12-02). Primary actions are dark keys, and orange is kept for signals:
+- `--background` ground, `--card`/`--popover` surface, `--foreground` ink, `--muted-foreground` muted text.
+- `--primary` #1D1D1B with `--primary-foreground` #F7F6F2 (15.6:1).
+- `--muted`, `--secondary` and `--accent` are the recessed grey #DCD9D2. Ink on it is 12.0:1, muted text 4.9:1. Signal orange on it is only 4.05:1, so orange text never sits on recessed grey.
+- `--destructive`, `--ring` and the new `--signal` are #B3410E, and `--signal-strong` is #A33B0C (for the tint). `--warning-muted` is the flagged-row tint #F3E6DD.
+- New `--display`, `--display-foreground` and `--display-muted` are the dark panel and its orange digits and grey labels. `--led` is the decorative indicator dot.
+- `--border` is the rule colour #CFCBC2; `--input` is the control outline #7F7B74.
+- `--radius` is 0.5rem.
+
+Utilities in `globals.css`: `caps-label`, `key`, `key-pressed`, `recessed` and `display-panel`. h1–h3 are Archivo bold caps at 118% width. Fonts load in `app/layout.tsx`: Archivo with the `wdth` axis as `--font-archivo` (sans and heading), and Martian Mono as `--font-martian` (mono).
+
+**Built in L** (2026-12-02): every screen.
+- **Shared parts:** buttons are keys (`Button` default = pressed dark key, outline = raised key, both `rounded-lg`). Form labels are caps labels, and accent text (links, Undo, Add) is signal orange. A missing photo shows a drafting hatch (`grain`) or a dashed frame with a pan plan.
+- **Recipe screen:** the ×factor display with its dial, and the scale keys. Warnings are status lights, and each note from `warningNotes()` carries a label: Bake time, Pan depth, Leavening or Not scaled. Ingredients are the Qty | Ingredient | Base table, and the Base cell is read as "Base amount …".
+- **List:** the count display, then framed thumbnails and a mono spec line.
+- **Editor:** a "Saves as v2 → v3" display next to Save.
+- **Import:** a confidence meter on each flagged line, and the import bar is a display.
+- **Dropped (2026-12-03):** the catalogue number ("No. 014") from the boards. It is decoration that doesn't come from the app's maths, and it would need a schema change.
+- **Font rendering:** Linux Chromium hints Archivo and spaces letters unevenly. macOS, iOS and Windows don't. Take screenshots with `--font-render-hinting=none`.
+
+**Bevel and glow** (decided 2026-12-03): slightly stronger than the boards. They live in variables in `globals.css`, so each mode sets its own:
+- `--key-bevel` is `inset 0 -4px 0` at 15% ink (the boards used 3px at 10%).
+- `--key-press` is `inset 0 2px 4px` at 55%.
+- `--glow` is `0 0 9px` at 80%, on the needle and the lights.
+- `--recess`, `--display-inset` and `--key-lift` complete the set.
+
+**Dark mode** (decided 2026-12-03): it follows the system setting (`prefers-color-scheme`) and there is no in-app switch. The same instrument, in a dark room:
+- The display sinks below the ground and gets a 1px edge.
+- A pressed key sinks too, to near-black with a light edge (`--key-on`, `--key-on-foreground`, `--key-on-edge`). It doesn't invert to light, because orange on a light key would be about 2:1.
+- Primary buttons (Save, Import) are light keys with dark text.
+- Toasts follow the system setting, and the browser bar colour follows the ground (`viewport.themeColor`).
+- shadcn's `dark:` utility classes were removed from `components/ui`, so the tokens alone decide.
+
+| Role | Dark value | Contrast |
+|---|---|---|
+| Ground (`--background`) | #171716 | ink 14.9:1, muted 7.4:1, signal 7.7:1 |
+| Surface (`--card`) | #22211F | ink 13.4:1, muted 6.6:1, signal 6.9:1 |
+| Recessed / muted | #0E0E0D | ink 16.1:1, muted 7.9:1, signal 8.2:1 |
+| Ink | #ECEAE4 | |
+| Muted text | #A9A69E | |
+| Signal orange (text, ring, destructive) | #FF8A3D | |
+| Flagged tint / text on it | #3B2619 / #FFA066 | 7.1:1 |
+| Display / digits / labels | #0A0A09 / #FF8A3D / #A9A69E | 8.5:1, 8.1:1 |
+| Pressed key | #0A0A09, edge #ECEAE4 | orange 8.5:1, text 16.5:1 |
+| LED (decorative) | #FF6A2A | |
+| Rules (`--border`) | #34332F | decorative |
+| Control outline (`--input`) | #858179 | 4.6:1 on ground, 4.2:1 on surface |
+
+L has no open design questions left.
+
+### Pass 1 direction: E, "Japandi with notebook numbers"
 Five directions were tried on the same brownie recipe: A Japandi + wabi-sabi, B mid-century riso, C test-kitchen notebook, D recipe-box cottage, and E. **E won.** It takes A's calm (warm off-white, one muted accent, thin rules, lots of space) and adds C's precision where it matters: monospaced amounts so fractions line up, a large ×factor readout, numbered steps, and pan diagrams with their areas in the scale sheet. Texture (paper grain) appears only on photo placeholders and empty states.
 
 ### Colour tokens → shadcn variables
@@ -316,5 +430,61 @@ Decisions shown in the screens:
 - Bake-time and leavening warnings sit between the scale bar and the ingredients, in clay with an icon, never as a modal.
 - Import never blocks on flagged lines: "You can import now and fix them later."
 
-### Not decided yet (design pass 2, §6 step 7)
-Dark mode, tablet and desktop layouts, the landing/demo page, loading skeletons, cook mode, and photo treatment once real photos exist. Also: adding your own pans (M4 offers the presets plus any user pans already in the table, but no form to add one), and whether numbers inside step text ("bake 25 min", "a 9-inch pan") should follow the scale.
+### Tablet and desktop (decided 2026-12-03)
+Phone first; two breakpoints, Tailwind's own:
+- **Tablet (`md`, ≥768px):** every screen is one centred column, 672px (`max-w-2xl`) instead of the phone's 576px. Nothing moves.
+- **Desktop (`lg`, ≥1024px):** the shell widens to 1152px (`max-w-6xl`).
+  - **Recipe page:** the instrument sits on the left (photo, title, meta, display, keys, unit switch, warnings), in a 416px column that stays in view (`sticky`). Ingredients and method scroll on the right. You can change the scale while reading the amounts without scrolling back up.
+  - **List:** the index rows run in two columns.
+  - **Landing:** the same pattern as the recipe page: the pitch, buttons and feature list on the left, the working sample on the right.
+  - **Editor, import and import review** stay one 672px column, because a form gets harder to scan when it's wider.
+- **The scale sheet** is a bottom sheet on phones and a centred dialog (512px) from tablet up.
+
+### Cook mode (designed 2026-12-10; built in §6 step 8)
+Drawn on the canvas as `LCook` (page "L · Kitchen instrument").
+- **Entry:** a Cook key on the recipe page opens `/recipes/[id]/cook` with the same scale and units in the URL, which the header shows as a small display ("×2 US"). The current step is in the URL too (`replaceState`, as on the recipe page). Check-offs stay in `localStorage` (§4). The screen stays awake while it's open (Wake Lock API, where the browser has it).
+- **One step per screen:**
+  - The step display ("02/04") with a progress light per step, and a light showing the screen stays on.
+  - "Use in this step": the scaled lines this step uses, as checkboxes. Checked lines are struck through.
+  - The step text at 23px.
+  - Readouts when the step mentions the oven or baking: oven temperature, and the recipe's cook time.
+  - Back and Next keys (drawn arrows) at the bottom; Next becomes Done on the last step. "All ingredients N/M ready" above them opens the full checklist by section.
+- **Which lines a step uses** (no schema change):
+  - A line belongs to a step when its name, its catalog name, an alias, or its name's last word ("sugar" finds brown sugar) appears in the step text, as a whole word.
+  - A match that is the step's first word doesn't count ("Butter the pan" is a verb).
+  - A step that names a section ("For the butterscotch") uses that section's lines; otherwise the first section's.
+  - It will sometimes miss or mismatch a line; the full checklist is one tap away.
+- **Tablet landscape and desktop:** the checklist on the left, the step on the right.
+
+### Your own pans (decided 2026-12-10, M7)
+Drawn on the canvas as `LPanAdd`. No schema change: own pans are `pans` rows with `owner_id` (RLS from migration 001; the demo can't add any, migration 008).
+- **Where:** a dashed "Add a pan" card at the end of the scale sheet's Pan grid, and "Add a pan…" at the end of the editor's Pan list. Both open the same form; saving picks the new pan straight away. Editing and deleting are on a "Your pans" page (`/pans`, in the account menu).
+- **Four kinds:**
+
+  | Kind | Asks for | Stored as |
+  |---|---|---|
+  | Round | across | `round`, `diameter_cm` |
+  | Square or rectangle (loaf and sheet pans too) | width × length | `square` when the sides match, else `rectangle`; `width_cm`, `length_cm` |
+  | Bundt or tube | cups (US) or litres it holds | `bundt`, `volume_ml` |
+  | Muffin tin | number of cups | `muffin`, `cup_count` |
+
+  Depth is optional for round and rectangular pans. Sizes are typed in inches or cm (a switch on the form, starting from the recipe's US/Metric view) and stored in cm, rounded to 0.01. Limits: sides up to 100 cm, depth up to 30 cm, up to 10 L, 1–48 cups.
+- **The plan display** draws the pan and, from the scale sheet, shows its factor against the recipe's pan.
+- **The name** fills itself from the sizes ("10 in round", "9×13 in rectangle", "12-cup bundt", "24-cup muffin tin") until you type your own.
+- **Deleting** a pan that recipes use asks first and names how many: those recipes lose their pan (`on delete set null`), so pan scaling stops for them until another pan is picked.
+
+### Photo treatment (decided 2026-12-10, M7)
+Checked against the five real photos in the demo (upright 3:4 phone shots).
+- **The crop stays:** a centre crop (`object-cover`), 220px tall on the recipe page (300px on tablet), a 76px square in the list, in a 1px ink frame. On all five it kept the food and dropped the clutter around it. No focal-point setting, so no schema change.
+- **Tap to see it whole:** cover and step photos open uncropped on the dark display colour (`ViewablePhoto`), with the alt text as a caption. ✕, Escape or a tap closes it. Imported photos open the same way, still loaded without a referrer. A photo that failed to load stays a plain placeholder and doesn't open.
+- **No filters or tints**, in either colour scheme.
+
+### Numbers in step text (decided 2026-12-17, M7)
+Options weighed: leave the text alone (A), rewrite what can be computed (B), or flag each number with its scaled value beside it (C). A leaves "whisk in 2 cups flour" next to a list line reading 4 cups; C doubles the numbers to read, worst at cook mode's 23px. **B was chosen, plus a note about times.** The rule is §5 rule 15; on the page:
+- **Rewritten amounts** are set in DM Mono at the step's size, like the list's amounts. A tap toggles "(orig. 2 cups)" after it, the step's version of the Base column. Temperatures show the conversion in brackets, as the oven line does.
+- **The chosen pan** replaces a matching pan size as its short label ("an 8 in round pan", "a 9×13 dish"), in DM Mono, with the original under the same tap.
+- **Times aren't touched.** When the factor isn't 1 and a step mentions a time, one muted line above the steps says "Times are for the original recipe: check early."
+- Cook mode (§6 step 8) shows the same segments.
+
+### Not decided yet
+- **Import sets the recipe's pan from the method** (raised 2026-12-17). Imported recipes have no pan, so pan scaling and the pan rewrite in steps (§5 rule 15) never apply to them, though their steps often name one ("grease and line a 9 inch square cake tin"). Proposal: the review screen suggests the first pan size the steps name as the recipe's pan, matched against the presets and the user's pans with rule 15's pan reader. When none matches (no preset is a 9 in square), it offers to add that pan (§8 "Your own pans"). Open: whether to suggest only or set it by default, and where on the review screen. Not built in M7.

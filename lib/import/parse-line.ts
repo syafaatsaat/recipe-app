@@ -148,16 +148,37 @@ export function parseLine(input: string): ParsedLine {
     s = s.slice(amount[0].length).trimStart();
   }
 
+  // "2 x 397 g cans condensed milk": a count times a size is one amount, 794 g (§3.14)
+  let unitCode: UnitCode | null = null;
+  const times = quantity !== null && quantityMax === null ? /^[x×]\s*/i.exec(s) : null;
+  if (times) {
+    const size = AMOUNT.exec(s.slice(times[0].length));
+    const sq = size ? parseQuantity(size[1]) : null;
+    const after = size ? s.slice(times[0].length + size[0].length).trimStart() : "";
+    const unit = readUnit(after);
+    if (sq?.ok && sq.quantity !== null && sq.quantityMax === null && unit) {
+      const count = quantity!;
+      const each = `${size![1]} ${after.slice(0, unit.length).trim()}`;
+      let rest = after.slice(unit.length).trimStart();
+      const pkg = PACKAGE.exec(rest);
+      if (pkg) rest = rest.slice(pkg[0].length).trimStart();
+      quantity = Math.round(count * sq.quantity * 10_000) / 10_000;
+      unitCode = unit.code;
+      notes.push(`${formatShort(count)} × ${each}${pkg ? ` ${pkg[1].toLowerCase()}` : ""}`);
+      info.push(`${formatShort(count)} × ${each} = ${formatShort(quantity)} ${after.slice(0, unit.length).trim()}`);
+      s = rest.replace(/^of\s+/i, "");
+    }
+  }
+
   // a size in brackets straight after the amount: "2 (14 oz) cans", "1 (210g)"
-  const sizeParen = quantity !== null ? PAREN_START.exec(s) : null;
+  const sizeParen = quantity !== null && unitCode === null ? PAREN_START.exec(s) : null;
   if (sizeParen) {
     notes.push(sizeParen[1].trim());
     s = s.slice(sizeParen[0].length);
   }
 
   // unit
-  let unitCode: UnitCode | null = null;
-  if (quantity !== null) {
+  if (quantity !== null && unitCode === null) {
     const unit = readUnit(s);
     if (unit) {
       unitCode = unit.code;

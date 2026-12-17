@@ -46,7 +46,10 @@ export async function seedBrownies(email: string): Promise<string> {
           ],
         },
       ],
-      steps: [{ body: "Heat the oven. Line the pan with baking paper.", photoId: null }, { body: "Mix, spread in the pan and bake until just set.", photoId: null }],
+      steps: [
+        { body: "Heat the oven to 350°F. Line a 9-inch round pan with baking paper.", photoId: null },
+        { body: "Mix, fold in 1/2 cup flour, spread in the pan and bake 25 minutes, until just set.", photoId: null },
+      ],
       photos: [],
       coverPhotoId: null,
     };

@@ -1,6 +1,6 @@
 import { cn } from "cn";
 
-/** The pill segmented control from doc §8 (units toggle, sheet tabs). */
+/** A recessed switch (doc §8, direction L): the unit switch and the sheet's tabs. */
 export function Segmented<T extends string>({
   label,
   options,
@@ -19,7 +19,8 @@ export function Segmented<T extends string>({
 }) {
   const tabs = role === "tablist";
   return (
-    <div role={role} aria-label={label} className={cn("flex rounded-full border border-input p-[3px]", className)}>
+    // equal columns, each as wide as the widest label (wide caps run long: "METRIC")
+    <div role={role} aria-label={label} className={cn("recessed grid auto-cols-fr grid-flow-col rounded-[10px] p-[3px]", className)}>
       {options.map((o) => {
         const on = o.value === value;
         return (
@@ -32,8 +33,8 @@ export function Segmented<T extends string>({
             aria-pressed={tabs ? undefined : on}
             onClick={() => onChange(o.value)}
             className={cn(
-              "h-[38px] min-w-16 flex-1 rounded-full px-3.5 text-sm font-medium transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-              on ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-card",
+              "caps-label h-[38px] min-w-16 rounded-[7px] px-4 indent-[0.14em] text-xs whitespace-nowrap transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+              on ? "bg-card text-foreground shadow-(--key-lift)" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {o.label}

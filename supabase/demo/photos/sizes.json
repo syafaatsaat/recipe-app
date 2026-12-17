@@ -1,0 +1,22 @@
+{
+  "alfredo_pizza": {
+    "width": 1280,
+    "height": 1280
+  },
+  "butterscotch_cake": {
+    "width": 960,
+    "height": 1280
+  },
+  "chicken_alfredo_pasta": {
+    "width": 960,
+    "height": 1280
+  },
+  "mango_mousse_cake": {
+    "width": 960,
+    "height": 1280
+  },
+  "red_velvet_cake": {
+    "width": 960,
+    "height": 1280
+  }
+}

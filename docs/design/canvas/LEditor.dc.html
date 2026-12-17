@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>L · Editing butterscotch cake</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=Martian+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#B3410E}a:hover{color:#1D1D1B}
+.lscroll::-webkit-scrollbar{display:none}
+.lcap{font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.lfield{height:46px;box-sizing:border-box;border:1px solid #7F7B74;border-radius:8px;background:#F7F6F2;padding:0 12px;font:500 16px 'Archivo',sans-serif;color:#1D1D1B;display:flex;align-items:center;gap:8px}
+.lchip{min-height:34px;padding:0 10px;border-radius:6px;font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-family:'Archivo',sans-serif;color:#1D1D1B}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #EAE8E3; color: #1D1D1B; font-family: 'Archivo', system-ui, sans-serif">
+<div class="lscroll" style="height: 844px; overflow-y: auto; scrollbar-width: none">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 0 8px">
+<a href="LRecipe.dc.html" style="height: 44px; display: flex; align-items: center; gap: 4px; color: #1D1D1B; text-decoration: none; font: 500 15px 'Archivo', sans-serif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Cancel</a>
+<span class="lcap" style="color: #5C5A54">No. 014 · Editing · v2</span>
+</div>
+
+<div style="padding: 10px 16px 0; display: flex; flex-direction: column; gap: 14px">
+<label class="lcap" style="display: flex; flex-direction: column; gap: 6px; color: #5C5A54">Title<input value="Butterscotch cake" class="lfield" style="font-weight: 700; font-stretch: 112%; font-size: 18px; text-transform: none; letter-spacing: 0"></label>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<label class="lcap" style="display: flex; flex-direction: column; gap: 6px; color: #5C5A54">Makes<span class="lfield" style="text-transform: none; letter-spacing: 0"><input value="10" aria-label="Yield amount" style="width: 36px; border: 0; outline: none; background: transparent; font: 500 15px 'Martian Mono', monospace; color: #1D1D1B"><span style="color: #5C5A54; font-weight: 400">slices</span></span></label>
+<label class="lcap" style="display: flex; flex-direction: column; gap: 6px; color: #5C5A54">Pan<span class="lfield" style="justify-content: space-between; text-transform: none; letter-spacing: 0"><span style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D1D1B" stroke-width="1.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg><span style="font: 500 14px 'Martian Mono', monospace">9″ round</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="lcap" style="color: #5C5A54">Cover photo</span>
+<div style="display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; align-items: center">
+<img src="/_blob/fa1cfe82b19c0b90605607b7a16ed416" alt="Current cover: butterscotch cake" style="display: block; width: 140px; height: 100px; object-fit: cover; border: 1px solid #1D1D1B; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<button class="lcap" style="height: 44px; border-radius: 8px; border: 1px solid #7F7B74; background: #F7F6F2; color: #1D1D1B; font-size: 12px; box-shadow: inset 0 -3px 0 rgba(29,29,27,.10); display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Replace</button>
+<button class="lcap" style="height: 44px; border: 0; background: transparent; color: #B3410E; font-size: 12px; cursor: pointer">Remove</button>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5C5A54">Describe the photo (for screen readers)<input value="Butterscotch cake on a pink cake board" class="lfield" style="font-size: 15px; font-weight: 400"></label>
+</div>
+</div>
+
+<div style="padding: 26px 16px 0">
+<h2 style="margin: 0; font-stretch: 118%; font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: 0.02em">Ingredients</h2>
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="2">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 6px; border-bottom: 1px solid #1D1D1B">
+<span class="lcap">{{s.name}}</span><span style="font: 500 11px 'Martian Mono', monospace; color: #5C5A54">{{s.count}} LINES</span>
+</div>
+<sc-for list="{{s.lines}}" as="l" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px; padding: 12px 0; border-bottom: 1px solid #CFCBC2">
+<button aria-label="Drag to reorder" style="width: 28px; height: 34px; border: 0; background: transparent; padding: 0; cursor: grab; display: flex; align-items: center; justify-content: center"><svg width="12" height="16" viewBox="0 0 12 16" fill="#7F7B74" aria-hidden="true"><circle cx="3" cy="3" r="1.4"/><circle cx="9" cy="3" r="1.4"/><circle cx="3" cy="8" r="1.4"/><circle cx="9" cy="8" r="1.4"/><circle cx="3" cy="13" r="1.4"/><circle cx="9" cy="13" r="1.4"/></svg></button>
+<div>
+<div style="font: 400 12.5px 'Martian Mono', monospace; color: #5C5A54">{{l.raw}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px">
+<button class="lchip" aria-label="Amount {{l.amount}}" style="border: 1px solid #7F7B74; background: #F7F6F2; font: 600 13.5px 'Martian Mono', monospace">{{l.amount}}</button>
+<button class="lchip" aria-label="Unit {{l.unit}}" style="border: 1px solid #7F7B74; background: #F7F6F2">{{l.unit}}</button>
+<sc-if value="{{l.matched}}" hint-placeholder-val="{{true}}"><button class="lchip" aria-label="Matched {{l.ing}}" style="border: 1px solid #1D1D1B; background: #F7F6F2"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1D1D1B" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>{{l.ing}}</button></sc-if>
+<sc-if value="{{l.unmatched}}" hint-placeholder-val="{{false}}"><button class="lchip" aria-label="Not matched: {{l.ing}}" style="border: 1.5px dashed #B3410E; background: transparent; color: #B3410E"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: #E2561A; box-shadow: 0 0 0 3px rgba(226,86,26,.18)"></span>{{l.ing}}</button></sc-if>
+<sc-if value="{{l.hasPrep}}" hint-placeholder-val="{{false}}"><button class="lchip" aria-label="Preparation {{l.prep}}" style="border: 1px solid transparent; background: transparent; color: #5C5A54">{{l.prep}}</button></sc-if>
+</div>
+<sc-if value="{{l.unmatched}}" hint-placeholder-val="{{false}}"><div style="margin-top: 6px; font-size: 13px; line-height: 1.45; color: #B3410E">Not in your ingredients, so it can’t convert to grams. Tap it to pick or add one.</div></sc-if>
+</div>
+</div>
+</sc-for>
+</sc-for>
+<div style="margin-top: 14px; display: flex; flex-direction: column; gap: 6px">
+<label class="lcap" style="display: flex; flex-direction: column; gap: 6px; color: #5C5A54">Add to Butterscotch<input placeholder="½ cup heavy cream" class="lfield" style="font: 400 14px 'Martian Mono', monospace; letter-spacing: 0; text-transform: none"></label>
+<button class="lcap" style="align-self: flex-start; height: 44px; padding: 0; border: 0; background: transparent; color: #B3410E; font-size: 12px; cursor: pointer">+ Add a section</button>
+</div>
+</div>
+
+<div style="padding: 18px 16px 130px">
+<h2 style="margin: 0 0 6px; font-stretch: 118%; font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: 0.02em">Method</h2>
+<div style="border-top: 1px solid #1D1D1B">
+<div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid #CFCBC2">
+<span style="height: 26px; border: 1px solid #1D1D1B; border-radius: 4px; display: flex; align-items: center; justify-content: center; font: 500 12px 'Martian Mono', monospace">01</span>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<textarea rows="2" aria-label="Step 1" style="border: 1px solid #7F7B74; border-radius: 8px; background: #F7F6F2; padding: 10px 12px; font: 400 15px/1.5 'Archivo', sans-serif; color: #1D1D1B; resize: none">Heat the oven to 350 °F. Butter and line the pan.</textarea>
+<button class="lcap" style="align-self: flex-start; height: 40px; padding: 0 12px; border-radius: 8px; border: 1px dashed #7F7B74; background: transparent; color: #1D1D1B; font-size: 11px; display: flex; align-items: center; gap: 6px; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add a photo to step 1</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid #CFCBC2">
+<span style="height: 26px; border: 1px solid #1D1D1B; border-radius: 4px; display: flex; align-items: center; justify-content: center; font: 500 12px 'Martian Mono', monospace">04</span>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<textarea rows="3" aria-label="Step 4" style="border: 1px solid #7F7B74; border-radius: 8px; background: #F7F6F2; padding: 10px 12px; font: 400 15px/1.5 'Archivo', sans-serif; color: #1D1D1B; resize: none">For the butterscotch, melt the butter and sugar, stir in the cream and salt, and simmer until thick.</textarea>
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; align-items: center">
+<img src="/_blob/6768737121d7c20a16717c24658d6b5d" alt="Step 4 photo: the finished topping" style="display: block; width: 120px; height: 80px; object-fit: cover; border: 1px solid #1D1D1B; box-sizing: border-box">
+<button style="justify-self: start; height: 44px; border: 0; background: transparent; color: #B3410E; font: 500 14px 'Archivo', sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Remove the photo from step 4</button>
+</div>
+</div>
+</div>
+</div>
+<button class="lcap" style="height: 44px; padding: 0; border: 0; background: transparent; color: #B3410E; font-size: 12px; cursor: pointer">+ Add a step</button>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 16px 20px; background: #EAE8E3; border-top: 1px solid #1D1D1B; display: flex; align-items: center; gap: 10px">
+<div style="flex: 1; height: 46px; padding: 0 12px; border-radius: 8px; background: #1D1D1B; box-shadow: inset 0 2px 4px rgba(0,0,0,.5); display: flex; align-items: center; justify-content: space-between">
+<span class="lcap" style="color: #A9A69E">Saves as</span>
+<span style="font: 600 14px 'Martian Mono', monospace; color: #FF8A3D">v2 → v3</span>
+</div>
+<a href="LRecipe.dc.html" class="lcap" style="flex: none; height: 46px; padding: 0 22px; border-radius: 8px; background: #1D1D1B; color: #F7F6F2; text-decoration: none; font-size: 13px; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #FF8A3D; box-shadow: 0 0 6px #FF8A3D"></span>Save</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const SECTIONS = [
+  { name: "Cake", count: "08", lines: [
+    { raw: "1½ cups flour", amount: "1½", unit: "cups", ing: "all-purpose flour", ok: true, prep: "" },
+    { raw: "1 cup brown sugar, packed", amount: "1", unit: "cup", ing: "brown sugar", ok: true, prep: "packed" },
+    { raw: "½ cup butter, softened", amount: "½", unit: "cup", ing: "unsalted butter", ok: true, prep: "softened" },
+    { raw: "1 tsp vanilla extract", amount: "1", unit: "tsp", ing: "vanilla extract", ok: false, prep: "" }
+  ] },
+  { name: "Butterscotch", count: "04", lines: [
+    { raw: "½ cup brown sugar, packed", amount: "½", unit: "cup", ing: "brown sugar", ok: true, prep: "packed" },
+    { raw: "4 tbsp butter", amount: "4", unit: "tbsp", ing: "unsalted butter", ok: true, prep: "" }
+  ] }
+];
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      sections: SECTIONS.map((s) => ({ ...s, lines: s.lines.map((l) => ({ ...l, matched: l.ok, unmatched: !l.ok, hasPrep: !!l.prep })) })),
+    };
+  }
+}
+</script>
+</body>
+</html>

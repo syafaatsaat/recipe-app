@@ -1,232 +1,650 @@
 {
-  "v": 3,
-  "createdOnFiles": {
-    "v": 1,
-    "at": "2026-11-25T08:30:00Z"
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-25T08:30:00Z"
+ },
+ "title": "Recipe app: style directions",
+ "launch": {
+  "view": "canvas",
+  "page": "ldir"
+ },
+ "pages": [
+  {
+   "id": "styles",
+   "name": "Style directions"
   },
-  "title": "Recipe app: style directions",
-  "launch": {
-    "view": "canvas",
-    "page": "wireframes"
+  {
+   "id": "wireframes",
+   "name": "Screens (style E)"
   },
-  "pages": [
-    {
-      "id": "styles",
-      "name": "Style directions"
-    },
-    {
-      "id": "wireframes",
-      "name": "Screens (style E)"
-    }
-  ],
-  "boards": {
-    "Main.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "A · Japandi + wabi-sabi",
-      "is_interactive": true,
-      "radius": 28,
-      "page": "styles"
-    },
-    "MidCentury.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "B · Mid-century riso",
-      "is_interactive": true,
-      "radius": 28,
-      "page": "styles"
-    },
-    "Notebook.dc.html": {
-      "x": 940,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "C · Test-kitchen notebook",
-      "is_interactive": true,
-      "radius": 28,
-      "page": "styles"
-    },
-    "Cottage.dc.html": {
-      "x": 1410,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "D · Recipe-box cottage",
-      "is_interactive": true,
-      "radius": 28,
-      "page": "styles"
-    },
-    "Mix.dc.html": {
-      "x": 1880,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "E · Japandi + notebook numbers (chosen)",
-      "is_interactive": true,
-      "radius": 28,
-      "page": "styles"
-    },
-    "WfList.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "1 · Recipe list (E)",
-      "is_interactive": true,
-      "radius": 28,
-      "page": "wireframes"
-    },
-    "WfRecipe.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "2 · Recipe view + scale sheet (E)",
-      "is_interactive": true,
-      "radius": 28,
-      "page": "wireframes"
-    },
-    "WfEditor.dc.html": {
-      "x": 940,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "3 · Ingredient editor (E)",
-      "is_interactive": true,
-      "radius": 28,
-      "page": "wireframes"
-    },
-    "WfImport.dc.html": {
-      "x": 1410,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "4 · Import review (E)",
-      "is_interactive": true,
-      "radius": 28,
-      "page": "wireframes"
-    }
+  {
+   "id": "pass2",
+   "name": "Pass 2 directions"
   },
-  "order": [
-    "Main.dc.html",
-    "MidCentury.dc.html",
-    "Notebook.dc.html",
-    "Cottage.dc.html",
-    "Mix.dc.html",
-    "WfList.dc.html",
-    "WfRecipe.dc.html",
-    "WfEditor.dc.html",
-    "WfImport.dc.html"
-  ],
-  "notes": {
-    "heading": {
-      "x": 0,
-      "y": -300,
-      "text": "Style directions · recipe view, real lib/culinary output",
-      "kind": "title1",
-      "maxW": 2270,
-      "page": "styles"
-    },
-    "intro": {
-      "x": 0,
-      "y": -190,
-      "w": 2270,
-      "page": "styles",
-      "text": "Same brownie recipe in four looks, plus E: A’s calm with C’s numbers and pan diagrams (chosen). Each opens scaled from a 9 in round to a 9×13 pan. Press Play: the ½× 1× 2× 3× chips, US / Metric, Reset and More (pan picker) all work. Every amount, “orig.” label and warning is real render() output.",
-      "size": "m"
-    },
-    "tokA": {
-      "x": 0,
-      "y": 964,
-      "w": 390,
-      "fill": "gray",
-      "page": "styles",
-      "text": "A · Japandi + wabi-sabi accents\nHeadings: Shippori Mincho\nBody and numbers: DM Sans (tabular)\nbg #F3EFE7 · surface #FBF9F4\ntext #2A2622 · muted #6A6158\naccent matcha #56633F · warning clay #8F4329\nAA: muted 5.3:1 · accent 5.6:1 · warning 6.1:1"
-    },
-    "tokB": {
-      "x": 470,
-      "y": 964,
-      "w": 390,
-      "fill": "gray",
-      "page": "styles",
-      "text": "B · Mid-century, risograph-style\nHeadings and body: Jost\nbg #F5ECD9 · surface #FFF8EA\ntext #1D2A2C · muted #55605F\naccent teal #17605C · mustard #E3A62F (fills only) · warning tomato #A8361C\nAA: muted 5.6:1 · accent 6.2:1 · warning 5.6:1 · text on mustard 6.9:1"
-    },
-    "tokC": {
-      "x": 940,
-      "y": 964,
-      "w": 390,
-      "fill": "gray",
-      "page": "styles",
-      "text": "C · Test-kitchen notebook\nHeadings and body: IBM Plex Sans\nNumbers: IBM Plex Mono\nbg #FAFAF6 grid #DCE5EE · surface #FFFFFF\ntext #1A2330 · muted #566173\naccent pencil blue #2B5797 · warning red #AE2229\nAA: muted 6.0:1 · accent 6.9:1 · warning 6.6:1"
-    },
-    "tokD": {
-      "x": 1410,
-      "y": 964,
-      "w": 390,
-      "fill": "gray",
-      "page": "styles",
-      "text": "D · Recipe-box cottage, restrained\nHeadings: Fraunces · Body: Lora\nQuantities: Courier Prime\nbg #EEEBE1 · card #FFFDF6\ntext #2E2925 · muted #665E57\naccent sage #4F6B52 · rose #C98B8F (decor only) · warning #8A3A2D\nAA: muted 5.3:1 · accent 5.0:1 · warning 6.5:1"
-    },
-    "tokE": {
-      "x": 1880,
-      "y": 964,
-      "w": 390,
-      "fill": "green",
-      "page": "styles",
-      "text": "E · A + C (chosen)\nHeadings: Shippori Mincho · Body: DM Sans\nAmounts, factor, step numbers: DM Mono (same family as DM Sans)\nColours: A’s palette unchanged\nFrom C: ×factor readout, pan diagrams with areas, in A’s thin lines\nGrain only on the photo placeholder"
-    },
-    "wfHeading": {
-      "x": 0,
-      "y": -300,
-      "text": "Screens · phone first, style E",
-      "kind": "title1",
-      "maxW": 1800,
-      "page": "wireframes"
-    },
-    "wfIntro": {
-      "x": 0,
-      "y": -190,
-      "w": 1800,
-      "size": "m",
-      "page": "wireframes",
-      "text": "The four screens in E’s real look (structure approved 2026-11-25). Press Play and tap through: list → recipe → ⋯ → edit; list → New → import. Recipe amounts are real render() output; parser chips on 3 and 4 are hand-written (the parser is M5). Notes below each screen: the components it implies and where its state lives."
-    },
-    "wf1": {
-      "x": 0,
-      "y": 964,
-      "w": 390,
-      "fill": "blue",
-      "page": "wireframes",
-      "text": "Components: SearchField · NewRecipeMenu · RecipeCard · EmptyState\nState: search text in the URL (?q=), so it survives refresh and back.\nEmpty state is the first-run screen: offers the three ways in (import, paste, write). Tweak “empty” to see it."
-    },
-    "wf2": {
-      "x": 470,
-      "y": 964,
-      "w": 390,
-      "fill": "blue",
-      "page": "wireframes",
-      "text": "Components: ScaleBar (chips + ×factor) · UnitToggle · WarningList · IngredientLine (amount, name, prep, orig.) · ScaleSheet (factor / yield / PanPicker with PanDiagram) · RecipeMenu\nURL state: mode, factor, qty, pan, depth, units (lib/culinary/url.ts).\nComponent state: sheet and menu open.\nReset (view) and Version history (data) are deliberately in different places (doc §2)."
-    },
-    "wf3": {
-      "x": 940,
-      "y": 964,
-      "w": 390,
-      "fill": "blue",
-      "page": "wireframes",
-      "text": "Components: RecipeMetaForm · SectionList (drag to reorder) · ParsedLineEditor (text input → chips) · ChipPicker (unit / ingredient) · AddIngredientForm · SaveBar\nState: draft in component state; Save writes the normalized rows + a new version snapshot.\nDecided: an unmatched ingredient can be added to “my ingredients” (ingredients row with owner_id). Weight of 1 cup is optional; given, it’s stored as g ÷ 236.588 = density g/ml. Without it the line scales but never converts to grams."
-    },
-    "wf4": {
-      "x": 1410,
-      "y": 964,
-      "w": 390,
-      "fill": "blue",
-      "page": "wireframes",
-      "text": "Components: SourceCard · ReviewLine (raw_text + chips, confidence < 0.8 highlighted) · PasteFallback · ImportBar\nState: import_jobs row (server) + edits in component state until Import.\nDecided: “stick” of butter converts at parse time to 4 oz per stick (stored unit oz, raw_text keeps “1 stick”). US shows 4 oz, Metric 115 g (render() output)."
-    }
+  {
+   "id": "screensJ",
+   "name": "Screens (notebook J)"
   },
-  "designSystems": []
+  {
+   "id": "jvse",
+   "name": "J vs E (same recipe)"
+  },
+  {
+   "id": "kdir",
+   "name": "K · Editorial + corrections"
+  },
+  {
+   "id": "ldir",
+   "name": "L · Kitchen instrument"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A · Japandi + wabi-sabi",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "styles"
+  },
+  "MidCentury.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "B · Mid-century riso",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "styles"
+  },
+  "Notebook.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "C · Test-kitchen notebook",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "styles"
+  },
+  "Cottage.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "D · Recipe-box cottage",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "styles"
+  },
+  "Mix.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "E · Japandi + notebook numbers (chosen)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "styles"
+  },
+  "WfList.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1 · Recipe list (E)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "wireframes"
+  },
+  "WfRecipe.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2 · Recipe view + scale sheet (E)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "wireframes"
+  },
+  "WfEditor.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3 · Ingredient editor (E)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "wireframes"
+  },
+  "WfImport.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "4 · Import review (E)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "wireframes"
+  },
+  "P2Poster.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "F · Market poster",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "pass2"
+  },
+  "P2Editorial.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "G · Cookbook editorial",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "pass2"
+  },
+  "P2Playful.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "H · Playful kitchen",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "pass2"
+  },
+  "P2Bolder.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "I · E, turned up",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "pass2"
+  },
+  "P2Notebook.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "J · Kitchen notebook (chosen)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "pass2"
+  },
+  "P2Hands.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 560,
+   "h": 1560,
+   "title": "J · handwriting options",
+   "radius": 0,
+   "page": "pass2"
+  },
+  "P2JList.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1 · Recipe list (J)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "screensJ"
+  },
+  "P2JRecipe.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2 · Recipe view + scale sheet (J)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "screensJ"
+  },
+  "P2JEditor.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3 · Editor (J)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "screensJ"
+  },
+  "P2JImport.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "4 · Import review (J)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "screensJ"
+  },
+  "CmpJRecipe.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "J · Recipe (notebook)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "jvse"
+  },
+  "CmpERecipe.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "E · Recipe (Japandi, shipped)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "jvse"
+  },
+  "CmpJList.dc.html": {
+   "x": 1040,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "J · Recipe list",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "jvse"
+  },
+  "CmpEList.dc.html": {
+   "x": 1510,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "E · Recipe list",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "jvse"
+  },
+  "KRecipe.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "K · Recipe (9×13 pan, ×1.84)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "kdir"
+  },
+  "KList.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "K · Recipe list",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "kdir"
+  },
+  "LRecipe.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "L · Recipe (9×13 pan, ×1.84)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "ldir"
+  },
+  "LList.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "L · Recipe list",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "ldir"
+  },
+  "LEditor.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "L · Editor",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "ldir"
+  },
+  "LImport.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "L · Import review",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "ldir"
+  },
+  "LScale.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "L · Scale sheet (Factor / Yield / Pan)",
+   "is_interactive": true,
+   "radius": 28,
+   "page": "ldir"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "MidCentury.dc.html",
+  "Notebook.dc.html",
+  "Cottage.dc.html",
+  "Mix.dc.html",
+  "WfList.dc.html",
+  "WfRecipe.dc.html",
+  "WfEditor.dc.html",
+  "WfImport.dc.html",
+  "P2Poster.dc.html",
+  "P2Editorial.dc.html",
+  "P2Playful.dc.html",
+  "P2Bolder.dc.html",
+  "P2Notebook.dc.html",
+  "P2Hands.dc.html",
+  "P2JList.dc.html",
+  "P2JRecipe.dc.html",
+  "P2JEditor.dc.html",
+  "P2JImport.dc.html",
+  "CmpJRecipe.dc.html",
+  "CmpERecipe.dc.html",
+  "CmpJList.dc.html",
+  "CmpEList.dc.html",
+  "KRecipe.dc.html",
+  "KList.dc.html",
+  "LRecipe.dc.html",
+  "LList.dc.html",
+  "LEditor.dc.html",
+  "LImport.dc.html",
+  "LScale.dc.html"
+ ],
+ "notes": {
+  "heading": {
+   "x": 0,
+   "y": -300,
+   "text": "Style directions · recipe view, real lib/culinary output",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "styles"
+  },
+  "intro": {
+   "x": 0,
+   "y": -190,
+   "w": 2270,
+   "page": "styles",
+   "text": "Same brownie recipe in four looks, plus E: A’s calm with C’s numbers and pan diagrams (chosen). Each opens scaled from a 9 in round to a 9×13 pan. Press Play: the ½× 1× 2× 3× chips, US / Metric, Reset and More (pan picker) all work. Every amount, “orig.” label and warning is real render() output.",
+   "size": "m"
+  },
+  "tokA": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "fill": "gray",
+   "page": "styles",
+   "text": "A · Japandi + wabi-sabi accents\nHeadings: Shippori Mincho\nBody and numbers: DM Sans (tabular)\nbg #F3EFE7 · surface #FBF9F4\ntext #2A2622 · muted #6A6158\naccent matcha #56633F · warning clay #8F4329\nAA: muted 5.3:1 · accent 5.6:1 · warning 6.1:1"
+  },
+  "tokB": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "fill": "gray",
+   "page": "styles",
+   "text": "B · Mid-century, risograph-style\nHeadings and body: Jost\nbg #F5ECD9 · surface #FFF8EA\ntext #1D2A2C · muted #55605F\naccent teal #17605C · mustard #E3A62F (fills only) · warning tomato #A8361C\nAA: muted 5.6:1 · accent 6.2:1 · warning 5.6:1 · text on mustard 6.9:1"
+  },
+  "tokC": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "fill": "gray",
+   "page": "styles",
+   "text": "C · Test-kitchen notebook\nHeadings and body: IBM Plex Sans\nNumbers: IBM Plex Mono\nbg #FAFAF6 grid #DCE5EE · surface #FFFFFF\ntext #1A2330 · muted #566173\naccent pencil blue #2B5797 · warning red #AE2229\nAA: muted 6.0:1 · accent 6.9:1 · warning 6.6:1"
+  },
+  "tokD": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "fill": "gray",
+   "page": "styles",
+   "text": "D · Recipe-box cottage, restrained\nHeadings: Fraunces · Body: Lora\nQuantities: Courier Prime\nbg #EEEBE1 · card #FFFDF6\ntext #2E2925 · muted #665E57\naccent sage #4F6B52 · rose #C98B8F (decor only) · warning #8A3A2D\nAA: muted 5.3:1 · accent 5.0:1 · warning 6.5:1"
+  },
+  "tokE": {
+   "x": 1880,
+   "y": 964,
+   "w": 390,
+   "fill": "green",
+   "page": "styles",
+   "text": "E · A + C (chosen)\nHeadings: Shippori Mincho · Body: DM Sans\nAmounts, factor, step numbers: DM Mono (same family as DM Sans)\nColours: A’s palette unchanged\nFrom C: ×factor readout, pan diagrams with areas, in A’s thin lines\nGrain only on the photo placeholder"
+  },
+  "wfHeading": {
+   "x": 0,
+   "y": -300,
+   "text": "Screens · phone first, style E",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "wireframes"
+  },
+  "wfIntro": {
+   "x": 0,
+   "y": -190,
+   "w": 1800,
+   "size": "m",
+   "page": "wireframes",
+   "text": "The four screens in E’s real look (structure approved 2026-11-25). Press Play and tap through: list → recipe → ⋯ → edit; list → New → import. Recipe amounts are real render() output; parser chips on 3 and 4 are hand-written (the parser is M5). Notes below each screen: the components it implies and where its state lives."
+  },
+  "wf1": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "fill": "blue",
+   "page": "wireframes",
+   "text": "Components: SearchField · NewRecipeMenu · RecipeCard · EmptyState\nState: search text in the URL (?q=), so it survives refresh and back.\nEmpty state is the first-run screen: offers the three ways in (import, paste, write). Tweak “empty” to see it."
+  },
+  "wf2": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "fill": "blue",
+   "page": "wireframes",
+   "text": "Components: ScaleBar (chips + ×factor) · UnitToggle · WarningList · IngredientLine (amount, name, prep, orig.) · ScaleSheet (factor / yield / PanPicker with PanDiagram) · RecipeMenu\nURL state: mode, factor, qty, pan, depth, units (lib/culinary/url.ts).\nComponent state: sheet and menu open.\nReset (view) and Version history (data) are deliberately in different places (doc §2)."
+  },
+  "wf3": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "fill": "blue",
+   "page": "wireframes",
+   "text": "Components: RecipeMetaForm · SectionList (drag to reorder) · ParsedLineEditor (text input → chips) · ChipPicker (unit / ingredient) · AddIngredientForm · SaveBar\nState: draft in component state; Save writes the normalized rows + a new version snapshot.\nDecided: an unmatched ingredient can be added to “my ingredients” (ingredients row with owner_id). Weight of 1 cup is optional; given, it’s stored as g ÷ 236.588 = density g/ml. Without it the line scales but never converts to grams."
+  },
+  "wf4": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "fill": "blue",
+   "page": "wireframes",
+   "text": "Components: SourceCard · ReviewLine (raw_text + chips, confidence < 0.8 highlighted) · PasteFallback · ImportBar\nState: import_jobs row (server) + edits in component state until Import.\nDecided: “stick” of butter converts at parse time to 4 oz per stick (stored unit oz, raw_text keeps “1 stick”). US shows 4 oz, Metric 115 g (render() output)."
+  },
+  "p2Heading": {
+   "x": 0,
+   "y": -300,
+   "text": "Pass 2 directions · more character, same screens",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "pass2"
+  },
+  "p2Intro": {
+   "x": 0,
+   "y": -190,
+   "w": 2270,
+   "size": "m",
+   "page": "pass2",
+   "text": "The same brownie recipe as pass 1, in four louder looks, plus J: your notebook idea. E (current) is on the “Style directions” page for comparison. Press Play: ½× 1× 2× 3×, US / Metric, Reset and the pan sheet all work, and every amount is real render() output. Photos are placeholders: judge colour, type and shape here, then the pick gets drawn with real photos on all four screens."
+  },
+  "tokF": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "fill": "orange",
+   "page": "pass2",
+   "text": "F · Market poster\nHeadings and body: Bricolage Grotesque (condensed for display)\nAmounts: JetBrains Mono\nbg #FFFFFF · ink navy #16233A · muted #5A6478\naccent tomato #B5361F (white text 6.0:1) · butter #F4C04E (fills, navy text 9.4:1)\nwarning #8C3418 · outlines #7D889B (3.6:1)\nBold colour block header, boxed scale card, numbered tomato steps"
+  },
+  "tokG": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "fill": "blue",
+   "page": "pass2",
+   "text": "G · Cookbook editorial\nHeadings: Instrument Serif · Body and amounts: Inter Tight (tabular)\nbg #FFFDF8 · ink #1B1B1B · muted #5E5B55\naccent cobalt #2747A8 (8.1:1) · warning #A3361A (6.7:1)\noutlines #8E8A82 (3.4:1)\nFull-bleed photo, big serif title, italic numerals, double rules"
+  },
+  "tokH": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "fill": "green",
+   "page": "pass2",
+   "text": "H · Playful kitchen\nHeadings: Young Serif · Body: Nunito Sans · Amounts: DM Mono\nbg #FFF6E9 · ink #2B2118 · muted #6B5B4C\npistachio #CFE3B4 and peach #F9C9A8 (fills, ink text 10.5:1+)\naccent green #2E5E2A (7.1:1) · warning #9A3B1E (6.5:1)\nRounded cards, sticker ×factor, tilted step badges"
+  },
+  "tokI": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "fill": "gray",
+   "page": "pass2",
+   "text": "I · E, turned up\nE’s fonts (Shippori Mincho heavier, DM Sans, DM Mono) and palette\nnew: dark matcha band #2F3A24 for the scale bar, saffron #E8B04A on it (6.1:1)\nFull-bleed photo, larger title and amounts, filled step numbers\nThe safest change: same identity, more contrast and weight"
+  },
+  "tokJ": {
+   "x": 1880,
+   "y": 964,
+   "w": 390,
+   "fill": "purple",
+   "page": "pass2",
+   "text": "J · Kitchen notebook, modern\nHandwriting (title, ×factor, “was …” notes, step numbers): pick one in Tweaks → hand. Default Playpen Sans; Caveat, Shantell Sans, Kalam, Patrick Hand to compare (board on the right)\nBody: Geist · Amounts: Geist Mono\npaper #FAF8F3 · ink #22252B · muted #5B6270\nballpoint blue #1F45A8 (8.0:1) · warning red #B0302A (6.0:1)\nsticky note #FBE38E (ink 12:1) · outlines #7D889B (3.4:1)\nmargin line and rules are decoration only\nScaling reads like pencil corrections: the new amount, “was 10 tbsp” beside it; the active chip is circled in pen"
+  },
+  "jHeading": {
+   "x": 0,
+   "y": -300,
+   "text": "Screens · kitchen notebook (J), Playpen Sans",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "screensJ"
+  },
+  "jIntro": {
+   "x": 0,
+   "y": -190,
+   "w": 1800,
+   "size": "m",
+   "page": "screensJ",
+   "text": "The four approved screens, restyled in J with real photos (yours, cropped to the food). Structure is unchanged from “Screens (style E)”. The recipe is now a butterscotch cake, and every amount is real render() output (9 in round → 9×13 pan, US / Metric, ½×–3×). Press Play: list → recipe → New menu → import; ⋯ and Cancel / Save links work. Handwriting appears only as annotation; everything you read while cooking is Geist."
+  },
+  "jNote1": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "fill": "blue",
+   "page": "screensJ",
+   "text": "List: rows are ruled notebook lines; photos sit like pasted-in snapshots (tilt varies). Source in handwriting under each recipe. A recipe without a photo shows its initial in a dashed box. Tweak “empty” for the first-run screen: a sticky note plus the three ways in."
+  },
+  "jNote2": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "fill": "blue",
+   "page": "screensJ",
+   "text": "Recipe: cover taped in, handwritten title and source, scale card with the active chip circled in pen, sticky-note warnings, sections (Cake, Butterscotch), “was …” beside each changed amount, step numbers in the margin, and a step photo on step 4. Fractions are drawn from digits like the app’s Fractions component."
+  },
+  "jNote3": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "fill": "blue",
+   "page": "screensJ",
+   "text": "Editor (static mock-up): cover photo with Replace / Remove and alt text, parsed-line chips (matched in blue, unmatched dashed red), step photo controls from M6, and a save bar with a handwritten note about versions."
+  },
+  "jNote4": {
+   "x": 1410,
+   "y": 964,
+   "w": 390,
+   "fill": "blue",
+   "page": "screensJ",
+   "text": "Import review: source card with the linked photo, low-confidence lines marked “check” in red in the margin on a light tint, fix suggestions with one-tap buttons (Use 4 oz, Keep). Tweak “failed” for the paste fallback."
+  },
+  "cmpHeading": {
+   "x": 0,
+   "y": -300,
+   "text": "J vs E · same butterscotch cake, same photos",
+   "kind": "title1",
+   "maxW": 1900,
+   "page": "jvse"
+  },
+  "cmpIntro": {
+   "x": 0,
+   "y": -190,
+   "w": 1900,
+   "size": "m",
+   "page": "jvse",
+   "text": "Side by side to settle pass 2. Both recipe screens open on the 9×13 pan (×1.84) with the same real render() output; press Play on either: ½× 1× 2× 3×, the pan chip, US / Metric and Reset all work the same way. J’s boards are the Nov 27 screens, unchanged. E is the look the app ships today, redrawn with these photos."
+  },
+  "cmpJ": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "fill": "purple",
+   "page": "jvse",
+   "text": "J · kitchen notebook\nPersonal, like your own notebook: handwriting for title, ×factor, “was …”, step numbers; taped-in snapshots; sticky-note warnings; ballpoint blue.\nCost: a 72 px margin on every screen, a third font, more decoration to keep consistent (empty states, dark mode, desktop)."
+  },
+  "cmpE": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "fill": "green",
+   "page": "jvse",
+   "text": "E · Japandi with notebook numbers\nQuiet and already built: tokens, fonts and components are in the app.\nCost: less character; with everyday photos it can read as plain. Pass 2 would add warmth, not change identity."
+  },
+  "kHeading": {
+   "x": 0,
+   "y": -300,
+   "text": "K · Cookbook editorial + J’s corrections",
+   "kind": "title1",
+   "maxW": 860,
+   "page": "kdir"
+  },
+  "kTok": {
+   "x": 940,
+   "y": 0,
+   "w": 340,
+   "fill": "blue",
+   "page": "kdir",
+   "text": "K = G’s materials, J’s one idea\nHeadings, ×factor, step numbers: Instrument Serif (italic for numbers)\nBody and amounts: Inter Tight, tabular\npaper #FFFDF8 · ink #1B1B1B · muted #5E5B55\ncobalt #2747A8 (8.1:1) · warning #A3361A (6.7:1) · outlines #8E8A82 (3.4:1)\nFrom J: scaling reads as proof corrections. The original amount is struck through in italic serif under the new one; the active chip is ringed in a fine cobalt pen line.\nDropped from J: tape, tilted photos, sticky notes, handwriting font, the margin line."
+  },
+  "lHeading": {
+   "x": 0,
+   "y": -300,
+   "text": "L · Kitchen instrument (chosen)",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "ldir"
+  },
+  "lTok": {
+   "x": 2350,
+   "y": 0,
+   "w": 360,
+   "fill": "orange",
+   "page": "ldir",
+   "text": "L · the app as a precision tool\nTitles and engraved labels: Archivo (semi-expanded, caps for labels)\nNumbers: Martian Mono\nground #EAE8E3 · surface #F7F6F2 · ink #1D1D1B 13.8:1 · muted #5C5A54 5.6:1\nsignal orange: #B3410E for text (4.7:1), #FF8A3D only on the dark display (7.2:1)\ndisplay #1D1D1B · control outlines #7F7B74\nIdeas: ×factor is a dial with tick marks and a needle; the pan change is a dimensioned plan drawing; warnings are status lights; every recipe has a catalogue number; amounts and base sit in columns like a spec table."
+  }
+ },
+ "designSystems": []
 }

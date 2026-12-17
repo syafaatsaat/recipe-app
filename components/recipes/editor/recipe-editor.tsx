@@ -16,7 +16,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { addPan } from "@/app/(app)/pans/actions";
+import { PanFormDialog } from "@/components/pans/pan-form-dialog";
 import type { PanOption } from "@/db/pans";
+import { emptyPanForm } from "@/lib/pans/pan-form";
+
+const ADD_PAN = "add-pan";
 import { UNIT_CODES, UNITS, type UnitCode } from "@/lib/culinary/units";
 import { FLAG_BELOW } from "@/lib/import/parse-line";
 import {
@@ -55,7 +60,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 function Labeled({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id} className="text-[13px] font-normal text-muted-foreground">
+      <Label htmlFor={id} className="caps-label text-muted-foreground">
         {label}
       </Label>
       {children}
@@ -99,7 +104,7 @@ export function RecipeEditor({
   recipeId,
   versionNo,
   initial,
-  pans,
+  pans: serverPans,
   userId,
 }: {
   recipeId: string | null;
@@ -110,6 +115,9 @@ export function RecipeEditor({
   userId: string;
 }) {
   const [s, setS] = useState(initial);
+  // a pan added here joins the list and is picked (doc §8, Your own pans)
+  const [pans, setPans] = useState(serverPans);
+  const [addingPan, setAddingPan] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [pending, startSave] = useTransition();
@@ -171,7 +179,7 @@ export function RecipeEditor({
 
   return (
     <div className="flex flex-1 flex-col">
-      <div className="flex flex-col gap-5 px-6 pb-32">
+      <div className="flex flex-col gap-5 px-4 pb-32">
         <div className="flex items-center justify-between">
           <Link
             href={recipeId ? `/recipes/${recipeId}` : "/recipes"}
@@ -179,7 +187,7 @@ export function RecipeEditor({
           >
             <X className="size-5" strokeWidth={1.5} /> Cancel
           </Link>
-          <span className="text-xs tracking-[0.12em] text-muted-foreground uppercase">
+          <span className="caps-label text-muted-foreground">
             {recipeId ? `Editing · v${versionNo}` : "New recipe"}
           </span>
         </div>
@@ -195,7 +203,7 @@ export function RecipeEditor({
                 alt={cover.alt}
                 imported={cover.imported}
                 eager
-                className="h-[210px] w-full rounded-[6px_22px_8px_18px]"
+                className="h-[210px] w-full border border-foreground"
               />
               {cover.imported && <p className="text-xs text-muted-foreground">Photo from {hostOf(cover.src) ?? "the source"}, shown from their site.</p>}
               <div className="flex flex-wrap items-start gap-2">
@@ -216,7 +224,7 @@ export function RecipeEditor({
               )}
             </>
           ) : (
-            <div className="grain flex h-[150px] items-center justify-center rounded-[6px_22px_8px_18px]">
+            <div className="flex h-[150px] items-center justify-center border border-dashed border-input">
               <PhotoPicker userId={userId} label="Add cover photo" onAdded={(p) => addPhoto(p, { cover: true })} className="bg-card" />
             </div>
           )}
@@ -263,7 +271,7 @@ export function RecipeEditor({
               id={fid("pan")}
               className={selectClass}
               value={s.panId ?? ""}
-              onChange={(e) => set({ panId: e.target.value || null })}
+              onChange={(e) => (e.target.value === ADD_PAN ? setAddingPan(true) : set({ panId: e.target.value || null }))}
             >
               <option value="">No pan</option>
               {pans.map((p) => (
@@ -271,6 +279,7 @@ export function RecipeEditor({
                   {p.label}
                 </option>
               ))}
+              <option value={ADD_PAN}>Add a pan…</option>
             </select>
           </Labeled>
           <Labeled id={fid("prepMin")} label="Prep (min)" error={errors.prepMin}>
@@ -421,7 +430,7 @@ export function RecipeEditor({
             <Button
               type="button"
               variant="ghost"
-              className="mt-1 self-start text-primary"
+              className="mt-1 self-start text-signal"
               onClick={() => setSection(sec.key, (x) => ({ ...x, lines: [...x.lines, newLine()] }))}
             >
               <Plus data-icon="inline-start" /> Add ingredient
@@ -432,7 +441,7 @@ export function RecipeEditor({
         <Button
           type="button"
           variant="outline"
-          className="border-dashed text-primary"
+          className="border-dashed"
           onClick={() => set({ sections: [...s.sections, { key: newKey("s"), title: "", lines: [newLine()] }] })}
         >
           <Plus data-icon="inline-start" /> Add a section
@@ -444,7 +453,7 @@ export function RecipeEditor({
           </h2>
           {s.steps.map((t, ti) => (
             <div key={t.key} className="grid grid-cols-[28px_minmax(0,1fr)_auto] items-start gap-1">
-              <span className="pt-2.5 font-mono text-primary">{ti + 1}</span>
+              <span className="pt-2.5 font-mono text-muted-foreground">{String(ti + 1).padStart(2, "0")}</span>
               <div className="flex flex-col gap-1">
                 <Textarea
                   aria-label={`Step ${ti + 1}`}
@@ -463,7 +472,7 @@ export function RecipeEditor({
                       width={s.photos[t.photoId].width}
                       height={s.photos[t.photoId].height}
                       alt={`Step ${ti + 1}`}
-                      className="h-24 w-32 rounded-[4px_14px_6px_12px]"
+                      className="h-24 w-32 border border-foreground"
                     />
                     <Button
                       type="button"
@@ -496,7 +505,7 @@ export function RecipeEditor({
           <Button
             type="button"
             variant="ghost"
-            className="self-start text-primary"
+            className="self-start text-signal"
             onClick={() => set({ steps: [...s.steps, { key: newKey("t"), body: "", photoId: null }] })}
           >
             <Plus data-icon="inline-start" /> Add step
@@ -504,14 +513,40 @@ export function RecipeEditor({
         </section>
       </div>
 
-      <div className="sticky bottom-0 mt-auto flex items-center gap-3.5 border-t border-border bg-card px-6 pt-3 pb-5">
-        <p className={cn("flex-1 text-[13px] leading-snug", formError ? "text-destructive" : "text-muted-foreground")} role={formError ? "alert" : undefined}>
-          {formError ?? (recipeId ? `Saving makes version ${nextVersion}. Version ${versionNo} stays in history.` : "Saving creates version 1.")}
-        </p>
+      <div className="sticky bottom-0 mt-auto flex items-center gap-3 border-t border-foreground bg-background px-4 pt-2.5 pb-5">
+        {formError ? (
+          <p className="flex-1 text-[13px] leading-snug text-signal" role="alert">
+            {formError}
+          </p>
+        ) : (
+          // L: the version a save makes, on the dark display (doc §8, LEditor)
+          <p className="display-panel flex h-11 flex-1 items-center justify-between gap-2 rounded-lg px-3">
+            <span className="caps-label text-display-muted">Saves as</span>
+            <span aria-hidden className="font-mono text-sm font-semibold text-display-foreground">
+              {recipeId ? `v${versionNo} → v${nextVersion}` : "v1"}
+            </span>
+            <span className="sr-only">
+              {recipeId ? `version ${nextVersion}. Version ${versionNo} stays in history.` : "version 1."}
+            </span>
+          </p>
+        )}
         <Button type="button" onClick={save} disabled={pending}>
           {pending ? "Saving…" : "Save"}
         </Button>
       </div>
+      <PanFormDialog
+        open={addingPan}
+        onOpenChange={setAddingPan}
+        title="Add a pan"
+        initial={emptyPanForm(s.ovenUnit === "C" ? "cm" : "in")}
+        submit={addPan}
+        submitLabel="Save and use it"
+        onSaved={(pan) => {
+          setPans((old) => [...old, pan]);
+          set({ panId: pan.id });
+          setAddingPan(false);
+        }}
+      />
     </div>
   );
 }

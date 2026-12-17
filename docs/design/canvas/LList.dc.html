@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>L · Recipe list, kitchen instrument</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=Martian+Mono:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#B3410E}a:hover{color:#1D1D1B}
+.lcard{text-decoration:none;color:#1D1D1B}.lcard:hover .lt{color:#B3410E}
+.lscroll::-webkit-scrollbar{display:none}
+.lcap{font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #EAE8E3; color: #1D1D1B; font-family: 'Archivo', system-ui, sans-serif">
+<div class="lscroll" style="height: 844px; overflow-y: auto; scrollbar-width: none">
+<div style="padding: 22px 16px 0; display: flex; justify-content: space-between; align-items: center">
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 118%; font-weight: 700; font-size: 30px; letter-spacing: -0.01em; text-transform: uppercase">Recipes</h1>
+<div style="display: flex; gap: 8px; align-items: center">
+<div aria-label="6 recipes" style="height: 44px; padding: 0 12px; border-radius: 8px; background: #1D1D1B; box-shadow: inset 0 2px 4px rgba(0,0,0,.5); display: flex; align-items: center; font: 600 16px 'Martian Mono', monospace; color: #FF8A3D">006</div>
+<button onClick="{{toggleNew}}" aria-haspopup="menu" aria-expanded="{{newOpen}}" class="lcap" style="height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #7F7B74; background: #F7F6F2; color: #1D1D1B; font-size: 12px; box-shadow: inset 0 -3px 0 rgba(29,29,27,.10); display: flex; align-items: center; gap: 6px; cursor: pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New</button>
+</div>
+</div>
+<sc-if value="{{newOpen}}" hint-placeholder-val="{{false}}">
+<div role="menu" style="position: absolute; top: 74px; right: 16px; z-index: 2; width: 240px; background: #F7F6F2; border: 1px solid #1D1D1B; border-radius: 10px; box-shadow: 0 14px 30px -16px rgba(29,29,27,.5); padding: 6px; display: flex; flex-direction: column">
+<a role="menuitem" href="LImport.dc.html" class="lcard" style="padding: 12px; display: flex; justify-content: space-between"><span>Import from a link</span><span style="font: 500 11px 'Martian Mono', monospace; color: #5C5A54">01</span></a>
+<a role="menuitem" href="LImport.dc.html" class="lcard" style="padding: 12px; display: flex; justify-content: space-between"><span>Paste recipe text</span><span style="font: 500 11px 'Martian Mono', monospace; color: #5C5A54">02</span></a>
+<a role="menuitem" href="LEditor.dc.html" class="lcard" style="padding: 12px; display: flex; justify-content: space-between"><span>Write from scratch</span><span style="font: 500 11px 'Martian Mono', monospace; color: #5C5A54">03</span></a>
+</div>
+</sc-if>
+<div style="padding: 16px 16px 0">
+<label style="display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-radius: 10px; background: #DCD9D2; box-shadow: inset 0 1px 3px rgba(0,0,0,.18); color: #5C5A54">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+<input placeholder="Search recipes" aria-label="Search recipes" style="flex: 1; min-width: 0; border: 0; background: transparent; font: 400 16px 'Archivo', sans-serif; color: #1D1D1B; outline: none">
+</label>
+</div>
+<div style="margin: 18px 16px 0; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding-bottom: 6px; border-bottom: 1px solid #1D1D1B">
+<span class="lcap" style="color: #5C5A54">No.</span><span class="lcap" style="color: #5C5A54">Recipe</span>
+</div>
+<div style="padding: 0 16px 40px">
+<sc-for list="{{recipes}}" as="r" hint-placeholder-count="6">
+<a href="LRecipe.dc.html" class="lcard" style="display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid #CFCBC2">
+<sc-if value="{{r.photo}}" hint-placeholder-val="{{true}}"><img src="{{r.src}}" alt="" style="width: 76px; height: 76px; object-fit: cover; border: 1px solid #1D1D1B; box-sizing: border-box; display: block"></sc-if>
+<sc-if value="{{r.noPhoto}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="width: 76px; height: 76px; border: 1px dashed #7F7B74; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#5C5A54" stroke-width="1"><circle cx="22" cy="22" r="17"/><path d="M5 40h34M5 38v4M39 38v4" stroke-width="0.8"/></svg></span></sc-if>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<span style="font: 500 11px 'Martian Mono', monospace; color: #5C5A54">No. {{r.no}}</span>
+<span class="lt" style="font-weight: 600; font-size: 17px; line-height: 1.2">{{r.title}}</span>
+<span style="font: 400 11px/1.4 'Martian Mono', monospace; color: #5C5A54">{{r.spec}}</span>
+</span>
+</a>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const RECIPES = [{"no": "014", "title": "Butterscotch cake", "spec": "10 SLICES · 9″ ROUND · MY OWN", "src": "/_blob/1ed6c95616a61b830080ffb888223e33"}, {"no": "013", "title": "Red velvet cake", "spec": "12 SLICES · 2 × 8″ ROUND · EXAMPLE.COM", "src": "/_blob/34d0717dd9e0126216c247112a444ff3"}, {"no": "012", "title": "Mango mousse cake", "spec": "8 SLICES · 6″ RING · MY OWN", "src": "/_blob/4ad0c80f9c9aeaa5ecd47eccb6639a28"}, {"no": "011", "title": "Chicken alfredo pasta", "spec": "SERVES 4 · PASTED NOTE", "src": "/_blob/f2f01c8a5275e4ca15ae033ef2c949e1"}, {"no": "010", "title": "Alfredo pizza", "spec": "1 PIZZA · 12″ PAN · MY OWN", "src": "/_blob/1196433ef34e1ff25447d0db847a68e2"}, {"no": "009", "title": "Fudgy cocoa brownies", "spec": "12 SQUARES · 9″ ROUND · TEST KITCHEN", "src": ""}];
+class Component extends DCLogic {
+  state = { newOpen: false };
+  renderVals() {
+    return {
+      newOpen: this.state.newOpen, toggleNew: () => this.setState({ newOpen: !this.state.newOpen }),
+      recipes: RECIPES.map((r) => ({ ...r, photo: !!r.src, noPhoto: !r.src })),
+    };
+  }
+}
+</script>
+</body>
+</html>

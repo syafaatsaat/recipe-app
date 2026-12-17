@@ -65,5 +65,7 @@ export const renderInputSchema = z.object({
   yieldQty: positive.nullable(),
   pan: panSchema.nullable(),
   ingredients: z.array(ingredientInputSchema),
+  /** the method's step texts, for rule 15; optional, so callers that only need amounts can leave it out */
+  steps: z.array(z.string()).optional(),
 });
 export type RenderInput = z.infer<typeof renderInputSchema>;

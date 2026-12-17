@@ -1,5 +1,5 @@
 // Fractions drawn the same way everywhere: a raised numerator, a slash and the
-// denominator, in the surrounding digits. DM Mono's own ¼ ½ ¾ are tiny stacked glyphs
+// denominator, in the surrounding digits. A mono font's own ¼ ½ ¾ are tiny stacked glyphs
 // and ⅓ ⅛ fall back to another font. The fraction character stays in the text (visually
 // hidden), so copying, screen readers and getByText still see "1½ cups".
 const GLYPHS: Record<string, readonly [string, string]> = {

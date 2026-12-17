@@ -126,9 +126,44 @@ describe("rule 10: to_taste and fixed", () => {
   });
 
   it("are still converted to the other system", () => {
-    const r = one(ing({ name: "salt", quantity: 1, unitCode: "tsp", rule: "to_taste" }), x(3), "metric");
-    expect(r.amount).toBe("5 ml");
-    expect(r.original).toBe("1 tsp");
+    const r = one(ing({ name: "stock", quantity: 1, unitCode: "cup", rule: "fixed" }), x(3), "metric");
+    expect(r.amount).toBe("235 ml");
+    expect(r.original).toBe("1 cup");
+    // under ¼ cup they keep their spoons (rule 16)
+    expect(one(ing({ name: "salt", quantity: 1, unitCode: "tsp", rule: "to_taste" }), x(3), "metric").amount).toBe("1 tsp");
+  });
+});
+
+describe("rule 16: spoons stay spoons in Metric", () => {
+  it("a US volume under ¼ cup stays in tsp/tbsp, as entered at 1×", () => {
+    const r = one(bakingPowder(0.5), NONE, "metric");
+    expect(r.amount).toBe("½ tsp");
+    expect(r.original).toBeNull();
+    expect(one(ing({ name: "vanilla", quantity: 6, unitCode: "tsp" }), NONE, "metric").amount).toBe("6 tsp");
+  });
+
+  it("scaled, it uses the US ladder and fractions", () => {
+    expect(one(bakingPowder(0.5), x(0.25), "metric").amount).toBe("⅛ tsp");
+    expect(one(flour(3, "tbsp"), x(0.5), "metric").amount).toBe("1½ tbsp");
+    expect(one(ing({ name: "sugar", quantity: 1, unitCode: "tsp" }), x(4), "metric").amount).toBe("1⅓ tbsp"); // as in the US view
+    expect(one(ing({ name: "salt", quantity: 1, unitCode: "tsp" }), x(0.01), "metric").amount).toBe("pinch");
+  });
+
+  it("from ¼ cup up it converts as before", () => {
+    expect(one(flour(3, "tbsp"), NONE, "metric").amount).toBe("3 tbsp");
+    expect(one(flour(3, "tbsp"), x(2), "metric").amount).toBe("45 g"); // 6 tbsp
+    expect(one(flour(4, "tbsp"), NONE, "metric").amount).toBe("30 g"); // ¼ cup
+    expect(one(milk(0.25), NONE, "metric").amount).toBe("59 ml");
+  });
+
+  it("a range follows its larger end", () => {
+    expect(one(ing({ name: "water", quantity: 1, quantityMax: 2, unitCode: "tbsp" }), x(1.5), "metric").amount).toBe("1½–3 tbsp");
+    expect(one(ing({ name: "water", quantity: 2, quantityMax: 4, unitCode: "tbsp" }), x(1), "metric").amount).toBe("30–59 ml");
+  });
+
+  it("metric amounts and Metric → US are unchanged", () => {
+    expect(one(ing({ name: "salt", quantity: 5, unitCode: "g" }), x(2), "metric").amount).toBe("10 g");
+    expect(one(ing({ name: "vanilla", quantity: 5, unitCode: "ml" }), NONE, "us").amount).toBe("1 tsp");
   });
 });
 

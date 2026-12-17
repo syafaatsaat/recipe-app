@@ -16,7 +16,7 @@ import {
   recordLlmCall,
 } from "@/db/imports";
 import { createRecipe } from "@/db/recipes";
-import { endMissingAccount, isMissingAccount, requireUserId } from "@/lib/auth";
+import { DEMO_READ_ONLY, endMissingAccount, isDemoUser, isMissingAccount, requireUserId } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { fetchPage } from "@/lib/fetch-page";
 import { toImportDraft } from "@/lib/import/draft";
@@ -77,6 +77,8 @@ const isFlagged = (x: ExtractedRecipe) => toImportDraft(x).parsed.flat().some((p
 /** Link → fetch → extract → a job to review. A page we can't read still makes a job: its review offers paste. */
 export async function importFromUrl(_prev: ImportState, form: FormData): Promise<ImportState> {
   const userId = await requireUserId();
+  // before the fetch and any AI call (doc §3.13)
+  if (await isDemoUser(userId)) return { error: DEMO_READ_ONLY, value: String(form.get("url") ?? "") };
   const value = String(form.get("url") ?? "");
   const checked = checkUrl(value, allowHostsFromEnv(process.env.IMPORT_ALLOW_HOSTS, process.env.NODE_ENV));
   if (!checked.ok) return { error: checked.error, value };
@@ -115,6 +117,7 @@ export async function importFromUrl(_prev: ImportState, form: FormData): Promise
 /** Pasted text → a job to review. `fromJob` is the failed link import it replaces, so the credit keeps its URL. */
 export async function importFromText(_prev: ImportState, form: FormData): Promise<ImportState> {
   const userId = await requireUserId();
+  if (await isDemoUser(userId)) return { error: DEMO_READ_ONLY, value: String(form.get("text") ?? "") };
   const value = String(form.get("text") ?? "");
   if (!value.trim()) return { error: "Paste the recipe text first.", value };
   if (value.length > MAX_PASTE) return { error: "That’s too much text for one recipe.", value };
@@ -146,6 +149,7 @@ export async function importFromText(_prev: ImportState, form: FormData): Promis
 /** Review → recipe (version 1, with the source and every line's raw text). */
 export async function confirmImport(jobId: string, input: unknown): Promise<{ error: string }> {
   const userId = await requireUserId();
+  if (await isDemoUser(userId)) return { error: DEMO_READ_ONLY };
   if (!z.uuid().safeParse(jobId).success) return { error: "That import doesn’t exist." };
   const db = getDb();
   const job = await getImportJob(db, userId, jobId);

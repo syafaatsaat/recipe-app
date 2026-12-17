@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { supabaseEnv } from "./env";
 
 const AUTH_PAGES = ["/login", "/signup"];
-const PROTECTED_PREFIXES = ["/recipes"];
+const PROTECTED_PREFIXES = ["/recipes", "/pans"];
 
 /**
  * Refreshes the Supabase session cookie on every request, then does optimistic
@@ -42,7 +42,8 @@ export async function updateSession(request: NextRequest) {
   if (request.method !== "GET" && request.method !== "HEAD") return response;
 
   let target: string | null = null;
-  if (path === "/") target = signedIn ? "/recipes" : "/login";
+  // signed-out visitors see the landing page (doc §3.13)
+  if (path === "/") target = signedIn ? "/recipes" : null;
   else if (!signedIn && PROTECTED_PREFIXES.some((p) => path === p || path.startsWith(p + "/"))) {
     target = `/login?next=${encodeURIComponent(path + request.nextUrl.search)}`;
   } else if (signedIn && AUTH_PAGES.includes(path)) target = "/recipes";

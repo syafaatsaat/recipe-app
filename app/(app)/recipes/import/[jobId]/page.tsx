@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ReviewSkeleton } from "@/components/skeletons";
 import { z } from "zod";
 import { FailedImport, ImportReview } from "@/components/import/import-review";
 import { findBySourceUrl, getImportJob } from "@/db/imports";
 import { matchMany } from "@/db/ingredients";
-import { requireUserId } from "@/lib/auth";
+import { requireWritableUserId } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { importedLine, toImportDraft } from "@/lib/import/draft";
 import { extractedRecipeSchema } from "@/lib/import/extract";
@@ -14,7 +15,7 @@ import { ingredientCandidates } from "@/lib/import/parse-line";
 export const metadata: Metadata = { title: "Check the import" };
 
 async function Review({ params }: { params: PageProps<"/recipes/import/[jobId]">["params"] }) {
-  const userId = await requireUserId();
+  const userId = await requireWritableUserId();
   const { jobId } = await params;
   if (!z.uuid().safeParse(jobId).success) notFound();
   const db = getDb();
@@ -71,8 +72,8 @@ async function Review({ params }: { params: PageProps<"/recipes/import/[jobId]">
 
 export default function ImportReviewPage({ params }: PageProps<"/recipes/import/[jobId]">) {
   return (
-    <main className="flex flex-1 flex-col">
-      <Suspense fallback={<div className="mx-6 mt-4 h-[76px] rounded-xl bg-muted" />}>
+    <main className="flex flex-1 flex-col lg:mx-auto lg:w-full lg:max-w-2xl">
+      <Suspense fallback={<ReviewSkeleton />}>
         <Review params={params} />
       </Suspense>
     </main>

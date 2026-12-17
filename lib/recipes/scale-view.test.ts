@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render, type Pan, type RenderedRecipe } from "@/lib/culinary";
 import { bakingPowder, eggs, flour, IN, PAN_9_ROUND, PAN_9X13, PAN_MUFFIN, recipe } from "@/lib/culinary/fixtures";
 import {
+  panPhrase, timesNote,
   activeChip, chipScale, depthApplies, factorText, isScaledView, moreLabel, ovenText, panOptions,
   parseFactorInput, parseYieldInput, scaledYieldText, shortPanLabel, warningNotes,
 } from "./scale-view";
@@ -63,44 +64,53 @@ describe("chips", () => {
 });
 
 describe("warningNotes", () => {
+  const texts = (...a: Parameters<typeof warningNotes>) => warningNotes(...a).map((n) => n.text);
   const input = recipe([flour(1), bakingPowder(1), eggs(2)], { pan: PAN_9_ROUND, yieldQty: 12 });
   const ok = (r: RenderedRecipe) => r;
 
   it("is empty when nothing needs saying", () => {
-    expect(warningNotes(render(input, { mode: "factor", factor: 2 }, "us"), input)).toEqual([]);
+    expect(texts(render(input, { mode: "factor", factor: 2 }, "us"), input)).toEqual([]);
   });
 
   it("names the leavening, both directions", () => {
-    expect(warningNotes(render(input, { mode: "factor", factor: 3 }, "us"), input)).toEqual([
+    expect(texts(render(input, { mode: "factor", factor: 3 }, "us"), input)).toEqual([
       "Baking powder doesn’t always scale past 2×. Consider two batches.",
     ]);
     const two = recipe([bakingPowder(1), { ...bakingPowder(1), id: "soda", name: "baking soda" }]);
-    expect(warningNotes(render(two, { mode: "factor", factor: 0.25 }, "us"), two)).toEqual([
+    expect(texts(render(two, { mode: "factor", factor: 0.25 }, "us"), two)).toEqual([
       "Baking powder and baking soda don’t always scale below ½×. Check the rise.",
     ]);
   });
 
   it("explains a shape change, round to rectangle", () => {
     const r = render(input, { mode: "pan", targetPanId: RECT.id, useDepth: false }, "us", { pans: PANS });
-    expect(warningNotes(r, input, { source: ROUND, target: RECT })).toEqual(["Round to rectangle changes the bake time. Start checking early."]);
+    expect(texts(r, input, { source: ROUND, target: RECT })).toEqual(["Round to rectangle changes the bake time. Start checking early."]);
   });
 
   it("uses the bake hint for depth, never a percentage", () => {
     const r = render(input, { mode: "pan", targetPanId: SHEET.id, useDepth: false }, "us", { pans: PANS });
-    const notes = warningNotes(r, input, { source: ROUND, target: SHEET });
+    const notes = texts(r, input, { source: ROUND, target: SHEET });
     expect(notes).toEqual([
       "Round to rectangle changes the bake time.",
       "The batter will be shallower, so it bakes faster. Start checking early.",
       "Baking powder doesn’t always scale past 2×. Consider two batches.",
     ]);
     expect(notes.join(" ")).not.toMatch(/%/);
-    const deeper = ok({ ok: true, factor: 1, units: "us", warnings: ["BAKE_TIME_CHANGES"], bakeHint: { direction: "deeper" }, ingredients: [] });
-    expect(warningNotes(deeper, input)).toEqual(["The batter will be deeper, so it needs longer and maybe a lower oven temperature."]);
+    const deeper = ok({ ok: true, factor: 1, units: "us", warnings: ["BAKE_TIME_CHANGES"], bakeHint: { direction: "deeper" }, ingredients: [], steps: [] });
+    expect(texts(deeper, input)).toEqual(["The batter will be deeper, so it needs longer and maybe a lower oven temperature."]);
+  });
+
+  it("labels each note for its status light", () => {
+    const r = render(input, { mode: "pan", targetPanId: SHEET.id, useDepth: false }, "us", { pans: PANS });
+    expect(warningNotes(r, input, { source: ROUND, target: SHEET }).map((n) => n.label)).toEqual(["Bake time", "Bake time", "Leavening"]);
+    const depth = ok({ ok: true, factor: 1, units: "us", warnings: ["DEPTH_UNKNOWN"], ingredients: [], steps: [] });
+    expect(warningNotes(depth, input)[0].label).toBe("Pan depth");
+    expect(warningNotes(render(recipe([flour(1)]), { mode: "yield", targetQty: 2 }, "us"), input)[0].label).toBe("Not scaled");
   });
 
   it("covers the remaining warnings", () => {
-    const r = ok({ ok: true, factor: 1, units: "us", warnings: ["BAKE_TIME_CHANGES", "DEPTH_UNKNOWN"], ingredients: [] });
-    expect(warningNotes(r, input)).toEqual([
+    const r = ok({ ok: true, factor: 1, units: "us", warnings: ["BAKE_TIME_CHANGES", "DEPTH_UNKNOWN"], ingredients: [], steps: [] });
+    expect(texts(r, input)).toEqual([
       "The bake time may change. Start checking early.",
       "One pan has no depth set, so a 5 cm depth was assumed.",
     ]);
@@ -108,8 +118,8 @@ describe("warningNotes", () => {
 
   it("turns render errors into one sentence", () => {
     const r = render(recipe([flour(1)], { yieldQty: 1 }), { mode: "yield", targetQty: 1000 }, "us");
-    expect(warningNotes(r, input)).toEqual(["That’s outside what the recipe can scale to (0.01× to 100×), so it shows as written."]);
-    expect(warningNotes(render(recipe([flour(1)]), { mode: "yield", targetQty: 2 }, "us"), input)[0]).toMatch(/no yield/);
+    expect(texts(r, input)).toEqual(["That’s outside what the recipe can scale to (0.01× to 100×), so it shows as written."]);
+    expect(texts(render(recipe([flour(1)]), { mode: "yield", targetQty: 2 }, "us"), input)[0]).toMatch(/no yield/);
   });
 });
 
@@ -180,6 +190,32 @@ describe("meta text", () => {
     expect(ovenText(176.7, "us", "F")).toBe("350 °F");
     expect(ovenText(177.8, "us", "F")).toBe("352 °F");
     expect(ovenText(177.8, "metric", "F")).toBe("352 °F (180 °C)");
+  });
+});
+
+describe("method", () => {
+  const seg = (article: string | null, noun = "pan") => ({ kind: "pan" as const, text: "a 9-inch round pan", article, noun });
+
+  it("names the chosen pan with the right article", () => {
+    expect(panPhrase(seg("a"), "8 in round", true)).toBe("an 8 in round pan");
+    expect(panPhrase(seg("a"), "9×13 in rectangle", true)).toBe("a 9×13 pan");
+    expect(panPhrase(seg("An", "dish"), "9×13 in rectangle", true)).toBe("A 9×13 dish");
+    expect(panPhrase(seg("a"), "11 in tart", false)).toBe("an 11 in tart pan");
+    expect(panPhrase(seg("a"), "110 cm tray", false)).toBe("a 110 cm tray pan");
+    expect(panPhrase(seg("a"), "Half sheet (18×13 in)", true)).toBe("a half sheet pan");
+    expect(panPhrase(seg("a"), "Oval roaster", false)).toBe("an Oval roaster pan");
+  });
+
+  it("doesn't repeat a noun the label has", () => {
+    expect(panPhrase(seg("a"), "12-cup muffin tin", true)).toBe("a 12-cup muffin tin");
+    expect(panPhrase(seg(null, "pans"), "10-cup bundt", true)).toBe("10-cup bundt");
+    expect(panPhrase(seg(null, "pans"), "8 in round", true)).toBe("8 in round pans");
+  });
+
+  it("notes times only when scaled and a step gives one", () => {
+    expect(timesNote(2, ["Mix.", "Bake 45 minutes."])).toBe("Times are for the original recipe: check early.");
+    expect(timesNote(1, ["Bake 45 minutes."])).toBeNull();
+    expect(timesNote(2, ["Bake until set."])).toBeNull();
   });
 });
 

@@ -6,7 +6,7 @@ import { z } from "zod";
 import { addMyIngredient, matchIngredient, searchIngredients } from "@/db/ingredients";
 import { PhotoNotUploadedError, recipePhotos } from "@/db/photos";
 import { createRecipe, deleteRecipe, updateRecipe } from "@/db/recipes";
-import { endMissingAccount, isMissingAccount, requireUserId } from "@/lib/auth";
+import { DEMO_READ_ONLY, endMissingAccount, isDemoUser, isMissingAccount, requireUserId } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { planPhotoSync } from "@/lib/photos/photos";
 import { removeObjects, uploadsExist } from "@/lib/photos/storage";
@@ -20,6 +20,7 @@ export type SaveResult = { error: string; issues?: { path: string; message: stri
 /** Create (id null) or update. On success redirects to the recipe; otherwise returns what's wrong. */
 export async function saveRecipe(id: string | null, input: unknown): Promise<SaveResult> {
   const userId = await requireUserId();
+  if (await isDemoUser(userId)) return { error: DEMO_READ_ONLY };
   const parsed = recipeDraftSchema.safeParse(input);
   if (!parsed.success) {
     return {
@@ -59,6 +60,7 @@ export async function saveRecipe(id: string | null, input: unknown): Promise<Sav
 
 export async function removeRecipe(id: string): Promise<{ error: string } | void> {
   const userId = await requireUserId();
+  if (await isDemoUser(userId)) return { error: DEMO_READ_ONLY };
   if (!z.uuid().safeParse(id).success) return { error: "That recipe doesn’t exist or isn’t yours." };
   const db = getDb();
   // the rows go with the recipe (cascade); the uploaded files are removed after
@@ -90,6 +92,7 @@ export async function addIngredient(
   input: unknown,
 ): Promise<{ ok: true; ingredient: CatalogIngredient } | { ok: false; error: string }> {
   const userId = await requireUserId();
+  if (await isDemoUser(userId)) return { ok: false, error: DEMO_READ_ONLY };
   const parsed = addSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
   try {

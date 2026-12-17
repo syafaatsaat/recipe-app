@@ -2,8 +2,8 @@
 // warning sentences, pan options for the scale sheet, the scaled yield and oven
 // text. Pure: no I/O, no React. Wording lives here, not in lib/culinary (rule 14).
 import {
-  panArea, panFactor, parseQuantity, shapeClass, UNITS,
-  type BakeHint, type Pan, type RenderedRecipe, type RenderInput, type ScaleState, type UnitSystem, type Warning,
+  mentionsTime, panArea, panFactor, parseQuantity, shapeClass, UNITS,
+  type BakeHint, type StepSegment, type Pan, type RenderedRecipe, type RenderInput, type ScaleState, type UnitSystem, type Warning,
 } from "@/lib/culinary";
 import { formatUSNumber } from "@/lib/culinary/format";
 import { cToFahrenheit, enteredOven } from "./schema";
@@ -82,33 +82,42 @@ function hintSentence(hint: BakeHint): string {
  * The notes between the scale bar and the ingredients, in order: render error,
  * pan shape, depth, leavening. `source` and `target` are the pans when a pan is active.
  */
+/** A scaling note with its status-light label (doc §8, direction L). */
+export interface ScaleNote {
+  label: "Bake time" | "Pan depth" | "Leavening" | "Not scaled";
+  text: string;
+}
+
 export function warningNotes(
   rendered: RenderedRecipe,
   input: RenderInput,
   pans: { source: Pan | null; target: Pan | null } = { source: null, target: null },
-): string[] {
-  if (!rendered.ok) return [ERRORS[rendered.error]];
+): ScaleNote[] {
+  if (!rendered.ok) return [{ label: "Not scaled", text: ERRORS[rendered.error] }];
   const w = new Set<Warning>(rendered.warnings);
-  const notes: string[] = [];
+  const notes: ScaleNote[] = [];
+  const bake = (text: string) => notes.push({ label: "Bake time", text });
 
   if (w.has("SHAPE_CHANGE") && pans.source && pans.target) {
     const from = SHAPE_NAMES[shapeClass(pans.source)];
     const to = SHAPE_NAMES[shapeClass(pans.target)];
-    notes.push(`${cap(from)} to ${to} changes the bake time.${rendered.bakeHint ? "" : " Start checking early."}`);
+    bake(`${cap(from)} to ${to} changes the bake time.${rendered.bakeHint ? "" : " Start checking early."}`);
   }
-  if (rendered.bakeHint) notes.push(hintSentence(rendered.bakeHint));
-  else if (w.has("BAKE_TIME_CHANGES") && !w.has("SHAPE_CHANGE")) notes.push("The bake time may change. Start checking early.");
+  if (rendered.bakeHint) bake(hintSentence(rendered.bakeHint));
+  else if (w.has("BAKE_TIME_CHANGES") && !w.has("SHAPE_CHANGE")) bake("The bake time may change. Start checking early.");
 
-  if (w.has("DEPTH_UNKNOWN")) notes.push("One pan has no depth set, so a 5 cm depth was assumed.");
+  if (w.has("DEPTH_UNKNOWN")) notes.push({ label: "Pan depth", text: "One pan has no depth set, so a 5 cm depth was assumed." });
 
   if (w.has("LEAVENING_EXTREME")) {
     const names = [...new Set(input.ingredients.filter((i) => i.rule === "leavening").map((i) => i.name))];
     const verb = names.length === 1 ? "doesn’t" : "don’t";
-    notes.push(
-      rendered.factor > 1
-        ? `${cap(joinNames(names))} ${verb} always scale past 2×. Consider two batches.`
-        : `${cap(joinNames(names))} ${verb} always scale below ½×. Check the rise.`,
-    );
+    notes.push({
+      label: "Leavening",
+      text:
+        rendered.factor > 1
+          ? `${cap(joinNames(names))} ${verb} always scale past 2×. Consider two batches.`
+          : `${cap(joinNames(names))} ${verb} always scale below ½×. Check the rise.`,
+    });
   }
   return notes;
 }
@@ -138,7 +147,7 @@ const CM2_PER_IN2 = 6.4516;
 const BOX_W = 94;
 const BOX_H = 50;
 
-function sizeText(p: Pan): string | null {
+export function sizeText(p: Pan): string | null {
   const area = panArea(p);
   if (area !== null) return `${Math.round((area / CM2_PER_IN2) * 10) / 10} in²`;
   if (p.cupCount !== null) return `${p.cupCount} cups`;
@@ -229,6 +238,31 @@ export function ovenText(c: number, units: UnitSystem, entered: "F" | "C" | null
   if (!entered) return converted;
   const asEntered = `${enteredOven(c, entered)} °${entered}`;
   return (entered === "F") === (units === "us") ? asEntered : `${asEntered} (${converted})`;
+}
+
+// ── Method (doc §5 rule 15, §8 "Numbers in step text") ───────────────────────
+
+const OWN_NOUN = /\b(?:pan|tin|dish|skillet|bundt|springform|ring|mou?ld)s?$/i;
+/** Said with "an": eight, eighty, eleven, eighteen, and vowels. */
+const AN = /^(?:8|1[18](?!\d)|[aeiou])/i;
+
+/**
+ * The chosen pan in place of the step's size: "an 8 in round pan", "a 9×13 dish".
+ * `preset` labels are ordinary words, so their capital goes ("a half sheet pan").
+ */
+export function panPhrase(seg: Extract<StepSegment, { kind: "pan" }>, label: string, preset: boolean): string {
+  let name = shortPanLabel(label);
+  if (preset) name = name.charAt(0).toLowerCase() + name.slice(1);
+  if (!OWN_NOUN.test(name)) name = `${name} ${seg.noun}`;
+  if (!seg.article) return name;
+  const an = AN.test(name);
+  const capital = seg.article[0] !== seg.article[0].toLowerCase();
+  return `${capital ? (an ? "An" : "A") : an ? "an" : "a"} ${name}`;
+}
+
+/** The line above the method when scaling may change a time the steps give. */
+export function timesNote(factor: number, steps: readonly string[]): string | null {
+  return factor !== 1 && steps.some(mentionsTime) ? "Times are for the original recipe: check early." : null;
 }
 
 // ── Scale sheet: factor input ────────────────────────────────────────────────

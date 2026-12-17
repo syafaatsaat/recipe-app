@@ -2,16 +2,23 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-/* class-based, and no .dark class is ever set: keeps shadcn's dark: styles off until pass 2 */
-@custom-variant dark (&:is(.dark *));
+/* Dark mode follows the system setting (doc §8). The tokens below do the work; dark: utilities are rarely needed. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-dm-sans);
-  --font-mono: var(--font-dm-mono);
-  --font-heading: var(--font-shippori);
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-martian);
+  --font-heading: var(--font-archivo);
   --color-warning-muted: var(--warning-muted);
+  --color-signal: var(--signal);
+  --color-signal-strong: var(--signal-strong);
+  --color-recessed: var(--recessed);
+  --color-display: var(--display);
+  --color-display-foreground: var(--display-foreground);
+  --color-display-muted: var(--display-muted);
+  --color-led: var(--led);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -50,45 +57,124 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Doc §8 Design (direction E). Contrast figures are in the doc; change both together. */
+/* Doc §8 Design, direction L "Kitchen instrument". Contrast figures are in the doc; change both together. */
 :root {
-  --background: #F3EFE7;
-  --foreground: #2A2622;
-  --card: #FBF9F4;
-  --card-foreground: #2A2622;
-  --popover: #FBF9F4;
-  --popover-foreground: #2A2622;
-  --primary: #56633F;
-  --primary-foreground: #FBF9F4;
-  --secondary: #E7E0D3;
-  --secondary-foreground: #2A2622;
-  --muted: #E7E0D3;
-  --muted-foreground: #6A6158;
-  --accent: #E8EBE0;
-  --accent-foreground: #2A2622;
-  --destructive: #8F4329;
-  --warning-muted: #F6ECE6;
-  /* decorative rules only; control outlines use --input (3:1, WCAG 1.4.11) */
-  --border: #DDD5C8;
-  --input: #928778;
-  --ring: #56633F;
-  --radius: 0.75rem;
-  --chart-1: #56633F;
-  --chart-2: #8F4329;
-  --chart-3: #6A6158;
-  --chart-4: #928778;
-  --chart-5: #2A2622;
-  --sidebar: #FBF9F4;
-  --sidebar-foreground: #2A2622;
-  --sidebar-primary: #56633F;
-  --sidebar-primary-foreground: #FBF9F4;
-  --sidebar-accent: #E8EBE0;
-  --sidebar-accent-foreground: #2A2622;
-  --sidebar-border: #DDD5C8;
-  --sidebar-ring: #56633F;
+  --background: #EAE8E3;
+  --foreground: #1D1D1B;
+  --card: #F7F6F2;
+  --card-foreground: #1D1D1B;
+  --popover: #F7F6F2;
+  --popover-foreground: #1D1D1B;
+  /* primary actions are dark keys; orange is a signal, not a fill */
+  --primary: #1D1D1B;
+  --primary-foreground: #F7F6F2;
+  --secondary: #DCD9D2;
+  --secondary-foreground: #1D1D1B;
+  --muted: #DCD9D2;
+  --muted-foreground: #5C5A54;
+  --accent: #DCD9D2;
+  --accent-foreground: #1D1D1B;
+  /* warnings, unmatched lines, delete, links: signal orange */
+  --destructive: #B3410E;
+  --signal: #B3410E;
+  --signal-strong: #A33B0C;
+  --warning-muted: #F3E6DD;
+  --recessed: #DCD9D2;
+  /* the dark display (×factor readout, counts, save state) */
+  --display: #1D1D1B;
+  --display-foreground: #FF8A3D;
+  --display-muted: #A9A69E;
+  /* indicator lights: decorative, always next to text */
+  --led: #E2561A;
+  /* row rules are decorative; control outlines use --input (3:1, WCAG 1.4.11) */
+  --border: #CFCBC2;
+  --input: #7F7B74;
+  --ring: #B3410E;
+  --radius: 0.5rem;
+  --chart-1: #1D1D1B;
+  --chart-2: #B3410E;
+  --chart-3: #5C5A54;
+  --chart-4: #7F7B74;
+  --chart-5: #FF8A3D;
+  --sidebar: #F7F6F2;
+  --sidebar-foreground: #1D1D1B;
+  --sidebar-primary: #1D1D1B;
+  --sidebar-primary-foreground: #F7F6F2;
+  --sidebar-accent: #DCD9D2;
+  --sidebar-accent-foreground: #1D1D1B;
+  --sidebar-border: #CFCBC2;
+  --sidebar-ring: #B3410E;
+  /* L's physical feel, slightly stronger than the boards (doc §8, 2026-12-03) */
+  --key-bevel: inset 0 -4px 0 rgb(29 29 27 / 0.15);
+  --key-press: inset 0 2px 4px rgb(0 0 0 / 0.55);
+  --key-lift: 0 1px 3px rgb(0 0 0 / 0.28);
+  --recess: inset 0 1px 4px rgb(0 0 0 / 0.22);
+  --display-inset: inset 0 2px 8px rgb(0 0 0 / 0.6);
+  --display-edge: transparent;
+  --glow: 0 0 9px rgb(255 138 61 / 0.8);
+  --scrim: rgb(29 29 27 / 0.45);
+  /* a pressed key: ink here; in dark it sinks below the surface instead of inverting */
+  --key-on: #1D1D1B;
+  --key-on-foreground: #F7F6F2;
+  --key-on-edge: #1D1D1B;
 }
 
-/* No dark theme yet (design pass 2, doc §6 step 7). */
+/* Dark: the same instrument in a dark room. The display sinks below the ground; the
+   pressed key inverts to light. Contrast figures are in doc §8. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #171716;
+    --foreground: #ECEAE4;
+    --card: #22211F;
+    --card-foreground: #ECEAE4;
+    --popover: #22211F;
+    --popover-foreground: #ECEAE4;
+    --primary: #ECEAE4;
+    --primary-foreground: #171716;
+    --secondary: #0E0E0D;
+    --secondary-foreground: #ECEAE4;
+    --muted: #0E0E0D;
+    --muted-foreground: #A9A69E;
+    --accent: #2C2B28;
+    --accent-foreground: #ECEAE4;
+    --destructive: #FF8A3D;
+    --signal: #FF8A3D;
+    --signal-strong: #FFA066;
+    --warning-muted: #3B2619;
+    --recessed: #0E0E0D;
+    --display: #0A0A09;
+    --display-foreground: #FF8A3D;
+    --display-muted: #A9A69E;
+    --led: #FF6A2A;
+    --border: #34332F;
+    --input: #858179;
+    --ring: #FF8A3D;
+    --chart-1: #ECEAE4;
+    --chart-2: #FF8A3D;
+    --chart-3: #A9A69E;
+    --chart-4: #858179;
+    --chart-5: #FFA066;
+    --sidebar: #22211F;
+    --sidebar-foreground: #ECEAE4;
+    --sidebar-primary: #ECEAE4;
+    --sidebar-primary-foreground: #171716;
+    --sidebar-accent: #2C2B28;
+    --sidebar-accent-foreground: #ECEAE4;
+    --sidebar-border: #34332F;
+    --sidebar-ring: #FF8A3D;
+    --key-bevel: inset 0 -4px 0 rgb(0 0 0 / 0.5);
+    --key-press: inset 0 2px 4px rgb(0 0 0 / 0.35);
+    --key-lift: 0 1px 3px rgb(0 0 0 / 0.7);
+    --recess: inset 0 1px 4px rgb(0 0 0 / 0.7);
+    --display-inset: inset 0 2px 8px rgb(0 0 0 / 0.9);
+    --display-edge: #34332F;
+    --scrim: rgb(0 0 0 / 0.6);
+    --key-on: #0A0A09;
+    --key-on-foreground: #ECEAE4;
+    --key-on-edge: #ECEAE4;
+  }
+}
+
 
 @layer base {
   * {
@@ -102,26 +188,60 @@
   }
   html {
     @apply font-sans;
+    color-scheme: light dark;
   }
 }
 @layer base {
+  /* L: titles and headings in wide caps (doc §8) */
   h1, h2, h3 {
-    @apply font-heading;
+    @apply font-heading font-bold uppercase;
+    font-stretch: 118%;
+    letter-spacing: 0.01em;
   }
 }
 
-/* Paper grain, only on photo placeholders and empty states (doc §8). */
+/* L: engraved labels ("SCALE", "QTY", section names) */
+@utility caps-label {
+  font-family: var(--font-archivo);
+  font-stretch: 112%;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* L: a physical key (raised) and a pressed key */
+@utility key {
+  border: 1px solid var(--input);
+  background-color: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--key-bevel);
+}
+@utility key-pressed {
+  border: 1px solid var(--key-on-edge);
+  background-color: var(--key-on);
+  color: var(--key-on-foreground);
+  box-shadow: var(--key-press);
+}
+/* L: a recessed track (unit switch, search field) */
+@utility recessed {
+  background-color: var(--recessed);
+  box-shadow: var(--recess);
+}
+/* L: the dark display panel */
+@utility display-panel {
+  background-color: var(--display);
+  box-shadow: var(--display-inset), 0 0 0 1px var(--display-edge);
+}
+
+/* Photo placeholder (a missing or failed photo): a drafting hatch, as on L's boards (doc §8). */
 @utility grain {
   background-color: var(--muted);
-  background-image:
-    radial-gradient(rgba(42, 38, 34, 0.06) 1px, transparent 1.2px),
-    radial-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1.4px);
-  background-size: 7px 7px, 11px 11px;
-  background-position: 0 0, 3px 5px;
+  background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--foreground) 8%, transparent) 0 1px, transparent 1px 7px);
 }
 
 /* components/fractions.tsx: numerator raised, "/", denominator, in the surrounding
-   font (DM Mono has "/" but no fraction slash). The generated text has empty alt text
+   font (Martian Mono has "/" but no fraction slash). The generated text has empty alt text
    ( / "") so screen readers read the hidden glyph instead. */
 .frac {
   position: relative;

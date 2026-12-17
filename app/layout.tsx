@@ -1,22 +1,30 @@
-import type { Metadata } from "next";
-import { DM_Mono, DM_Sans, Shippori_Mincho } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo, Martian_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-// Doc §8: Shippori Mincho headings, DM Sans body, DM Mono amounts. All SIL OFL,
-// self-hosted by next/font at build time.
-const sans = DM_Sans({ variable: "--font-dm-sans", subsets: ["latin"] });
-const mono = DM_Mono({ variable: "--font-dm-mono", subsets: ["latin"], weight: ["400", "500"] });
-const heading = Shippori_Mincho({ variable: "--font-shippori", subsets: ["latin"], weight: ["500", "600"] });
+// Doc §8 (direction L): Archivo for text, headings and caps labels (the wdth axis gives
+// the wide caps), Martian Mono for every number. Both SIL OFL, self-hosted by next/font
+// at build time.
+const sans = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
+const mono = Martian_Mono({ variable: "--font-martian", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: { default: "Recipes", template: "%s · Recipes" },
   description: "Save, scale and convert your recipes.",
 };
 
+// the browser bar matches the ground in both modes (globals.css)
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#EAE8E3" },
+    { media: "(prefers-color-scheme: dark)", color: "#171716" },
+  ],
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${heading.variable} h-full antialiased`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} h-full antialiased`}>
       {/* Extensions such as Grammarly add attributes to <body> before React hydrates.
           This silences only <body>'s own attributes, not its children. */}
       <body className="flex min-h-full flex-col" suppressHydrationWarning>

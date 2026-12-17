@@ -51,6 +51,12 @@ const CASES: [string, Expect][] = [
   ["1 cup (120 g) flour, sifted", { quantity: 1, unitCode: "cup", name: "flour", preparation: "sifted", note: "120 g" }],
   ["2 (14 oz) cans diced tomatoes", { quantity: 2, unitCode: null, name: "cans diced tomatoes", note: "14 oz", flagged: true }],
   ["1 can coconut milk", { quantity: 1, name: "can coconut milk", flagged: false }],
+  // a count times a size (§3.14)
+  ["2 x 397 g cans of condensed milk", { quantity: 794, unitCode: "g", name: "condensed milk", note: "2 × 397 g cans", flagged: false }],
+  ["2x 400g tins chopped tomatoes", { quantity: 800, unitCode: "g", name: "chopped tomatoes", note: "2 × 400 g tins" }],
+  ["3 × 1/2 cup butter", { quantity: 1.5, unitCode: "cup", name: "butter", note: "3 × 1/2 cup" }],
+  ["2 x 3 inch pieces ginger", { quantity: 2, unitCode: null, flagged: true }],
+  ["2-3 x 400 g cans beans", { quantity: 2, quantityMax: 3, unitCode: null, flagged: true }],
   ["1 cup walnuts (toasted)", { quantity: 1, unitCode: "cup", name: "walnuts", note: "toasted" }],
   // stick of butter (§3.6)
   ["1 stick butter, softened", { quantity: 4, unitCode: "oz", name: "butter", preparation: "softened", flagged: false }],
@@ -96,6 +102,7 @@ describe("parseLine", () => {
   it("says why a stick became ounces", () => {
     expect(parseLine("1 stick butter").info).toEqual(["1 stick = 4 oz"]);
     expect(parseLine("2 sticks butter").info).toEqual(["A stick = 4 oz"]);
+    expect(parseLine("2 x 397 g cans condensed milk").info).toEqual(["2 × 397 g = 794 g"]);
     expect(parseLine("1-2 sticks butter").fields).toMatchObject({ quantity: 4, quantityMax: 8 });
   });
 

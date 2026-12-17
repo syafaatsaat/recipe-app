@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brownies · Cookbook editorial</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1B1B1B}a:hover{color:#5E5B55}
+.scroll::-webkit-scrollbar{display:none}
+.photo{background:linear-gradient(160deg,#3A2A20,#6B4A35 55%,#2A1D16)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #FFFDF8; color: #1B1B1B; font-family: 'Inter Tight', system-ui, sans-serif">
+<div class="scroll" style="height: 844px; overflow-y: auto; scrollbar-width: none">
+<div class="photo" style="height: 300px; position: relative; display: flex; align-items: flex-end; padding: 0 24px 18px; color: #FFFDF8; font: 500 12px 'Inter Tight', sans-serif; letter-spacing: 0.14em; text-transform: uppercase">
+<div style="position: absolute; top: 12px; left: 16px; right: 16px; display: flex; justify-content: space-between">
+<button aria-label="Back" style="width: 44px; height: 44px; border: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; background: rgba(255,253,248,0.92); color: #1B1B1B; border-radius: 50%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button aria-label="Recipe options" style="width: 44px; height: 44px; border: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; background: rgba(255,253,248,0.92); color: #1B1B1B; border-radius: 50%"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+</div>
+Cover photo, full bleed
+</div>
+<div style="padding: 24px 24px 0">
+<div style="font: 600 12px 'Inter Tight', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #2747A8">Bars &amp; brownies</div>
+<h1 style="margin: 10px 0 10px; font: 400 48px/0.98 'Instrument Serif', serif; letter-spacing: -0.01em">Fudgy cocoa <em>brownies</em></h1>
+<p style="margin: 0; color: #5E5B55; font: italic 400 19px/1.3 'Instrument Serif', serif">{{meta}}</p>
+</div>
+<div style="margin: 24px 24px 0; padding: 14px 0 18px; border-top: 3px double #1B1B1B; border-bottom: 1px solid #1B1B1B; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<span style="font: 600 12px 'Inter Tight', sans-serif; letter-spacing: 0.16em; text-transform: uppercase">Scale</span>
+<span style="font: italic 400 44px/1 'Instrument Serif', serif; color: #2747A8">×{{factor}}</span>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+<sc-if value="{{c.active}}" hint-placeholder-val="{{false}}"><button aria-pressed="true" onClick="{{c.pick}}" style="min-width: 52px; height: 44px; padding: 0 14px; border-radius: 22px; font: 600 15px 'Inter Tight', sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; border: 1px solid #2747A8; background: #2747A8; color: #FFFDF8;">{{c.label}}</button></sc-if>
+<sc-if value="{{c.inactive}}" hint-placeholder-val="{{true}}"><button aria-pressed="false" onClick="{{c.pick}}" style="min-width: 52px; height: 44px; padding: 0 14px; border-radius: 22px; font: 600 15px 'Inter Tight', sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; border: 1px solid #8E8A82; background: transparent; color: #1B1B1B;">{{c.label}}</button></sc-if>
+</sc-for>
+<sc-if value="{{panActive}}" hint-placeholder-val="{{true}}"><button onClick="{{openSheet}}" aria-haspopup="dialog" style="min-width: 52px; height: 44px; padding: 0 14px; border-radius: 22px; font: 600 15px 'Inter Tight', sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; border: 1px solid #2747A8; background: #2747A8; color: #FFFDF8; font-family: 'Inter Tight', system-ui, sans-serif; display: flex; align-items: center; gap: 6px">9×13 pan<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></sc-if>
+<sc-if value="{{panInactive}}" hint-placeholder-val="{{false}}"><button onClick="{{openSheet}}" aria-haspopup="dialog" style="min-width: 52px; height: 44px; padding: 0 14px; border-radius: 22px; font: 600 15px 'Inter Tight', sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; border: 1px solid #8E8A82; background: transparent; color: #1B1B1B; font-family: 'Inter Tight', system-ui, sans-serif; display: flex; align-items: center; gap: 6px">More<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></sc-if>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<div role="group" aria-label="Units" style="display: flex; border: 1px solid #8E8A82; border-radius: 22px; padding: 3px">
+<button aria-pressed="{{us}}" onClick="{{setUS}}" style="{{usStyle}}">US</button>
+<button aria-pressed="{{metric}}" onClick="{{setMetric}}" style="{{metricStyle}}">Metric</button>
+</div>
+<sc-if value="{{scaled}}" hint-placeholder-val="{{true}}"><button onClick="{{reset}}" style="height: 44px; border: 0; background: transparent; color: #2747A8; font: 600 14px 'Inter Tight', system-ui, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Reset to original</button></sc-if>
+</div>
+</div>
+<sc-if value="{{hasNotes}}" hint-placeholder-val="{{true}}">
+<div style="margin: 0 24px; padding: 14px 0; border-bottom: 1px solid #E4DFD5; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="1">
+<div style="display: flex; gap: 10px; align-items: flex-start; color: #A3361A; font-size: 14px; line-height: 1.45"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="flex: none; margin-top: 1px" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg><span>{{n.text}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+<div style="padding: 30px 24px 0">
+<h2 style="font: 400 32px/1.05 'Instrument Serif', serif; margin: 0 0 6px">Ingredients</h2>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="9">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 12px; padding: 12px 0; border-bottom: 1px solid #E4DFD5; font-size: 16px; line-height: 1.4">
+<div style="order: 2; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 15px">{{it.amount}}</div>
+<div>
+<span>{{it.name}}</span><sc-if value="{{it.hasPrep}}" hint-placeholder-val="{{false}}"><span style="color: #5E5B55">, {{it.prep}}</span></sc-if>
+<sc-if value="{{it.hasOrig}}" hint-placeholder-val="{{true}}"><div style="color: #5E5B55; font-family: 'Inter Tight', sans-serif; font-variant-numeric: tabular-nums; font-size: 12px; margin-top: 3px">orig. {{it.orig}}</div></sc-if>
+<sc-if value="{{it.leaven}}" hint-placeholder-val="{{false}}"><div style="color: #A3361A; font-size: 13px; margin-top: 2px">May not rise the same at this size</div></sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="padding: 34px 24px 48px">
+<h2 style="font: 400 32px/1.05 'Instrument Serif', serif; margin: 0 0 14px">Method</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; font-size: 16px; line-height: 1.55">
+<li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px; align-items: baseline"><span style="font: italic 400 40px/1 'Instrument Serif', serif; color: #2747A8">1</span><span>Heat the oven to {{oven}}. Line the pan with baking paper.</span></li>
+<li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px; align-items: baseline"><span style="font: italic 400 40px/1 'Instrument Serif', serif; color: #2747A8">2</span><span>Whisk the melted butter, sugar and eggs until glossy, then the vanilla.</span></li>
+<li style="display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 6px; align-items: baseline"><span style="font: italic 400 40px/1 'Instrument Serif', serif; color: #2747A8">3</span><span>Fold in the cocoa, flour, baking powder and salt. Spread in the pan, scatter flaky salt, and bake until just set.</span></li>
+</ol>
+</div>
+</div>
+<sc-if value="{{sheet}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; background: rgba(20, 20, 20, 0.42)">
+<button aria-label="Close" onClick="{{closeSheet}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; cursor: pointer"></button>
+<div role="dialog" aria-label="Scale recipe" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FFFDF8; color: #1B1B1B; border-radius: 16px 16px 0 0; padding: 10px 24px 30px; display: flex; flex-direction: column; gap: 18px">
+<div style="width: 40px; height: 4px; border-radius: 2px; background: #8E8A82; align-self: center"></div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="font: 400 32px/1.05 'Instrument Serif', serif; margin: 0">Scale recipe</h2>
+<button aria-label="Close" onClick="{{closeSheet}}" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1B1B1B; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5E5B55">Multiply by<input inputmode="decimal" placeholder="1.5" style="height: 44px; border: 1px solid #8E8A82; border-radius: 4px; background: #FFFFFF; padding: 0 12px; font: 500 16px 'Inter Tight', sans-serif; font-variant-numeric: tabular-nums; color: #1B1B1B"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #5E5B55">Make (squares)<input inputmode="numeric" placeholder="12" style="height: 44px; border: 1px solid #8E8A82; border-radius: 4px; background: #FFFFFF; padding: 0 12px; font: 500 16px 'Inter Tight', sans-serif; font-variant-numeric: tabular-nums; color: #1B1B1B"></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; color: #5E5B55">Bake in a different pan</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<button onClick="{{pickRound}}" style="{{roundStyle}}"><svg width="132" height="84" viewBox="0 0 132 84" role="img" aria-label="9 inch round pan, 63.6 square inches"><circle cx="66" cy="38" r="28" fill="none" stroke="#1B1B1B" stroke-width="1"/><path d="M38 76h56M38 72v8M94 72v8" stroke="#5E5B55" stroke-width="0.8"/><text x="66" y="42" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" fill="#5E5B55">63.6 in²</text></svg><span style="font-weight: 600">9 in round</span><span style="color: #5E5B55; font-size: 12px">original</span></button>
+<button onClick="{{pickPan}}" style="{{rectStyle}}"><svg width="132" height="84" viewBox="0 0 132 84" role="img" aria-label="9 by 13 inch rectangle pan, 117 square inches"><rect x="16" y="12" width="100" height="54" rx="0" fill="none" stroke="#1B1B1B" stroke-width="1"/><path d="M16 76h100M16 72v8M116 72v8" stroke="#5E5B55" stroke-width="0.8"/><text x="66" y="43" text-anchor="middle" font-family="Inter Tight, sans-serif" font-size="10" fill="#5E5B55">117 in²</text></svg><span style="font-weight: 600">9×13 in rectangle</span><span style="font-family: 'Inter Tight', sans-serif; font-variant-numeric: tabular-nums; color: #5E5B55; font-size: 12px">×1.84</span></button>
+</div>
+<button disabled style="min-height: 48px; padding: 8px 14px; border: 1px dashed #8E8A82; border-radius: 4px; background: transparent; color: #5E5B55; font: 400 14px 'Inter Tight', system-ui, sans-serif; display: flex; justify-content: space-between; align-items: center; text-align: left; gap: 12px"><span>12-cup muffin tin</span><span style="font-size: 13px">Can’t convert a cake pan to muffins</span></button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const D = {"1|us":{"f":1,"w":[],"i":[["10 tbsp","unsalted butter","melted","",0],["1¼ cups","granulated sugar","","",0],["2","large eggs","","",0],["1 tsp","vanilla extract","","",0],["¾ cup","cocoa powder","","",0],["½ cup","all-purpose flour","","",0],["½ tsp","baking powder","","",0],["¼ tsp","salt","","",0],["","flaky salt","for the top","",0]]},"1|metric":{"f":1,"w":[],"i":[["140 g","unsalted butter","melted","10 tbsp",0],["250 g","granulated sugar","","1¼ cups",0],["2","large eggs","","",0],["5 ml","vanilla extract","","1 tsp",0],["63 g","cocoa powder","","¾ cup",0],["60 g","all-purpose flour","","½ cup",0],["2 g","baking powder","","½ tsp",0],["1 ml","salt","","¼ tsp",0],["","flaky salt","for the top","",0]]},"2|us":{"f":2,"w":[],"i":[["1¼ cups","unsalted butter","melted","10 tbsp",0],["2½ cups","granulated sugar","","1¼ cups",0],["4 eggs","","","2",0],["2 tsp","vanilla extract","","1 tsp",0],["1½ cups","cocoa powder","","¾ cup",0],["1 cup","all-purpose flour","","½ cup",0],["1 tsp","baking powder","","½ tsp",0],["½ tsp","salt","","¼ tsp",0],["","flaky salt","for the top","",0]]},"2|metric":{"f":2,"w":[],"i":[["280 g","unsalted butter","melted","10 tbsp",0],["495 g","granulated sugar","","1¼ cups",0],["4 eggs","","","2",0],["10 ml","vanilla extract","","1 tsp",0],["125 g","cocoa powder","","¾ cup",0],["120 g","all-purpose flour","","½ cup",0],["4 g","baking powder","","½ tsp",0],["2.5 ml","salt","","¼ tsp",0],["","flaky salt","for the top","",0]]},"3|us":{"f":3,"w":["LEAVENING_EXTREME"],"i":[["1¾ cups + 2 tbsp","unsalted butter","melted","10 tbsp",0],["3¾ cups","granulated sugar","","1¼ cups",0],["6 eggs","","","2",0],["1 tbsp","vanilla extract","","1 tsp",0],["2¼ cups","cocoa powder","","¾ cup",0],["1½ cups","all-purpose flour","","½ cup",0],["1½ tsp","baking powder","","½ tsp",1],["¾ tsp","salt","","¼ tsp",0],["","flaky salt","for the top","",0]]},"3|metric":{"f":3,"w":["LEAVENING_EXTREME"],"i":[["425 g","unsalted butter","melted","10 tbsp",0],["745 g","granulated sugar","","1¼ cups",0],["6 eggs","","","2",0],["15 ml","vanilla extract","","1 tsp",0],["190 g","cocoa powder","","¾ cup",0],["180 g","all-purpose flour","","½ cup",0],["6 g","baking powder","","½ tsp",1],["3.5 ml","salt","","¼ tsp",0],["","flaky salt","for the top","",0]]},"0.5|us":{"f":0.5,"w":[],"i":[["¼ cup + 1 tbsp","unsalted butter","melted","10 tbsp",0],["½ cup + 2 tbsp","granulated sugar","","1¼ cups",0],["1 egg","","","2",0],["½ tsp","vanilla extract","","1 tsp",0],["⅓ cup + 2 tsp","cocoa powder","","¾ cup",0],["¼ cup","all-purpose flour","","½ cup",0],["¼ tsp","baking powder","","½ tsp",0],["⅛ tsp","salt","","¼ tsp",0],["","flaky salt","for the top","",0]]},"0.5|metric":{"f":0.5,"w":[],"i":[["71 g","unsalted butter","melted","10 tbsp",0],["125 g","granulated sugar","","1¼ cups",0],["1 egg","","","2",0],["2.5 ml","vanilla extract","","1 tsp",0],["31 g","cocoa powder","","¾ cup",0],["30 g","all-purpose flour","","½ cup",0],["1 g","baking powder","","½ tsp",0],["0.5 ml","salt","","¼ tsp",0],["","flaky salt","for the top","",0]]},"pan|us":{"f":1.84,"w":["SHAPE_CHANGE","BAKE_TIME_CHANGES"],"i":[["1⅛ cups","unsalted butter","melted","10 tbsp",0],["2⅓ cups","granulated sugar","","1¼ cups",0],["4 eggs","","","2",0],["1¾ tsp","vanilla extract","","1 tsp",0],["1⅓ cups","cocoa powder","","¾ cup",0],["¾ cup + 2½ tbsp","all-purpose flour","","½ cup",0],["1 tsp","baking powder","","½ tsp",0],["½ tsp","salt","","¼ tsp",0],["","flaky salt","for the top","",0]]},"pan|metric":{"f":1.84,"w":["SHAPE_CHANGE","BAKE_TIME_CHANGES"],"i":[["260 g","unsalted butter","melted","10 tbsp",0],["455 g","granulated sugar","","1¼ cups",0],["4 eggs","","","2",0],["9 ml","vanilla extract","","1 tsp",0],["115 g","cocoa powder","","¾ cup",0],["110 g","all-purpose flour","","½ cup",0],["3.5 g","baking powder","","½ tsp",0],["2.5 ml","salt","","¼ tsp",0],["","flaky salt","for the top","",0]]}};
+const CHIPS = [["0.5", "½×"], ["1", "1×"], ["2", "2×"], ["3", "3×"]];
+class Component extends DCLogic {
+  state = { k: "pan", units: "us", sheet: false };
+  renderVals() {
+    const s = this.state;
+    const r = D[s.k + "|" + s.units];
+    const set = (p) => () => this.setState(p);
+    const chips = CHIPS.map(([k, label]) => ({ label, active: s.k === k, inactive: s.k !== k, pick: set({ k, sheet: false }) }));
+    const items = r.i.map(([amount, name, prep, orig, leaven]) => ({ amount, name: name || "", prep, hasPrep: !!prep, orig, hasOrig: !!orig, leaven: !!leaven }));
+    const notes = [];
+    if (r.w.includes("SHAPE_CHANGE")) notes.push({ text: "Round to rectangle changes the bake time. Start checking early." });
+    if (r.w.includes("LEAVENING_EXTREME")) notes.push({ text: "Baking powder doesn’t always scale past 2×. Consider two batches." });
+    const pan = s.k === "pan";
+    const seg = (on) => "height: 38px; min-width: 64px; padding: 0 14px; border: 0; border-radius: 19px; font: 600 14px 'Inter Tight', sans-serif; cursor: pointer; " + (on ? "background: #1B1B1B; color: #FFFDF8" : "background: transparent; color: #1B1B1B");
+    const opt = (on) => "padding: 8px 6px 10px; border-radius: 4px; font: 400 14px 'Inter Tight', sans-serif; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; color: #1B1B1B; " + (on ? "border: 1.5px solid #2747A8; background: #F1F3FA" : "border: 1px solid #8E8A82; background: transparent");
+    return {
+      chips, items, notes, hasNotes: notes.length > 0, factor: r.f,
+      panActive: pan, panInactive: !pan,
+      meta: s.k === "1" ? "Makes 12 squares · 9 in round pan" : `Makes about ${Math.round(12 * r.f)} squares · ${pan ? "9×13 in pan" : "9 in round pan"}`,
+      us: s.units === "us", metric: s.units === "metric",
+      usStyle: seg(s.units === "us"), metricStyle: seg(s.units === "metric"),
+      setUS: set({ units: "us" }), setMetric: set({ units: "metric" }),
+      scaled: !(s.k === "1" && s.units === "us"), reset: set({ k: "1", units: "us" }),
+      sheet: s.sheet, openSheet: set({ sheet: true }), closeSheet: set({ sheet: false }),
+      pickPan: set({ k: "pan", sheet: false }), pickRound: set({ k: "1", sheet: false }),
+      roundStyle: opt(!pan), rectStyle: opt(pan),
+      oven: s.units === "us" ? "350 °F" : "175 °C",
+    };
+  }
+}
+</script>
+</body>
+</html>

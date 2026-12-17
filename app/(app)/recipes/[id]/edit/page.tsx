@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { EditorSkeleton } from "@/components/skeletons";
 import { z } from "zod";
 import { RecipeEditor } from "@/components/recipes/editor/recipe-editor";
 import { listPans } from "@/db/pans";
 import { getRecipe } from "@/db/recipes";
-import { requireUserId } from "@/lib/auth";
+import { requireWritableUserId } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { photoUrls } from "@/lib/photos/storage";
 import { newLine, toEditorState } from "@/lib/recipes/editor-state";
@@ -13,7 +14,7 @@ import { newLine, toEditorState } from "@/lib/recipes/editor-state";
 export const metadata: Metadata = { title: "Edit recipe" };
 
 async function Editor({ params }: { params: PageProps<"/recipes/[id]/edit">["params"] }) {
-  const userId = await requireUserId();
+  const userId = await requireWritableUserId();
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
   const db = getDb();
@@ -26,8 +27,8 @@ async function Editor({ params }: { params: PageProps<"/recipes/[id]/edit">["par
 
 export default function EditRecipePage({ params }: PageProps<"/recipes/[id]/edit">) {
   return (
-    <main className="flex flex-1 flex-col">
-      <Suspense>
+    <main className="flex flex-1 flex-col lg:mx-auto lg:w-full lg:max-w-2xl">
+      <Suspense fallback={<EditorSkeleton />}>
         <Editor params={params} />
       </Suspense>
     </main>
